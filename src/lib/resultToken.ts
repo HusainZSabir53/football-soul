@@ -17,8 +17,9 @@ const mac = (payload: string, secret: string) =>
   createHmac('sha256', secret).update(payload).digest()
 
 export function signResult(r: SoulResult, secret: string): string {
-  if (r.soul.length > 40) throw new Error('soul is over 40 characters')
-  if (r.why.length > 280) throw new Error('why is over 280 characters')
+  // Code points, the same unit pick.ts cuts in, so an emoji can't push a cut why over the limit.
+  if ([...r.soul].length > 40) throw new Error('soul is over 40 characters')
+  if ([...r.why].length > 280) throw new Error('why is over 280 characters')
   const payload = Buffer.from(JSON.stringify(r)).toString('base64url')
   return `${payload}.${mac(payload, secret).toString('base64url')}`
 }

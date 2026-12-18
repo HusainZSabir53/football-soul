@@ -8,12 +8,23 @@ const WHY_MAX = 280
 
 const isText = (v: unknown): v is string => typeof v === 'string' && v.trim() !== ''
 
+const SENTENCE_MIN = 80
+
+// Counts code points, not UTF-16 units, so emoji are never split.
 function cutAtWord(text: string, max: number): string {
-  if (text.length <= max) return text
-  const head = text.slice(0, max)
-  const wordBroken = !/\s/.test(text[max])
+  const chars = Array.from(text)
+  if (chars.length <= max) return text
+  const probe = chars.slice(0, max + 1).join('')
+  let sentenceEnd = 0
+  for (const m of probe.matchAll(/[.!?]["'”’]?(?=\s|$)/g)) {
+    const end = Array.from(probe.slice(0, m.index + m[0].length)).length
+    if (end <= max) sentenceEnd = end
+  }
+  if (sentenceEnd >= SENTENCE_MIN) return chars.slice(0, sentenceEnd).join('')
+  const head = chars.slice(0, max - 1)
   const space = head.lastIndexOf(' ')
-  return (wordBroken && space > 0 ? head.slice(0, space) : head).trimEnd()
+  const wordBroken = !/\s/.test(chars[max - 1])
+  return (wordBroken && space > 0 ? head.slice(0, space) : head).join('').trimEnd() + '…'
 }
 
 function parseResult(args: unknown, list: Shortlist): SoulResult | null {

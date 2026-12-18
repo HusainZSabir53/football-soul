@@ -108,6 +108,30 @@ describe('pickResult', () => {
     expect(result.why.length).toBeLessThanOrEqual(280)
   })
 
+  it('cuts an over-long why at the last sentence end', async () => {
+    const first = "You said, 'Honestly I'd stick with my club, loyalty matters to me' and 'Play it safe, steady win'."
+    const why = `${first} That's why we picked Bayern Munich, Harry Kane, Alfredo Di Stefano, and set‑piece power – a powerhouse that stays true, a player who keeps it safe, a legend who values loyalty, and a team that never lets you down`
+    expect(why.length).toBeGreaterThan(280)
+    const { llm } = fakeLlm([{ args: { ...good, why } }])
+    const { result } = await pickResult(history, READ, list, llm)
+    expect(result.why).toBe(first)
+  })
+
+  it('cuts at a word and adds an ellipsis when there is no sentence end', async () => {
+    const why = 'you keep going '.repeat(30)
+    const { llm } = fakeLlm([{ args: { ...good, why } }])
+    const { result } = await pickResult(history, READ, list, llm)
+    expect(result.why).toMatch(/\b(you|keep|going)…$/)
+    expect(Array.from(result.why).length).toBeLessThanOrEqual(280)
+  })
+
+  it('leaves a why under the limit unchanged', async () => {
+    const why = 'You love working hard. It shows. Keep going!'
+    const { llm } = fakeLlm([{ args: { ...good, why } }])
+    const { result } = await pickResult(history, READ, list, llm)
+    expect(result.why).toBe(why)
+  })
+
   it('passes LlmBusyError through', async () => {
     const { llm } = fakeLlm([new LlmBusyError()])
     await expect(pickResult(history, READ, list, llm)).rejects.toBeInstanceOf(LlmBusyError)
@@ -124,8 +148,8 @@ describe('pickResult', () => {
     const { llm } = fakeLlm([{ args: { ...good, why } }])
     const { result } = await pickResult(history, READ, list, llm)
     expect(result.why.length).toBeLessThanOrEqual(280)
-    expect(result.why.endsWith('goal')).toBe(true)
-    expect(why.startsWith(result.why)).toBe(true)
+    expect(result.why.endsWith('goal…')).toBe(true)
+    expect(why.startsWith(result.why.slice(0, -1))).toBe(true)
   })
 
   it('keeps a why of exactly 280 characters whole', async () => {

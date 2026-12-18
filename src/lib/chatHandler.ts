@@ -1,6 +1,6 @@
 import { checkRequest, recordUsage } from './limits'
 import { LlmBusyError, LlmFormatError, type ChatMsg, type Llm, type Usage } from './llm'
-import { nextTurn } from './interview'
+import { MAX_MESSAGE_CHARS, nextTurn } from './interview'
 import { pickResult } from './pick'
 import type { Profile } from './profiles'
 import { signResult } from './resultToken'
@@ -8,7 +8,7 @@ import { SHORTLIST_SIZES, shortlist } from './shortlist'
 import type { CounterStore } from './store'
 
 const MAX_MESSAGES = 30
-const MAX_CHARS = 500
+const MAX_CHARS = MAX_MESSAGE_CHARS
 
 export interface ChatDeps {
   llm: Llm

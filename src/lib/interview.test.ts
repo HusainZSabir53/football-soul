@@ -51,6 +51,22 @@ describe('nextTurn', () => {
     expect(turn).toEqual({ kind: 'ask', text: 'Pick one?', choices: ['One', 'Two'] })
   })
 
+  it.each([
+    ['question text', { text: 'x'.repeat(501), choices: ['A', 'B'] }],
+    ['a choice', { text: 'Pick one?', choices: ['A', 'x'.repeat(501)] }],
+  ])('retries when %s is over the 500-character history limit', async (_n, args) => {
+    const { llm, calls } = fakeLlm([{ tool: 'ask_question', args }, ask(['One', 'Two'])])
+    const { turn } = await nextTurn([], llm)
+    expect(calls).toHaveLength(2)
+    expect(turn).toEqual({ kind: 'ask', text: 'Pick one?', choices: ['One', 'Two'] })
+  })
+
+  it('accepts a question of exactly 500 characters', async () => {
+    const text = 'x'.repeat(500)
+    const { llm } = fakeLlm([{ tool: 'ask_question', args: { text, choices: ['A', 'B'] } }])
+    expect((await nextTurn([], llm)).turn).toEqual({ kind: 'ask', text, choices: ['A', 'B'] })
+  })
+
   it('throws LlmFormatError after two invalid results', async () => {
     const { llm, calls } = fakeLlm([ask(['Only']), { tool: 'ask_question', args: 'nonsense' }])
     await expect(nextTurn([], llm)).rejects.toBeInstanceOf(LlmFormatError)

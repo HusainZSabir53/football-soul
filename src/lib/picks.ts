@@ -22,13 +22,16 @@ export function findPicks(result: SoulResult, profiles: Profile[]): Picks | null
 export const kitNumber = (soul: string) => ([...soul].reduce((n, c) => n + c.charCodeAt(0), 0) % 99) + 1
 
 // "The Show-Stopper" -> The / Show- / Stopper, each with a font size that fits `width` px.
-export function soulLines(soul: string, width: number, cap = 1): { text: string; size: number }[] {
+// With `maxHeight`, all sizes shrink together until the lines (0.85 line height) fit.
+export function soulLines(soul: string, width: number, cap = 1, maxHeight = Infinity): { text: string; size: number }[] {
   const words = soul.trim().split(/\s+/).flatMap((w) => w.match(/[^-]+-?/g) ?? [w])
-  return words.map((text, i) => {
+  const lines = words.map((text, i) => {
     const small = i === 0 && words.length > 1 && /^the$/i.test(text)
     const max = (small ? 42 : i === words.length - 1 ? 90 : 66) * cap
     return { text, size: Math.min(max, Math.floor(width / (text.length * 0.5))) }
   })
+  const scale = Math.min(1, maxHeight / (lines.reduce((h, l) => h + l.size, 0) * 0.85))
+  return lines.map((l) => ({ ...l, size: Math.floor(l.size * scale) }))
 }
 
 // Biggest font size (up to `max`) at which the longest word of `name` still fits `width` px.

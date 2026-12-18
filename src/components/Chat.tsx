@@ -15,6 +15,7 @@ const NOTICES: Record<string, string> = {
   ip_limit: "That's full time for today. Come back tomorrow.",
   budget: "That's full time for today. Come back tomorrow.",
   confused: 'I lost my train of thought, try that again',
+  not_ready: "Gaffer's still setting up the dressing room. Come back in a bit.",
 }
 const GENERIC_NOTICE = 'Something went wrong on my side, try that again'
 const RETRYABLE = new Set(['busy', 'confused', 'generic'])
@@ -31,6 +32,7 @@ export function Chat({ onExit }: { onExit?: () => void }) {
   const [draft, setDraft] = useState('')
   const busy = useRef(false)
   const started = useRef(false)
+  const mounted = useRef(false)
 
   async function turn(next: Msg[]) {
     if (busy.current) return
@@ -45,6 +47,7 @@ export function Chat({ onExit }: { onExit?: () => void }) {
         body: JSON.stringify({ history: next }),
       })
       const data = await res.json().catch(() => ({}))
+      if (!mounted.current) return
       if (res.ok && data.kind === 'ask') {
         setHistory([...next, { role: 'ai', text: data.text }])
         setChoices(data.choices)
@@ -57,6 +60,7 @@ export function Chat({ onExit }: { onExit?: () => void }) {
         setErrorKey(typeof data.error === 'string' && data.error in NOTICES ? data.error : 'generic')
       }
     } catch {
+      if (!mounted.current) return
       setChoices([])
       setErrorKey('generic')
     }
@@ -65,13 +69,17 @@ export function Chat({ onExit }: { onExit?: () => void }) {
   }
 
   useEffect(() => {
-    if (started.current) return
-    started.current = true
-    void turn([])
+    mounted.current = true
+    if (!started.current) {
+      started.current = true
+      void turn([])
+    }
+    return () => {
+      mounted.current = false
+    }
   })
 
   const restart = () => {
-    busy.current = false
     setChoices([])
     void turn([])
   }
@@ -112,7 +120,8 @@ export function Chat({ onExit }: { onExit?: () => void }) {
           <button
             type="button"
             onClick={restart}
-            style={{ height: 44, padding: '0 12px', border: '1.5px solid #F1E9D8', background: 'transparent', color: '#F1E9D8', font: '700 12px/1 var(--c)', letterSpacing: '0.14em', textTransform: 'uppercase' }}
+            disabled={pending}
+            style={{ opacity: pending ? 0.5 : 1, height: 44, padding: '0 12px', border: '1.5px solid #F1E9D8', background: 'transparent', color: '#F1E9D8', font: '700 12px/1 var(--c)', letterSpacing: '0.14em', textTransform: 'uppercase' }}
           >
             Start over
           </button>
@@ -175,7 +184,7 @@ export function Chat({ onExit }: { onExit?: () => void }) {
               <button
                 type="button"
                 onClick={() => void turn(history)}
-                style={{ flex: 'none', height: 36, padding: '0 12px', border: 0, background: '#D7262E', color: '#F1E9D8', font: '700 12px/1 var(--c)', letterSpacing: '0.14em', textTransform: 'uppercase' }}
+                style={{ flex: 'none', height: 44, padding: '0 12px', border: 0, background: '#D7262E', color: '#F1E9D8', font: '700 12px/1 var(--c)', letterSpacing: '0.14em', textTransform: 'uppercase' }}
               >
                 Try again
               </button>

@@ -9,6 +9,13 @@ describe('soulLines', () => {
     expect(lines[1].size).toBeLessThan(lines[2].size)
   })
 
+  it('shrinks all lines together so a long soul fits maxHeight', () => {
+    const soul = 'The Joyful Rebel Of The Left Wing'
+    const lines = soulLines(soul, 310, 1.2, 190)
+    expect(lines.reduce((h, l) => h + l.size * 0.85, 0)).toBeLessThanOrEqual(190)
+    expect(soulLines('The Show-Stopper', 310, 1.2, 190)).toEqual(soulLines('The Show-Stopper', 310, 1.2))
+  })
+
   it('shrinks a long word so it fits the width', () => {
     const [line] = soulLines('Unconditionally', 300)
     expect(line.size * line.text.length * 0.5).toBeLessThanOrEqual(300)

@@ -3,12 +3,15 @@ import { ASK_QUESTION_TOOL, GIVE_SCORES_TOOL, INTERVIEWER_PROMPT } from './promp
 import { TRAITS, type TraitScores } from './traits'
 
 export const MAX_AI_MESSAGES = 12
+// The chat API rejects any history message longer than this, and an ask goes back in the history.
+export const MAX_MESSAGE_CHARS = 500
 
 export type Turn =
   | { kind: 'ask'; text: string; choices: string[] }
   | { kind: 'scores'; scores: TraitScores; read: string }
 
 const isText = (v: unknown): v is string => typeof v === 'string' && v.trim() !== ''
+const fits = (v: string) => v.length <= MAX_MESSAGE_CHARS
 
 function parseTurn(tool: string, args: unknown, forced: boolean): Turn | null {
   if (typeof args !== 'object' || args === null) return null
@@ -16,7 +19,7 @@ function parseTurn(tool: string, args: unknown, forced: boolean): Turn | null {
   if (tool === 'ask_question' && !forced) {
     const { text, choices } = a
     if (!isText(text) || !Array.isArray(choices) || choices.length < 2 || choices.length > 4) return null
-    if (!choices.every(isText)) return null
+    if (!choices.every(isText) || !fits(text) || !choices.every(fits)) return null
     return { kind: 'ask', text, choices }
   }
   if (tool === 'give_scores') {

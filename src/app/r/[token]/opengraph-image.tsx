@@ -34,7 +34,7 @@ export default async function Image({ params }: { params: Promise<{ token: strin
     ['LEGEND TWIN', picks.legend.name.split(' ').at(-1)!],
     ['STYLE', picks.style.name],
   ]
-  const lines = soulLines(result.soul, 310, 1.2)
+  const lines = soulLines(result.soul, 310, 1.2, 190)
 
   return new ImageResponse(
     (

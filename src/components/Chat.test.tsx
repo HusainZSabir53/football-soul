@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { Chat } from './Chat'
 
@@ -146,5 +146,37 @@ describe('Chat', () => {
     expect(
       await screen.findByText("No sign-up. We don't ask who you are. Chats are kept anonymously to improve the game."),
     ).toBeInTheDocument()
+  })
+
+  it('disables Start over while a request is pending', async () => {
+    fetchMock.mockReturnValueOnce(new Promise(() => {}))
+    render(<Chat />)
+    expect(screen.getByRole('button', { name: /start over/i })).toBeDisabled()
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+  })
+
+  it('does not navigate when the result arrives after Back unmounted the chat', async () => {
+    let resolve!: (r: Response) => void
+    fetchMock
+      .mockReturnValueOnce(json(ask('Q1', ['All in', 'Stay calm'])))
+      .mockReturnValueOnce(new Promise<Response>((r) => (resolve = r)))
+    const { unmount } = render(<Chat />)
+    fireEvent.click(await screen.findByRole('button', { name: /All in/ }))
+    unmount()
+    await act(async () => resolve(new Response(JSON.stringify({ kind: 'result', token: 'abc.def' }))))
+    expect(push).not.toHaveBeenCalled()
+  })
+
+  it('shows its own message without Try again for not_ready', async () => {
+    fetchMock.mockReturnValueOnce(json({ error: 'not_ready' }, 503))
+    render(<Chat />)
+    expect(await screen.findByText("Gaffer's still setting up the dressing room. Come back in a bit.")).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /try again/i })).toBeNull()
+  })
+
+  it('makes Try again at least 44px tall', async () => {
+    fetchMock.mockReturnValueOnce(json({ error: 'confused' }, 502))
+    render(<Chat />)
+    expect(await screen.findByRole('button', { name: /try again/i })).toHaveStyle({ height: '44px' })
   })
 })

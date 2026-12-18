@@ -54,7 +54,7 @@ export function ResultView({ result, profiles, token }: { result: SoulResult; pr
           <div style={{ position: 'absolute', right: 2, top: 4, transform: 'rotate(5deg)' }}>
             <Shirt size={130} fill="#D7262E" text={String(no)} textFill="#F1E9D8" collar />
           </div>
-          <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', gap: 4, alignItems: 'flex-start' }}>
+          <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', gap: 4, alignItems: 'flex-start', minHeight: 112 }}>
             <span style={{ font: '500 15px/1 var(--m)', background: '#17140F', color: '#FFD23F', padding: '4px 7px' }}>No. {no}</span>
             <span style={label()}>Your football soul</span>
           </div>

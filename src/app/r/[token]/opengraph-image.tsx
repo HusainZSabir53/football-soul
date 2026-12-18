@@ -76,8 +76,8 @@ export default async function Image({ params }: { params: Promise<{ token: strin
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 4 * k, marginTop: 'auto', background: '#17140F', color: '#F1E9D8', padding: `${12 * k}px ${16 * k}px` }}>
           <div style={{ display: 'flex', fontFamily: 'Big Shoulders', fontSize: 34 * k, lineHeight: 0.95, color: '#FFD23F' }}>WHAT&apos;S YOURS?</div>
-          <div style={{ display: 'flex', alignItems: 'center', fontSize: 14 * k }}>
-            Find your football soul in 2 minutes ·&nbsp;
+          <div style={{ display: 'flex', fontSize: 14 * k }}>Find your football soul in 2 minutes</div>
+          <div style={{ display: 'flex', fontSize: 14 * k }}>
             <span style={{ fontFamily: 'DM Mono', color: '#FFD23F', borderBottom: `${2 * k}px dashed #FFD23F` }}>{host}</span>
           </div>
         </div>

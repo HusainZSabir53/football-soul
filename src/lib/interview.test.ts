@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { LlmFormatError, type ChatMsg, type Llm } from './llm'
-import { MAX_AI_MESSAGES, nextTurn } from './interview'
+import { MAX_AI_MESSAGES, MIN_ANSWERS, nextTurn } from './interview'
 import { TRAITS } from './traits'
 
 type Reply = { tool: string; args: unknown; usage?: { input: number; output: number } }
@@ -112,9 +112,16 @@ describe('nextTurn', () => {
     expect(calls[0].force).toBe('give_scores')
   })
 
-  it('does not force a tool with 11 ai messages', async () => {
+  it('forces ask_question until the fan has given 8 answers', async () => {
+    const { llm, calls } = fakeLlm([ask(['A', 'B']), ask(['A', 'B'])])
+    await nextTurn([], llm)
+    await nextTurn(history(MIN_ANSWERS - 1), llm)
+    expect(calls.map((c) => c.force)).toEqual(['ask_question', 'ask_question'])
+  })
+
+  it.each([[MIN_ANSWERS], [11]])('lets the model choose with %i answers', async (n) => {
     const { llm, calls } = fakeLlm([ask(['A', 'B'])])
-    await nextTurn(history(11), llm)
+    await nextTurn(history(n), llm)
     expect(calls[0].force).toBeUndefined()
   })
 

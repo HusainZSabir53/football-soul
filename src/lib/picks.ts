@@ -58,4 +58,4 @@ export function soulLines(soul: string, width: number, cap = 1, maxHeight = Infi
 
 // Biggest font size (up to `max`) at which the longest word of `name` still fits `width` px.
 export const fitName = (name: string, width: number, max: number) =>
-  Math.min(max, Math.floor(width / (Math.max(...name.split(/\s+/).map((w) => w.length)) * 0.5)))
+  Math.min(max, Math.floor(width / Math.max(...name.split(/\s+/).map(emWidth))))

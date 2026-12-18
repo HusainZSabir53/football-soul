@@ -59,6 +59,13 @@ describe('pickResult', () => {
     expect(calls[0].system).toContain(READ)
   })
 
+  it('tells the model to speak to the person as "you" without assuming a gender', async () => {
+    const { llm, calls } = fakeLlm([{ args: good }])
+    await pickResult(history, READ, list, llm)
+    expect(calls[0].system).toContain('directly as "you"')
+    expect(calls[0].system).toContain('Never assume their gender')
+  })
+
   it('treats an id from the wrong list as invalid and retries once', async () => {
     const { llm, calls } = fakeLlm([{ args: { ...good, playerId: 'legend-1' } }, { args: good }])
     const { result, usage } = await pickResult(history, READ, list, llm)

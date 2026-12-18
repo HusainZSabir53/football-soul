@@ -3,6 +3,8 @@ import { ASK_QUESTION_TOOL, GIVE_SCORES_TOOL, INTERVIEWER_PROMPT } from './promp
 import { TRAITS, type TraitScores } from './traits'
 
 export const MAX_AI_MESSAGES = 12
+// Until the fan has given this many answers the model may only ask, so the chat is a real conversation.
+export const MIN_ANSWERS = 8
 // The chat API rejects any history message longer than this, and an ask goes back in the history.
 export const MAX_MESSAGE_CHARS = 500
 
@@ -41,6 +43,7 @@ export async function nextTurn(
   llm: Llm,
 ): Promise<{ turn: Turn; usage: Usage }> {
   const forced = history.filter((m) => m.role === 'ai').length >= MAX_AI_MESSAGES
+  const tooEarly = !forced && history.filter((m) => m.role === 'user').length < MIN_ANSWERS
   const usage: Usage = { input: 0, output: 0 }
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
@@ -48,7 +51,7 @@ export async function nextTurn(
         system: INTERVIEWER_PROMPT,
         messages: history,
         tools: [ASK_QUESTION_TOOL, GIVE_SCORES_TOOL],
-        force: forced ? 'give_scores' : undefined,
+        force: forced ? 'give_scores' : tooEarly ? 'ask_question' : undefined,
       })
       usage.input += res.usage.input
       usage.output += res.usage.output

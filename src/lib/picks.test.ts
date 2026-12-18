@@ -32,6 +32,7 @@ describe('fitName', () => {
   it('fits the longest word and never exceeds max', () => {
     expect(fitName('Mo Salah', 1000, 33)).toBe(33)
     expect(fitName('Liverpool', 90, 31)).toBe(20)
+    expect(fitName('WWWW', 100, 99)).toBe(31)
   })
 })
 

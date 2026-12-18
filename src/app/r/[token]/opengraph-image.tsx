@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { headers } from 'next/headers'
 import { ImageResponse } from 'next/og'
-import { findPicks, kitNumber, soulLines } from '@/lib/picks'
+import { findPicks, kitNumber, LINE_HEIGHT, soulLines } from '@/lib/picks'
 import { loadProfiles } from '@/lib/profiles'
 import { verifyResult } from '@/lib/resultToken'
 
@@ -34,7 +34,7 @@ export default async function Image({ params }: { params: Promise<{ token: strin
     ['LEGEND TWIN', picks.legend.name.split(' ').at(-1)!],
     ['STYLE', picks.style.name],
   ]
-  const lines = soulLines(result.soul, 310, 1.2, 190)
+  const lines = soulLines(result.soul, 310, 1.2, 200)
 
   return new ImageResponse(
     (
@@ -59,7 +59,7 @@ export default async function Image({ params }: { params: Promise<{ token: strin
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', marginTop: 6 * k, fontFamily: 'Big Shoulders', textTransform: 'uppercase' }}>
               {lines.map((l, i) => (
-                <div key={i} style={{ display: 'flex', fontSize: l.size * k, lineHeight: 0.85 }}>{l.text}</div>
+                <div key={i} style={{ display: 'flex', fontSize: l.size * k, lineHeight: LINE_HEIGHT }}>{l.text}</div>
               ))}
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', marginTop: 16 * k, border: `${2 * k}px solid #17140F` }}>

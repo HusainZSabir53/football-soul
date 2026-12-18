@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { fitName, kitNumber, soulLines } from './picks'
+import { fitName, kitNumber, LINE_HEIGHT, soulLines } from './picks'
 
 describe('soulLines', () => {
   it('splits "The Show-Stopper" into The / Show- / Stopper, The smallest and the last word biggest', () => {
@@ -11,9 +11,9 @@ describe('soulLines', () => {
 
   it('shrinks all lines together so a long soul fits maxHeight', () => {
     const soul = 'The Joyful Rebel Of The Left Wing'
-    const lines = soulLines(soul, 310, 1.2, 190)
-    expect(lines.reduce((h, l) => h + l.size * 0.85, 0)).toBeLessThanOrEqual(190)
-    expect(soulLines('The Show-Stopper', 310, 1.2, 190)).toEqual(soulLines('The Show-Stopper', 310, 1.2))
+    const lines = soulLines(soul, 310, 1.2, 200)
+    expect(lines.reduce((h, l) => h + l.size * LINE_HEIGHT, 0)).toBeLessThanOrEqual(200)
+    expect(soulLines('The Show-Stopper', 310, 1.2, 200)).toEqual(soulLines('The Show-Stopper', 310, 1.2))
   })
 
   it('shrinks a long word so it fits the width', () => {

@@ -21,8 +21,11 @@ export function findPicks(result: SoulResult, profiles: Profile[]): Picks | null
 
 export const kitNumber = (soul: string) => ([...soul].reduce((n, c) => n + c.charCodeAt(0), 0) % 99) + 1
 
+// Tall enough that a Q or J tail clears the caps of the next line.
+export const LINE_HEIGHT = 0.95
+
 // "The Show-Stopper" -> The / Show- / Stopper, each with a font size that fits `width` px.
-// With `maxHeight`, all sizes shrink together until the lines (0.85 line height) fit.
+// With `maxHeight`, all sizes shrink together until the lines (LINE_HEIGHT) fit.
 export function soulLines(soul: string, width: number, cap = 1, maxHeight = Infinity): { text: string; size: number }[] {
   const words = soul.trim().split(/\s+/).flatMap((w) => w.match(/[^-]+-?/g) ?? [w])
   const lines = words.map((text, i) => {
@@ -30,7 +33,7 @@ export function soulLines(soul: string, width: number, cap = 1, maxHeight = Infi
     const max = (small ? 42 : i === words.length - 1 ? 90 : 66) * cap
     return { text, size: Math.min(max, Math.floor(width / (text.length * 0.5))) }
   })
-  const scale = Math.min(1, maxHeight / (lines.reduce((h, l) => h + l.size, 0) * 0.85))
+  const scale = Math.min(1, maxHeight / (lines.reduce((h, l) => h + l.size, 0) * LINE_HEIGHT))
   return lines.map((l) => ({ ...l, size: Math.floor(l.size * scale) }))
 }
 

@@ -8,6 +8,9 @@ const mono = DM_Mono({ variable: "--m", weight: ["400", "500"], subsets: ["latin
 const barlow = Barlow({ weight: ["400", "500"], subsets: ["latin"] });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000",
+  ),
   title: "Football Soul",
   description: "Find your football soul",
 };

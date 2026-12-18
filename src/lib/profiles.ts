@@ -1,5 +1,4 @@
-import { readFileSync } from 'node:fs'
-import { join } from 'node:path'
+import bundled from '@/data/profiles.json'
 import { TRAITS, type TraitScores } from './traits'
 
 export type Kind = 'player' | 'legend' | 'team' | 'style'
@@ -75,8 +74,6 @@ export function validateProfiles(data: unknown): Profile[] {
 let cached: Profile[] | undefined
 
 export function loadProfiles(): Profile[] {
-  cached ??= validateProfiles(
-    JSON.parse(readFileSync(join(process.cwd(), 'src/data/profiles.json'), 'utf8')),
-  )
+  cached ??= validateProfiles(bundled)
   return cached
 }

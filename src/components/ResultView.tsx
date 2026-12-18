@@ -30,7 +30,7 @@ function Expired() {
   )
 }
 
-export function ResultView({ result, profiles }: { result: SoulResult; profiles: Profile[] }) {
+export function ResultView({ result, profiles, token }: { result: SoulResult; profiles: Profile[]; token: string }) {
   const picks = findPicks(result, profiles)
   if (!picks) return <Expired />
   const { player, legend, team, style } = picks
@@ -147,6 +147,10 @@ export function ResultView({ result, profiles }: { result: SoulResult; profiles:
       </div>
 
       <ShareButton />
+      <a href={`/r/${token}/opengraph-image`} download="my-football-soul.png" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: 44, marginTop: 14, borderBottom: '2px dashed #17140F', color: '#17140F', textDecoration: 'none', font: '700 14px/1 var(--c)', letterSpacing: '0.14em', textTransform: 'uppercase' }}>
+        <span>Save card</span>
+        <span aria-hidden="true">↓</span>
+      </a>
       <Link href="/" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: 52, marginTop: 14, borderBottom: '2px solid #17140F', color: '#17140F', textDecoration: 'none', font: '700 17px/1 var(--c)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
         <span>Not you? Take it again</span>
         <span aria-hidden="true">→</span>

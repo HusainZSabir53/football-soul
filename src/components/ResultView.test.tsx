@@ -18,7 +18,7 @@ const result: SoulResult = {
 
 describe('ResultView', () => {
   it('shows the soul, picks and why', () => {
-    render(<ResultView result={result} profiles={profiles} />)
+    render(<ResultView result={result} profiles={profiles} token="tok" />)
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/The\s*Joyful\s*Rebel/i)
     expect(screen.getByText('Sample Winger')).toBeInTheDocument()
     expect(screen.getByText('Sample FC · Sample League')).toBeInTheDocument()
@@ -29,12 +29,12 @@ describe('ResultView', () => {
   })
 
   it('shows the style art for the matched style', () => {
-    render(<ResultView result={result} profiles={profiles} />)
+    render(<ResultView result={result} profiles={profiles} token="tok" />)
     expect(screen.getByAltText(/Sample Press/)).toHaveAttribute('src', expect.stringContaining('style-a.svg'))
   })
 
   it('shows the start-following block with 3 facts and the classic match', () => {
-    render(<ResultView result={result} profiles={profiles} />)
+    render(<ResultView result={result} profiles={profiles} token="tok" />)
     expect(screen.getByRole('heading', { name: /Start following\s*Sample FC/i })).toBeInTheDocument()
     expect(screen.getByText(/Sample FC fact one/)).toBeInTheDocument()
     expect(screen.getByText(/Sample FC fact two/)).toBeInTheDocument()
@@ -43,12 +43,17 @@ describe('ResultView', () => {
   })
 
   it('links to the start page for a new run', () => {
-    render(<ResultView result={result} profiles={profiles} />)
+    render(<ResultView result={result} profiles={profiles} token="tok" />)
     expect(screen.getByRole('link', { name: /Take it again/i })).toHaveAttribute('href', '/')
   })
 
+  it('links the 9:16 card image for this token', () => {
+    render(<ResultView result={result} profiles={profiles} token="tok" />)
+    expect(screen.getByRole('link', { name: /Save card/i })).toHaveAttribute('href', '/r/tok/opengraph-image')
+  })
+
   it.each(['playerId', 'legendId', 'teamId', 'styleId'] as const)('shows the expired message when %s is gone', (field) => {
-    render(<ResultView result={{ ...result, [field]: 'removed' }} profiles={profiles} />)
+    render(<ResultView result={{ ...result, [field]: 'removed' }} profiles={profiles} token="tok" />)
     expect(screen.getByText(/This result has expired\./)).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /Find your own football soul/ })).toHaveAttribute('href', '/')
     expect(screen.queryByText('The Joyful Rebel')).toBeNull()

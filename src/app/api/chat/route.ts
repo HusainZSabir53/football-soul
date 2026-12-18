@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import { NextResponse, type NextRequest } from 'next/server'
 import { handleChat } from '@/lib/chatHandler'
+import { resultSecret } from '@/lib/env'
 import { createGroqLlm } from '@/lib/llm'
 import { loadProfiles } from '@/lib/profiles'
 import { PgStore } from '@/lib/store'
@@ -39,7 +40,7 @@ export async function POST(request: NextRequest) {
       {
         llm: createGroqLlm(process.env.GROQ_API_KEY!),
         store: new PgStore(process.env.DATABASE_URL!),
-        secret: process.env.RESULT_SECRET!,
+        secret: resultSecret()!,
         profiles: loadProfiles(),
       },
     )

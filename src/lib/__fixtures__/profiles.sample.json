@@ -1,0 +1,154 @@
+[
+  {
+    "id": "player-a",
+    "kind": "player",
+    "name": "Sample Winger",
+    "bio": "A quick winger.",
+    "club": "Sample FC",
+    "league": "Sample League",
+    "scores": {
+      "talent_grind": -2,
+      "flair_discipline": 0,
+      "attack_defence": 2,
+      "loyalty_ambition": 4,
+      "star_system": -5,
+      "risk_control": -3,
+      "heart_head": -1,
+      "underdog_winner": 1
+    }
+  },
+  {
+    "id": "player-b",
+    "kind": "player",
+    "name": "Sample Striker",
+    "bio": "A sharp striker.",
+    "club": "Example United",
+    "league": "Sample League",
+    "women": true,
+    "scores": {
+      "talent_grind": 1,
+      "flair_discipline": 3,
+      "attack_defence": 5,
+      "loyalty_ambition": -4,
+      "star_system": -2,
+      "risk_control": 0,
+      "heart_head": 2,
+      "underdog_winner": 4
+    }
+  },
+  {
+    "id": "legend-a",
+    "kind": "legend",
+    "name": "Sample Legend One",
+    "bio": "An old great.",
+    "scores": {
+      "talent_grind": 4,
+      "flair_discipline": -5,
+      "attack_defence": -3,
+      "loyalty_ambition": -1,
+      "star_system": 1,
+      "risk_control": 3,
+      "heart_head": 5,
+      "underdog_winner": -4
+    }
+  },
+  {
+    "id": "legend-b",
+    "kind": "legend",
+    "name": "Sample Legend Two",
+    "bio": "Another old great.",
+    "scores": {
+      "talent_grind": -4,
+      "flair_discipline": -2,
+      "attack_defence": 0,
+      "loyalty_ambition": 2,
+      "star_system": 4,
+      "risk_control": -5,
+      "heart_head": -3,
+      "underdog_winner": -1
+    }
+  },
+  {
+    "id": "team-a",
+    "kind": "team",
+    "name": "Sample FC",
+    "bio": "A big club.",
+    "league": "Sample League",
+    "scores": {
+      "talent_grind": -1,
+      "flair_discipline": 1,
+      "attack_defence": 3,
+      "loyalty_ambition": 5,
+      "star_system": -4,
+      "risk_control": -2,
+      "heart_head": 0,
+      "underdog_winner": 2
+    },
+    "follow": {
+      "facts": [
+        "Sample FC fact one",
+        "Sample FC fact two",
+        "Sample FC fact three"
+      ],
+      "classicMatch": "Sample FC classic match"
+    }
+  },
+  {
+    "id": "team-b",
+    "kind": "team",
+    "name": "Example United",
+    "bio": "A women's side.",
+    "league": "Sample League",
+    "women": true,
+    "scores": {
+      "talent_grind": 2,
+      "flair_discipline": 4,
+      "attack_defence": -5,
+      "loyalty_ambition": -3,
+      "star_system": -1,
+      "risk_control": 1,
+      "heart_head": 3,
+      "underdog_winner": 5
+    },
+    "follow": {
+      "facts": [
+        "Example United fact one",
+        "Example United fact two",
+        "Example United fact three"
+      ],
+      "classicMatch": "Example United classic match"
+    }
+  },
+  {
+    "id": "style-a",
+    "kind": "style",
+    "name": "Sample Press",
+    "bio": "Win the ball high.",
+    "scores": {
+      "talent_grind": 5,
+      "flair_discipline": -4,
+      "attack_defence": -2,
+      "loyalty_ambition": 0,
+      "star_system": 2,
+      "risk_control": 4,
+      "heart_head": -5,
+      "underdog_winner": -3
+    }
+  },
+  {
+    "id": "style-b",
+    "kind": "style",
+    "name": "Sample Possession",
+    "bio": "Keep the ball.",
+    "scores": {
+      "talent_grind": -3,
+      "flair_discipline": -1,
+      "attack_defence": 1,
+      "loyalty_ambition": 3,
+      "star_system": 5,
+      "risk_control": -4,
+      "heart_head": -2,
+      "underdog_winner": 0
+    }
+  }
+]

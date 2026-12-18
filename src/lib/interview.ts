@@ -48,6 +48,33 @@ function recap(history: ChatMsg[]): string {
   return `\n\nQuestions you have already asked, each tagged with its trait:\n${asked.join('\n')}\nQuestions per trait so far: ${counts.join(', ')}.\nTraits not asked yet: ${untouched.join(', ') || 'none'}.\nNever ask about the same idea twice. Your next question must target a trait you have not asked yet. Once all 8 have been asked, target the trait you are least sure about, and never ask any trait more than twice.`
 }
 
+const words = (t: string) => new Set(t.toLowerCase().replace(/[\p{Pd}\p{Z}]+/gu, ' ').replace(/[^\p{L}\p{N} ]/gu, '').split(' ').filter(Boolean))
+
+function jaccard(a: string, b: string): number {
+  const [x, y] = [words(a), words(b)]
+  const shared = [...x].filter((w) => y.has(w)).length
+  return shared / (x.size + y.size - shared)
+}
+
+// 0.6 catches a reworded repeat (same scenario, one phrase swapped) but not a new scenario on the same trait.
+const DUPLICATE_OVERLAP = 0.6
+
+// Returns a note for the retry when the ask repeats the history, or null when it is fine.
+function repeatNote(turn: Turn, history: ChatMsg[]): string | null {
+  if (turn.kind !== 'ask') return null
+  const ai = history.filter((m) => m.role === 'ai')
+  const times = ai.filter((m) => m.trait === turn.trait).length
+  const problem = ai.some((m) => jaccard(m.text, turn.text) >= DUPLICATE_OVERLAP)
+    ? 'repeated an earlier one'
+    : times >= 2
+      ? `asked ${turn.trait} a third time`
+      : null
+  if (!problem) return null
+  const count = (t: Trait) => ai.filter((m) => m.trait === t).length
+  const fewest = Math.min(...TRAITS.map(count))
+  return `\n\nYour last question ${problem}. Ask about one of: ${TRAITS.filter((t) => count(t) === fewest).join(', ')}.`
+}
+
 export async function nextTurn(
   history: ChatMsg[],
   llm: Llm,
@@ -55,10 +82,11 @@ export async function nextTurn(
   const forced = history.filter((m) => m.role === 'ai').length >= MAX_AI_MESSAGES
   const tooEarly = !forced && history.filter((m) => m.role === 'user').length < MIN_ANSWERS
   const usage: Usage = { input: 0, output: 0 }
+  let note = ''
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
       const res = await llm.callTool({
-        system: INTERVIEWER_PROMPT + recap(history),
+        system: INTERVIEWER_PROMPT + recap(history) + note,
         messages: history,
         tools: [ASK_QUESTION_TOOL, GIVE_SCORES_TOOL],
         force: forced ? 'give_scores' : tooEarly ? 'ask_question' : undefined,
@@ -66,7 +94,11 @@ export async function nextTurn(
       usage.input += res.usage.input
       usage.output += res.usage.output
       const turn = parseTurn(res.tool, res.args, forced)
-      if (turn) return { turn, usage }
+      if (turn) {
+        const repeat = attempt === 0 ? repeatNote(turn, history) : null
+        if (!repeat) return { turn, usage }
+        note = repeat
+      }
     } catch (e) {
       if (!(e instanceof LlmFormatError)) throw e
     }

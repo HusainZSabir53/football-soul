@@ -202,4 +202,53 @@ describe('nextTurn', () => {
     expect(calls[0].tools.map((t) => t.name).sort()).toEqual(['ask_question', 'give_scores'])
     expect(calls[0].system).toContain('give_scores')
   })
+
+  describe('repeat guard', () => {
+    const Q2 = 'Your team is 2-0 down at half-time. Do you tell the coach to push hard for goals or focus on solid defence?'
+    const Q6 = 'Your team is 2‑0 down at half‑time. Do you tell the coach to push hard for goals or tighten defence?'
+    const other = 'You are the manager and the board sells your best defender before the final. Do you protest or trust the plan?'
+    const askAs = (text: string, trait: string, usage?: Reply['usage']): Reply => ({
+      tool: 'ask_question',
+      args: { text, choices: ['A', 'B'], trait },
+      usage,
+    })
+    const tagged = (...asks: [string, string][]): ChatMsg[] =>
+      asks.flatMap(([text, trait]) => [
+        { role: 'ai' as const, text, trait: trait as ChatMsg['trait'] },
+        { role: 'user' as const, text: 'A' },
+      ])
+
+    it('retries once with a note when a trait is asked a third time', async () => {
+      const h = tagged([Q2, 'attack_defence'], ['Would you rather sign a star or build a system?', 'star_system'], [other, 'attack_defence'])
+      const { llm, calls } = fakeLlm([askAs('Pick a captain: the loud one or the quiet one?', 'attack_defence'), askAs('Cup final penalty: you or the youngster?', 'risk_control')])
+      const { turn } = await nextTurn(h, llm)
+      expect(calls).toHaveLength(2)
+      expect(calls[0].system).not.toContain('Your last question')
+      expect(calls[1].system).toContain('asked attack_defence a third time')
+      expect(calls[1].system).toContain('talent_grind, flair_discipline, loyalty_ambition, risk_control, heart_head, underdog_winner')
+      expect(turn).toMatchObject({ trait: 'risk_control' })
+    })
+
+    it('retries when the question is a near-duplicate of an earlier one', async () => {
+      const { llm, calls } = fakeLlm([askAs(Q6, 'flair_discipline'), askAs(other, 'loyalty_ambition')])
+      await nextTurn(tagged([Q2, 'attack_defence']), llm)
+      expect(calls).toHaveLength(2)
+      expect(calls[1].system).toContain('repeated an earlier one')
+    })
+
+    it('passes a different scenario on a once-asked trait with no retry', async () => {
+      const { llm, calls } = fakeLlm([askAs('Your striker wants to leave in January. Do you sell high or fight to keep him?', 'attack_defence')])
+      await nextTurn(tagged([Q2, 'attack_defence']), llm)
+      expect(calls).toHaveLength(1)
+    })
+
+    it('accepts a second violating attempt and sums usage', async () => {
+      const u = (input: number, output: number) => ({ input, output })
+      const { llm, calls } = fakeLlm([askAs(Q6, 'attack_defence', u(100, 20)), askAs(Q6, 'attack_defence', u(110, 30))])
+      const { turn, usage } = await nextTurn(tagged([Q2, 'attack_defence']), llm)
+      expect(calls).toHaveLength(2)
+      expect(turn).toMatchObject({ kind: 'ask', text: Q6 })
+      expect(usage).toEqual({ input: 210, output: 50 })
+    })
+  })
 })

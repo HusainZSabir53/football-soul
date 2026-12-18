@@ -5,7 +5,7 @@ import { Chat } from './Chat'
 const push = vi.fn()
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push }) }))
 
-const ask = (text: string, choices: string[]) => ({ kind: 'ask', text, choices })
+const ask = (text: string, choices: string[], trait = 'heart_head') => ({ kind: 'ask', text, choices, trait })
 const json = (body: unknown, status = 200) => Promise.resolve(new Response(JSON.stringify(body), { status }))
 
 let fetchMock: ReturnType<typeof vi.fn>
@@ -38,7 +38,7 @@ describe('Chat', () => {
     expect(await screen.findByText('Q2')).toBeInTheDocument()
     expect(sentBody(1)).toEqual({
       history: [
-        { role: 'ai', text: 'Q1' },
+        { role: 'ai', text: 'Q1', trait: 'heart_head' },
         { role: 'user', text: 'All in' },
       ],
     })

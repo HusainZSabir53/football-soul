@@ -41,8 +41,9 @@ export const ASK_QUESTION_TOOL: ToolDef = {
         maxItems: 4,
         description: '2 to 4 tap choices, each 2 to 6 words.',
       },
+      trait: { type: 'string', enum: [...TRAITS], description: 'The one trait this question is mainly about.' },
     },
-    required: ['text', 'choices'],
+    required: ['text', 'choices', 'trait'],
   },
 }
 

@@ -50,7 +50,7 @@ describe('createGroqLlm', () => {
     const llm = createGroqLlm('key')
     const res = await llm.callTool({
       ...req,
-      messages: [{ role: 'ai', text: 'hello' }, { role: 'user', text: 'hi' }],
+      messages: [{ role: 'ai', text: 'hello', trait: 'heart_head' }, { role: 'user', text: 'hi' }],
       force: 'ask_question',
     })
     expect(res).toEqual({
@@ -64,6 +64,7 @@ describe('createGroqLlm', () => {
     expect(body.temperature).toBe(0.3)
     expect(body.tool_choice).toEqual({ type: 'function', function: { name: 'ask_question' } })
     expect(body.messages.map((m: { role: string }) => m.role)).toEqual(['system', 'assistant', 'user'])
+    expect(body.messages[1]).toEqual({ role: 'assistant', content: 'hello' })
   })
 
   it('requires a tool call when none is forced', async () => {

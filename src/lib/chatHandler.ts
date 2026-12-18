@@ -6,6 +6,7 @@ import type { Profile } from './profiles'
 import { signResult } from './resultToken'
 import { SHORTLIST_SIZES, shortlist } from './shortlist'
 import type { CounterStore } from './store'
+import { TRAITS, type Trait } from './traits'
 
 const MAX_MESSAGES = 30
 const MAX_CHARS = MAX_MESSAGE_CHARS
@@ -33,10 +34,10 @@ function parseHistory(body: unknown): ChatMsg[] | null {
   if (!Array.isArray(history) || history.length > MAX_MESSAGES) return null
   const clean: ChatMsg[] = []
   for (const m of history) {
-    const { role, text } = (m ?? {}) as { role?: unknown; text?: unknown }
+    const { role, text, trait } = (m ?? {}) as { role?: unknown; text?: unknown; trait?: unknown }
     if ((role !== 'ai' && role !== 'user') || typeof text !== 'string') return null
     if (text.trim() === '' || text.length > MAX_CHARS) return null
-    clean.push({ role, text })
+    clean.push(role === 'ai' && TRAITS.includes(trait as Trait) ? { role, text, trait: trait as Trait } : { role, text })
   }
   return clean
 }
@@ -73,7 +74,7 @@ export async function handleChat(
 
   try {
     const { turn } = await nextTurn(history, llm)
-    if (turn.kind === 'ask') return reply(200, { kind: 'ask', text: turn.text, choices: turn.choices })
+    if (turn.kind === 'ask') return reply(200, { kind: 'ask', text: turn.text, choices: turn.choices, trait: turn.trait })
 
     const list = shortlist(turn.scores, deps.profiles)
     const { result } = await pickResult(history, turn.read, list, llm)

@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Notice } from './Notice'
 
-type Msg = { role: 'ai' | 'user'; text: string }
+type Msg = { role: 'ai' | 'user'; text: string; trait?: string }
 
 const MAX_CHARS = 500
 const TOTAL_QUESTIONS = 12
@@ -49,7 +49,7 @@ export function Chat({ onExit }: { onExit?: () => void }) {
       const data = await res.json().catch(() => ({}))
       if (!mounted.current) return
       if (res.ok && data.kind === 'ask') {
-        setHistory([...next, { role: 'ai', text: data.text }])
+        setHistory([...next, { role: 'ai', text: data.text, trait: data.trait }])
         setChoices(data.choices)
       } else if (res.ok && data.kind === 'result') {
         setDone(true)

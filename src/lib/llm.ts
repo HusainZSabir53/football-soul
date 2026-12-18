@@ -1,6 +1,7 @@
 import Groq from 'groq-sdk'
+import type { Trait } from './traits'
 
-export type ChatMsg = { role: 'ai' | 'user'; text: string; choices?: string[] }
+export type ChatMsg = { role: 'ai' | 'user'; text: string; choices?: string[]; trait?: Trait }
 export type Usage = { input: number; output: number }
 export type ToolDef = { name: string; description: string; parameters: Record<string, unknown> }
 

@@ -1,0 +1,61 @@
+import { randomUUID } from 'node:crypto'
+import { NextResponse, type NextRequest } from 'next/server'
+import { handleChat } from '@/lib/chatHandler'
+import { createGroqLlm } from '@/lib/llm'
+import { loadProfiles } from '@/lib/profiles'
+import { PgStore } from '@/lib/store'
+
+const REQUIRED_ENV = [
+  'RESULT_SECRET',
+  'GROQ_API_KEY',
+  'DATABASE_URL',
+  'GROQ_PRICE_IN_PER_M',
+  'GROQ_PRICE_OUT_PER_M',
+] as const
+
+export async function POST(request: NextRequest) {
+  const missing = REQUIRED_ENV.filter((k) => !process.env[k]?.trim())
+  if (missing.length) {
+    console.error(`chat route: missing env ${missing.join(', ')}`)
+    return NextResponse.json({ error: 'server_config' }, { status: 500 })
+  }
+
+  let body: unknown
+  try {
+    body = await request.json()
+  } catch {
+    body = null
+  }
+
+  const existing = request.cookies.get('fs_device')?.value
+  const device = existing || randomUUID()
+  const ip = request.headers.get('x-forwarded-for')?.split(',')[0].trim() || 'unknown'
+
+  let res: NextResponse
+  try {
+    const out = await handleChat(
+      body,
+      { device, ip },
+      {
+        llm: createGroqLlm(process.env.GROQ_API_KEY!),
+        store: new PgStore(process.env.DATABASE_URL!),
+        secret: process.env.RESULT_SECRET!,
+        profiles: loadProfiles(),
+      },
+    )
+    res = NextResponse.json(out.body, { status: out.status })
+  } catch (e) {
+    console.error('chat route failed', e)
+    res = NextResponse.json({ error: 'server_error' }, { status: 500 })
+  }
+  res.headers.set('Cache-Control', 'no-store')
+  if (!existing)
+    res.cookies.set('fs_device', device, {
+      httpOnly: true,
+      sameSite: 'lax',
+      secure: process.env.NODE_ENV === 'production',
+      maxAge: 60 * 60 * 24 * 365,
+      path: '/',
+    })
+  return res
+}

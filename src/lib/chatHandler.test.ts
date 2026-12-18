@@ -1,8 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { handleChat, type ChatDeps } from './chatHandler'
 import { LlmBusyError, LlmFormatError, type ChatMsg, type Llm } from './llm'
-import { validateProfiles } from './profiles'
-import sample from './__fixtures__/profiles.sample.json'
+import type { Kind, Profile } from './profiles'
 import { verifyResult } from './resultToken'
 import { shortlist } from './shortlist'
 import { MemoryStore } from './store'
@@ -11,8 +10,10 @@ import { TRAITS, type TraitScores } from './traits'
 const SECRET = 'test-secret'
 const ids = { device: 'dev-1', ip: '1.2.3.4' }
 const now = new Date('2026-12-18T10:00:00Z')
-const profiles = validateProfiles(sample)
 const scores = Object.fromEntries(TRAITS.map((t) => [t, 2])) as TraitScores
+const mk = (kind: Kind, n: number): Profile[] =>
+  Array.from({ length: n }, (_, i) => ({ id: `${kind}-${i}`, kind, name: `${kind} ${i}`, bio: 'bio', scores }))
+const profiles = [...mk('player', 6), ...mk('legend', 6), ...mk('team', 6), ...mk('style', 4)]
 const list = shortlist(scores, profiles)
 
 type Fake = { llm: Llm; calls: Parameters<Llm['callTool']>[0][] }
@@ -181,6 +182,56 @@ describe('handleChat', () => {
       status: 502,
       body: { error: 'confused' },
     })
+  })
+
+  it('records usage of both attempts when the model gives bad tool calls twice', async () => {
+    const llm: Llm = {
+      callTool: async () => ({ tool: 'ask_question', args: { text: '', choices: [] }, usage: { input: 1000, output: 100 } }),
+    }
+    const res = await handleChat({ history: [] }, ids, deps(llm))
+    expect(res).toEqual({ status: 502, body: { error: 'confused' } })
+    expect(await store.getSpend('2026-12')).toBeCloseTo((2 * (1000 * 1 + 100 * 2)) / 1e6, 12)
+  })
+
+  it('records the usage a format error carries, from the model layer', async () => {
+    const llm: Llm = {
+      callTool: async () => {
+        throw new LlmFormatError('No tool call in the reply', { input: 500, output: 50 })
+      },
+    }
+    const res = await handleChat({ history: [] }, ids, deps(llm))
+    expect(res.status).toBe(502)
+    expect(await store.getSpend('2026-12')).toBeCloseTo((2 * (500 * 1 + 50 * 2)) / 1e6, 12)
+  })
+
+  it('records the first attempt usage when the second attempt is rate limited', async () => {
+    let n = 0
+    const llm: Llm = {
+      callTool: async () => {
+        if (++n === 2) throw new LlmBusyError()
+        return { tool: 'ask_question', args: {}, usage: { input: 1000, output: 100 } }
+      },
+    }
+    const res = await handleChat({ history: [] }, ids, deps(llm))
+    expect(res).toEqual({ status: 429, body: { error: 'busy' } })
+    expect(await store.getSpend('2026-12')).toBeCloseTo((1000 * 1 + 100 * 2) / 1e6, 12)
+  })
+
+  it.each([
+    ['empty', []],
+    ['short', [...mk('player', 5), ...mk('legend', 5), ...mk('team', 5), ...mk('style', 2)]],
+  ])('returns 503 not_ready for an %s profile set, with no model call and no count', async (_n, few) => {
+    const { llm, calls } = fakeLlm()
+    const res = await handleChat({ history: [] }, ids, { ...deps(llm), profiles: few })
+    expect(res).toEqual({ status: 503, body: { error: 'not_ready' } })
+    expect(calls).toHaveLength(0)
+    expect(store.keys()).toHaveLength(0)
+  })
+
+  it('accepts exactly the shortlist sizes', async () => {
+    const { llm } = fakeLlm()
+    const exact = [...mk('player', 5), ...mk('legend', 5), ...mk('team', 5), ...mk('style', 3)]
+    expect((await handleChat({ history: [] }, ids, { ...deps(llm), profiles: exact })).status).toBe(200)
   })
 
   it('lets unexpected errors through for the route to turn into a 500', async () => {

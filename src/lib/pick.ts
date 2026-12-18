@@ -57,6 +57,8 @@ export async function pickResult(
       if (!(e instanceof LlmFormatError)) throw e
     }
   }
+  if (!list.player.length || !list.legend.length || !list.team.length || !list.style.length)
+    throw new LlmFormatError('No profiles to fall back on')
   return {
     result: {
       soul: 'Your Football Soul',

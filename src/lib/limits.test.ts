@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { checkRequest, recordUsage } from './limits'
 import { MemoryStore } from './store'
@@ -5,6 +6,7 @@ import { MemoryStore } from './store'
 const day1 = new Date('2026-12-18T10:00:00Z')
 const day2 = new Date('2026-12-19T10:00:00Z')
 const ids = { device: 'dev-1', ip: '1.2.3.4' }
+const SECRET = 'secret-a'
 
 beforeEach(() => {
   process.env.GROQ_PRICE_IN_PER_M = '0.15'
@@ -18,58 +20,73 @@ afterEach(() => {
 describe('checkRequest', () => {
   it('allows 42 requests a day per device, then blocks', async () => {
     const store = new MemoryStore()
-    for (let i = 1; i <= 42; i++) expect(await checkRequest(store, ids, day1)).toBe('ok')
-    expect(await checkRequest(store, ids, day1)).toBe('device_limit')
+    for (let i = 1; i <= 42; i++) expect(await checkRequest(store, ids, day1, SECRET)).toBe('ok')
+    expect(await checkRequest(store, ids, day1, SECRET)).toBe('device_limit')
   })
 
   it('resets the next day', async () => {
     const store = new MemoryStore()
-    for (let i = 0; i < 43; i++) await checkRequest(store, ids, day1)
-    expect(await checkRequest(store, ids, day2)).toBe('ok')
+    for (let i = 0; i < 43; i++) await checkRequest(store, ids, day1, SECRET)
+    expect(await checkRequest(store, ids, day2, SECRET)).toBe('ok')
   })
 
   it('counts days in UTC', async () => {
     const store = new MemoryStore()
-    for (let i = 0; i < 42; i++) await checkRequest(store, ids, new Date('2026-12-18T23:59:00Z'))
-    expect(await checkRequest(store, ids, new Date('2026-12-18T23:59:59Z'))).toBe('device_limit')
-    expect(await checkRequest(store, ids, new Date('2026-12-19T00:00:00Z'))).toBe('ok')
+    for (let i = 0; i < 42; i++) await checkRequest(store, ids, new Date('2026-12-18T23:59:00Z'), SECRET)
+    expect(await checkRequest(store, ids, new Date('2026-12-18T23:59:59Z'), SECRET)).toBe('device_limit')
+    expect(await checkRequest(store, ids, new Date('2026-12-19T00:00:00Z'), SECRET)).toBe('ok')
   })
 
   it('blocks the 201st request from one IP across different devices', async () => {
     const store = new MemoryStore()
     for (let i = 1; i <= 200; i++)
-      expect(await checkRequest(store, { device: `d${i}`, ip: '9.9.9.9' }, day1)).toBe('ok')
-    expect(await checkRequest(store, { device: 'd201', ip: '9.9.9.9' }, day1)).toBe('ip_limit')
+      expect(await checkRequest(store, { device: `d${i}`, ip: '9.9.9.9' }, day1, SECRET)).toBe('ok')
+    expect(await checkRequest(store, { device: 'd201', ip: '9.9.9.9' }, day1, SECRET)).toBe('ip_limit')
   })
 
   it('keeps other IPs and devices unaffected', async () => {
     const store = new MemoryStore()
-    for (let i = 0; i < 43; i++) await checkRequest(store, ids, day1)
-    expect(await checkRequest(store, { device: 'other', ip: '5.5.5.5' }, day1)).toBe('ok')
+    for (let i = 0; i < 43; i++) await checkRequest(store, ids, day1, SECRET)
+    expect(await checkRequest(store, { device: 'other', ip: '5.5.5.5' }, day1, SECRET)).toBe('ok')
   })
 
   it('stores only hashes, never raw ids', async () => {
     const store = new MemoryStore()
-    await checkRequest(store, ids, day1)
+    await checkRequest(store, ids, day1, SECRET)
     for (const key of store.keys()) {
       expect(key).not.toContain('dev-1')
       expect(key).not.toContain('1.2.3.4')
     }
   })
 
+  it('keys the ip and device hashes with the secret', async () => {
+    const a = new MemoryStore()
+    const b = new MemoryStore()
+    await checkRequest(a, ids, day1, 'secret-a')
+    await checkRequest(b, ids, day1, 'secret-b')
+    expect(a.keys()).toHaveLength(2)
+    expect(a.keys().sort()).not.toEqual(b.keys().sort())
+    const plain = createHash('sha256').update('1.2.3.4').digest('hex')
+    expect(a.keys().some((k) => k.includes(plain))).toBe(false)
+  })
+
+  it('refuses an empty secret', async () => {
+    await expect(checkRequest(new MemoryStore(), ids, day1, '')).rejects.toThrow(/secret/)
+  })
+
   it('returns budget once the month spend reaches 25.00, and a new month is ok', async () => {
     const store = new MemoryStore()
     await store.addSpend('2026-12', 24.99)
-    expect(await checkRequest(store, ids, day1)).toBe('ok')
+    expect(await checkRequest(store, ids, day1, SECRET)).toBe('ok')
     await store.addSpend('2026-12', 0.01)
-    expect(await checkRequest(store, ids, day1)).toBe('budget')
-    expect(await checkRequest(store, ids, new Date('2027-01-01T00:00:00Z'))).toBe('ok')
+    expect(await checkRequest(store, ids, day1, SECRET)).toBe('budget')
+    expect(await checkRequest(store, ids, new Date('2027-01-01T00:00:00Z'), SECRET)).toBe('ok')
   })
 
   it('does not count a request that is refused for budget', async () => {
     const store = new MemoryStore()
     await store.addSpend('2026-12', 25)
-    await checkRequest(store, ids, day1)
+    await checkRequest(store, ids, day1, SECRET)
     expect(store.keys()).toHaveLength(0)
   })
 })

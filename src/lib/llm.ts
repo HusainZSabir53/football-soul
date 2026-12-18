@@ -14,14 +14,20 @@ export interface Llm {
 }
 
 export class LlmBusyError extends Error {
-  constructor(message = 'The model is busy (rate limited)') {
+  constructor(
+    message = 'The model is busy (rate limited)',
+    readonly usage?: Usage,
+  ) {
     super(message)
     this.name = 'LlmBusyError'
   }
 }
 
 export class LlmFormatError extends Error {
-  constructor(message = 'The model did not return a valid tool call') {
+  constructor(
+    message = 'The model did not return a valid tool call',
+    readonly usage?: Usage,
+  ) {
     super(message)
     this.name = 'LlmFormatError'
   }
@@ -58,19 +64,16 @@ export function createGroqLlm(apiKey: string): Llm {
           throw new LlmFormatError('Groq rejected the tool call')
         throw e
       }
+      const usage = { input: res.usage?.prompt_tokens ?? 0, output: res.usage?.completion_tokens ?? 0 }
       const call = res.choices[0]?.message?.tool_calls?.[0]
-      if (!call) throw new LlmFormatError('No tool call in the reply')
+      if (!call) throw new LlmFormatError('No tool call in the reply', usage)
       let args: unknown
       try {
         args = JSON.parse(call.function.arguments)
       } catch {
-        throw new LlmFormatError('Tool arguments are not valid JSON')
+        throw new LlmFormatError('Tool arguments are not valid JSON', usage)
       }
-      return {
-        tool: call.function.name,
-        args,
-        usage: { input: res.usage?.prompt_tokens ?? 0, output: res.usage?.completion_tokens ?? 0 },
-      }
+      return { tool: call.function.name, args, usage }
     },
   }
 }

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { NextRequest } from 'next/server'
-import { POST } from './route'
+import { POST } from '@/app/api/chat/route'
 
 const post = () =>
   new NextRequest('http://localhost/api/chat', { method: 'POST', body: JSON.stringify({ history: [] }) })

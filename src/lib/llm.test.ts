@@ -89,6 +89,13 @@ describe('createGroqLlm', () => {
     await expect(createGroqLlm('key').callTool(req)).rejects.toBeInstanceOf(LlmFormatError)
   })
 
+  it('puts the call usage on a format error, so the caller can still count it', async () => {
+    create.mockResolvedValueOnce(reply(undefined))
+    await expect(createGroqLlm('key').callTool(req)).rejects.toMatchObject({ usage: { input: 12, output: 3 } })
+    create.mockResolvedValueOnce(reply([{ function: { name: 'x', arguments: '{oops' } }]))
+    await expect(createGroqLlm('key').callTool(req)).rejects.toMatchObject({ usage: { input: 12, output: 3 } })
+  })
+
   it('lets other errors through', async () => {
     create.mockRejectedValue(new Error('network down'))
     await expect(createGroqLlm('key').callTool(req)).rejects.toThrow('network down')

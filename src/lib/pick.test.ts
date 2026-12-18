@@ -67,6 +67,12 @@ describe('pickResult', () => {
     expect(usage).toEqual({ input: 200, output: 20 })
   })
 
+  it('throws LlmFormatError instead of a TypeError when a list is empty', async () => {
+    const bad = { args: { ...good, teamId: 'nope' } }
+    const { llm } = fakeLlm([bad, bad])
+    await expect(pickResult(history, READ, { ...list, team: [] }, llm)).rejects.toBeInstanceOf(LlmFormatError)
+  })
+
   it('falls back to the first of each list after two invalid calls', async () => {
     const bad = { args: { ...good, teamId: 'nope' } }
     const { llm, calls } = fakeLlm([bad, bad])

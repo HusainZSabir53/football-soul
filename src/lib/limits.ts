@@ -1,4 +1,4 @@
-import { createHash } from 'node:crypto'
+import { createHmac } from 'node:crypto'
 import type { Usage } from './llm'
 import type { CounterStore } from './store'
 
@@ -6,18 +6,20 @@ export const DEVICE_PER_DAY = 42
 export const IP_PER_DAY = 200
 export const MONTHLY_CAP_USD = 25
 
-const hash = (kind: string, value: string) =>
-  `${kind}:${createHash('sha256').update(value).digest('hex')}`
+const hash = (kind: string, value: string, secret: string) =>
+  `${kind}:${createHmac('sha256', secret).update(value).digest('hex')}`
 
 export async function checkRequest(
   store: CounterStore,
   ids: { device: string; ip: string },
   now: Date,
+  secret: string,
 ): Promise<'ok' | 'device_limit' | 'ip_limit' | 'budget'> {
+  if (!secret) throw new Error('checkRequest needs a non-empty secret to key the id hashes')
   if ((await store.getSpend(now.toISOString().slice(0, 7))) >= MONTHLY_CAP_USD) return 'budget'
   const day = now.toISOString().slice(0, 10)
-  if ((await store.incr(hash('device', ids.device), day)) > DEVICE_PER_DAY) return 'device_limit'
-  if ((await store.incr(hash('ip', ids.ip), day)) > IP_PER_DAY) return 'ip_limit'
+  if ((await store.incr(hash('device', ids.device, secret), day)) > DEVICE_PER_DAY) return 'device_limit'
+  if ((await store.incr(hash('ip', ids.ip, secret), day)) > IP_PER_DAY) return 'ip_limit'
   return 'ok'
 }
 

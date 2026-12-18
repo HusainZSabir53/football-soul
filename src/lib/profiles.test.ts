@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import sample from './__fixtures__/profiles.sample.json'
-import { validateProfiles } from './profiles'
+import { loadProfiles, validateProfiles } from './profiles'
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const fresh = () => structuredClone(sample) as Record<string, any>[]
@@ -60,4 +60,9 @@ describe('validateProfiles', () => {
     data[3].kind = 'manager'
     expect(() => validateProfiles(data)).toThrow(/legend-b.*kind/)
   })
+})
+
+it('loads the real profile file: 100 players, 40 legends, 60 teams, 10 styles', () => {
+  const count = (kind: string) => loadProfiles().filter((p) => p.kind === kind).length
+  expect([count('player'), count('legend'), count('team'), count('style')]).toEqual([100, 40, 60, 10])
 })

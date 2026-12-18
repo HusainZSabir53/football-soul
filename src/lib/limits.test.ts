@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { checkRequest, recordUsage } from './limits'
+import { checkRequest, ipBucket, recordUsage } from './limits'
 import { MemoryStore } from './store'
 
 const day1 = new Date('2026-12-18T10:00:00Z')
@@ -118,5 +118,23 @@ describe('recordUsage', () => {
     await expect(recordUsage(store, { input: 1, output: 1 }, day1)).rejects.toThrow(/GROQ_PRICE/)
     process.env.GROQ_PRICE_IN_PER_M = 'abc'
     await expect(recordUsage(store, { input: 1, output: 1 }, day1)).rejects.toThrow(/GROQ_PRICE/)
+  })
+})
+
+describe('ipBucket', () => {
+  it('keys an IPv6 address on its /64 and leaves IPv4 alone', () => {
+    expect(ipBucket('2001:db8:1:2:aaaa:bbbb:cccc:dddd')).toBe(ipBucket('2001:0db8:0001:0002::1'))
+    expect(ipBucket('2001:db8:1:2::1')).not.toBe(ipBucket('2001:db8:1:3::1'))
+    expect(ipBucket('::1')).toBe('0:0:0:0::/64')
+    expect(ipBucket('::ffff:1.2.3.4')).toBe('1.2.3.4')
+    expect(ipBucket('1.2.3.4')).toBe('1.2.3.4')
+    expect(ipBucket('unknown')).toBe('unknown')
+  })
+
+  it('counts two addresses in one /64 against the same ip limit', async () => {
+    const store = new MemoryStore()
+    for (let i = 0; i < 200; i++)
+      await checkRequest(store, { device: `d${i}`, ip: `2001:db8:1:2::${i.toString(16)}` }, day1, SECRET)
+    expect(await checkRequest(store, { device: 'x', ip: '2001:db8:1:2:ffff::9' }, day1, SECRET)).toBe('ip_limit')
   })
 })

@@ -31,7 +31,7 @@ const MODEL = 'openai/gpt-oss-120b'
 const OPENING = 'The chat has just opened. Say hello and ask your first question.'
 
 export function createGroqLlm(apiKey: string): Llm {
-  const groq = new Groq({ apiKey })
+  const groq = new Groq({ apiKey, maxRetries: 0 })
   return {
     async callTool({ system, messages, tools, force }) {
       let res
@@ -54,6 +54,8 @@ export function createGroqLlm(apiKey: string): Llm {
       } catch (e) {
         if (e instanceof Groq.RateLimitError || (e as { status?: number })?.status === 429)
           throw new LlmBusyError()
+        if (e instanceof Groq.BadRequestError || (e as { status?: number })?.status === 400)
+          throw new LlmFormatError('Groq rejected the tool call')
         throw e
       }
       const call = res.choices[0]?.message?.tool_calls?.[0]

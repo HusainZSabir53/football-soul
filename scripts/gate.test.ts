@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { gateReport, type PersonaRun } from './gate'
+import { LlmBusyError, type Llm } from '@/lib/llm'
+import { gateReport, retryBusy, type PersonaRun } from './gate'
 
 const res = (playerId: string, teamId = 't') => ({
   soul: 's',
@@ -85,5 +86,46 @@ describe('gateReport', () => {
     const r = gateReport(spread(10).map((x) => ({ ...x, judgeFits: false })))
     expect(r.pass).toBe(false)
     expect(r.failures.length).toBeGreaterThan(0)
+  })
+
+  it('leaves judge errors out of the fit rate and counts them', () => {
+    const runs = spread(10).map((r, i) => ({ ...r, judgeFits: i < 3 ? null : true }))
+    const r = gateReport(runs)
+    expect(r.judgeErrors).toBe(3)
+    expect(r.judgeFitRate).toBe(1)
+    expect(r.pass).toBe(true)
+    const mixed = spread(10).map((r, i) => ({ ...r, judgeFits: i === 0 ? null : i !== 1 }))
+    expect(gateReport(mixed).judgeFitRate).toBeCloseTo(8 / 9)
+    expect(gateReport(mixed).failures.some((f) => f.includes('judge'))).toBe(true)
+  })
+})
+
+describe('retryBusy', () => {
+  const ok = { tool: 't', args: {}, usage: { input: 1, output: 1 } }
+  const flaky = (busyTimes: number, error: Error = new LlmBusyError()) => {
+    let calls = 0
+    const llm: Llm = {
+      async callTool() {
+        if (calls++ < busyTimes) throw error
+        return ok
+      },
+    }
+    return { llm, calls: () => calls }
+  }
+  const req = { system: '', messages: [], tools: [] }
+
+  it('retries a busy call up to 2 times', async () => {
+    const two = flaky(2)
+    await expect(retryBusy(two.llm, 0).callTool(req)).resolves.toBe(ok)
+    expect(two.calls()).toBe(3)
+    const three = flaky(3)
+    await expect(retryBusy(three.llm, 0).callTool(req)).rejects.toBeInstanceOf(LlmBusyError)
+    expect(three.calls()).toBe(3)
+  })
+
+  it('does not retry other errors', async () => {
+    const f = flaky(1, new Error('boom'))
+    await expect(retryBusy(f.llm, 0).callTool(req)).rejects.toThrow('boom')
+    expect(f.calls()).toBe(1)
   })
 })

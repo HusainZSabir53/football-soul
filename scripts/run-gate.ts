@@ -6,8 +6,8 @@ import { pickResult } from '@/lib/pick'
 import { loadProfiles, validateProfiles, type Kind, type Profile } from '@/lib/profiles'
 import type { SoulResult } from '@/lib/resultToken'
 import { shortlist } from '@/lib/shortlist'
-import { TRAITS, type TraitScores } from '@/lib/traits'
-import { gateReport, type PersonaRun } from './gate'
+import { TRAITS, TRAIT_LABELS, type TraitScores } from '@/lib/traits'
+import { gateReport, retryBusy, type PersonaRun } from './gate'
 import { PERSONAS, type Persona } from './personas'
 
 // Usage: npx tsx --env-file=.env.local scripts/run-gate.ts [--personas N] [--runs N] [--profiles path] [--out path] [--dry-run]
@@ -19,7 +19,7 @@ const flag = (name: string) => {
 const dryRun = args.includes('--dry-run')
 const runsEach = Number(flag('runs') ?? 5)
 const personaCount = Number(flag('personas') ?? PERSONAS.length)
-const out = flag('out') ?? 'docs/gate-report.md'
+const out = flag('out') ?? (dryRun ? 'docs/gate-report.dry-run.md' : 'docs/gate-report.md')
 const profilesPath = flag('profiles')
 const MAX_CHAT_STEPS = 13
 
@@ -46,7 +46,12 @@ const VERDICT_TOOL: ToolDef = {
 const fanSystem = (p: Persona) =>
   `You are playing a person chatting with a football quiz bot. Stay in character and reply as this person, in one or two short, natural sentences. The bot offers tap choices: you may pick one or answer in your own words. Never say you are an AI or a character.\n\nThe person: ${p.brief}`
 
-const JUDGE_SYSTEM = `You judge a football-personality quiz. You get a chat between a quiz bot and a fan, and the result the bot gave the fan. Decide if the result fits what this fan actually said: the soul name, the picks and the reason should match the fan's values and answers. If the fan gave almost nothing to go on, a sensible neutral result fits. Answer by calling the verdict tool.`
+const JUDGE_SYSTEM = `You judge a football-personality quiz. You get a chat between a quiz bot and a fan, and the result the bot gave the fan, with each picked profile's bio and trait scores. Trait scores run from -5 (the first word) to +5 (the second word): ${TRAITS.map((t) => `${TRAIT_LABELS[t][0]}/${TRAIT_LABELS[t][1]}`).join(', ')}. Decide if the result fits what this fan actually said: compare the fan's own words with each pick's bio and scores, and with the soul name and reason. The reason is the bot's own claim, so don't trust it on its own. Answer by calling the verdict tool.`
+
+const describePick = (label: string, p: Profile | undefined, id: string) =>
+  p
+    ? `${label}: ${p.name}. ${p.bio} Scores: ${TRAITS.map((t) => `${t} ${p.scores[t]}`).join(', ')}`
+    : `${label}: ${id}`
 
 const transcript = (history: ChatMsg[]) =>
   history.map((m) => `${m.role === 'ai' ? 'Bot' : 'Fan'}: ${m.text}`).join('\n')
@@ -92,7 +97,7 @@ const addUsage = (u: Usage) => {
 async function simulate(persona: Persona, profiles: Profile[], llm: Llm) {
   const history: ChatMsg[] = []
   let result: SoulResult | null = null
-  let judgeFits = false
+  let judgeFits: boolean | null = false
   try {
     for (let step = 0; step < MAX_CHAT_STEPS; step++) {
       const { turn, usage } = await nextTurn(history, llm)
@@ -118,15 +123,19 @@ async function simulate(persona: Persona, profiles: Profile[], llm: Llm) {
       const text = (fan.args as { text?: unknown }).text
       history.push({ role: 'user', text: typeof text === 'string' && text.trim() ? text : '...' })
     }
-    if (result) {
-      const names = (id: string) => profiles.find((p) => p.id === id)?.name ?? id
-      const r = result
+  } catch (e) {
+    console.warn(`  ${persona.name}: run failed, ${e instanceof Error ? e.message : String(e)}`)
+  }
+  if (result) {
+    const r = result
+    const pick = (label: string, id: string) => describePick(label, profiles.find((p) => p.id === id), id)
+    try {
       const verdict = await llm.callTool({
         system: JUDGE_SYSTEM,
         messages: [
           {
             role: 'user',
-            text: `Chat:\n${transcript(history)}\n\nResult:\nSoul: ${r.soul}\nPlayer: ${names(r.playerId)}\nLegend: ${names(r.legendId)}\nTeam: ${names(r.teamId)}\nStyle: ${names(r.styleId)}\nWhy: ${r.why}\n\nDoes this result fit this chat?`,
+            text: `Chat:\n${transcript(history)}\n\nResult:\nSoul: ${r.soul}\n${pick('Player', r.playerId)}\n${pick('Legend', r.legendId)}\n${pick('Team', r.teamId)}\n${pick('Style', r.styleId)}\nWhy (the bot's reason): ${r.why}\n\nDoes this result fit this chat?`,
           },
         ],
         tools: [VERDICT_TOOL],
@@ -134,9 +143,10 @@ async function simulate(persona: Persona, profiles: Profile[], llm: Llm) {
       })
       addUsage(verdict.usage)
       judgeFits = (verdict.args as { fits?: unknown }).fits === true
+    } catch (e) {
+      judgeFits = null
+      console.warn(`  ${persona.name}: judge error, ${e instanceof Error ? e.message : String(e)}`)
     }
-  } catch (e) {
-    console.warn(`  ${persona.name}: run failed, ${e instanceof Error ? e.message : String(e)}`)
   }
   return { run: { persona: persona.name, adversarial: persona.adversarial, result, judgeFits } satisfies PersonaRun, history }
 }
@@ -151,7 +161,7 @@ async function main() {
   else {
     const key = process.env.GROQ_API_KEY
     if (!key) throw new Error('GROQ_API_KEY is not set')
-    llm = createGroqLlm(key)
+    llm = retryBusy(createGroqLlm(key))
   }
 
   const personas = PERSONAS.slice(0, personaCount)
@@ -169,11 +179,16 @@ async function main() {
   const report = gateReport(runs)
   const names = (id: string) => profiles.find((p) => p.id === id)?.name ?? id
   const spot = [...chats.filter((c) => c.run.adversarial), ...chats.filter((c) => !c.run.adversarial)].slice(0, 5)
+  const advJudged = runs.filter((r) => r.adversarial && r.result && r.judgeFits !== null)
+  const adversarialFit = advJudged.length
+    ? `${Math.round((advJudged.filter((r) => r.judgeFits).length / advJudged.length) * 100)}% of ${advJudged.length} judged runs`
+    : 'no judged adversarial runs'
   const lines = [
     `# Persona launch gate: ${report.pass ? 'PASS' : 'FAIL'}${dryRun ? ' (dry run, scripted model)' : ''}`,
     '',
     `- Runs: ${runs.length} (${personas.length} personas x ${runsEach})`,
-    `- Judge fit rate: ${Math.round(report.judgeFitRate * 100)}%`,
+    `- Judge fit rate: ${Math.round(report.judgeFitRate * 100)}% (judge errors, left out: ${report.judgeErrors})`,
+    `- Adversarial judge fit rate: ${adversarialFit}`,
     `- Biggest winner: ${names(report.maxShare.id)} (${report.maxShare.id}), ${Math.round(report.maxShare.share * 100)}% of non-adversarial runs`,
     `- Tokens used: ${total.input} in, ${total.output} out`,
     '',
@@ -193,7 +208,7 @@ async function main() {
       ...history.map((m) => `- ${m.role === 'ai' ? 'Bot' : 'Fan'}: ${m.text}`),
       '',
       run.result
-        ? `Result: ${run.result.soul}, player ${names(run.result.playerId)}, legend ${names(run.result.legendId)}, team ${names(run.result.teamId)}, style ${names(run.result.styleId)}. ${run.result.why} (judge: ${run.judgeFits ? 'fits' : 'does not fit'})`
+        ? `Result: ${run.result.soul}, player ${names(run.result.playerId)}, legend ${names(run.result.legendId)}, team ${names(run.result.teamId)}, style ${names(run.result.styleId)}. ${run.result.why} (judge: ${run.judgeFits === null ? 'error' : run.judgeFits ? 'fits' : 'does not fit'})`
         : 'Result: none',
       '',
     ]),

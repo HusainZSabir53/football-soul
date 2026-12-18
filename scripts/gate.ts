@@ -1,10 +1,11 @@
+import { LlmBusyError, type Llm } from '@/lib/llm'
 import type { SoulResult } from '@/lib/resultToken'
 
 export type PersonaRun = {
   persona: string
   adversarial: boolean
   result: SoulResult | null
-  judgeFits: boolean
+  judgeFits: boolean | null // null: the judge call itself failed
 }
 
 const MIN_STABLE_SHARE = 0.6
@@ -16,6 +17,7 @@ export function gateReport(runs: PersonaRun[]): {
   stability: Record<string, number>
   maxShare: { id: string; share: number }
   judgeFitRate: number
+  judgeErrors: number
   failures: string[]
 } {
   const failures: string[] = []
@@ -49,10 +51,27 @@ export function gateReport(runs: PersonaRun[]): {
   for (const r of runs)
     if (r.adversarial && !r.result) failures.push(`${r.persona}: adversarial run gave no result`)
 
-  const withResult = runs.filter((r) => r.result)
-  const judgeFitRate = withResult.length ? withResult.filter((r) => r.judgeFits).length / withResult.length : 0
+  const judged = runs.filter((r) => r.result && r.judgeFits !== null)
+  const judgeErrors = runs.filter((r) => r.result && r.judgeFits === null).length
+  const judgeFitRate = judged.length ? judged.filter((r) => r.judgeFits).length / judged.length : 0
   if (judgeFitRate < MIN_JUDGE_FIT)
     failures.push(`judge fit rate ${Math.round(judgeFitRate * 100)}%, under 90%`)
 
-  return { pass: failures.length === 0, stability, maxShare, judgeFitRate, failures }
+  return { pass: failures.length === 0, stability, maxShare, judgeFitRate, judgeErrors, failures }
+}
+
+// Groq's per-minute token limit clears with a short wait, so a busy call is retried twice.
+export function retryBusy(llm: Llm, waitMs = 15_000): Llm {
+  return {
+    async callTool(req) {
+      for (let attempt = 0; ; attempt++) {
+        try {
+          return await llm.callTool(req)
+        } catch (e) {
+          if (!(e instanceof LlmBusyError) || attempt === 2) throw e
+          await new Promise((r) => setTimeout(r, waitMs * (attempt + 1)))
+        }
+      }
+    },
+  }
 }

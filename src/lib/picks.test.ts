@@ -16,6 +16,12 @@ describe('soulLines', () => {
     expect(soulLines('The Show-Stopper', 310, 1.2, 220)).toEqual(soulLines('The Show-Stopper', 310, 1.2))
   })
 
+  it('packs a soul of 5+ words into lines of about 12 characters', () => {
+    const lines = soulLines('The Joyful Rebel Of The Left Wing', 310, 1.2, 200)
+    expect(lines.map((l) => l.text)).toEqual(['The Joyful', 'Rebel Of The', 'Left Wing'])
+    expect(soulLines('The Quiet Show-Stopper Of Spain', 310).map((l) => l.text)).toEqual(['The Quiet', 'Show-Stopper', 'Of Spain'])
+  })
+
   it('shrinks a long word so it fits the width', () => {
     const [line] = soulLines('Unconditionally', 300)
     expect(line.size * line.text.length * 0.5).toBeLessThanOrEqual(300)

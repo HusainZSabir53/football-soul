@@ -1065,7 +1065,7 @@
     "kind": "player",
     "id": "luka-modric",
     "name": "Luka Modrić",
-    "bio": "Croatian midfield maestro who won five Champions Leagues at Real Madrid and is still playing at the top.",
+    "bio": "Croatian midfield maestro who won six Champions Leagues at Real Madrid and is still playing at the top.",
     "club": "AC Milan",
     "league": "Serie A",
     "scores": {
@@ -1135,7 +1135,7 @@
   },
   {
     "kind": "player",
-    "id": "kenan-y-ld-z",
+    "id": "kenan-yildiz",
     "name": "Kenan Yıldız",
     "bio": "Turkish youngster wearing Juventus's number 10 who dribbles and shoots with both feet.",
     "club": "Juventus",
@@ -1156,8 +1156,8 @@
     "id": "ademola-lookman",
     "name": "Ademola Lookman",
     "bio": "Nigerian winger who scored a hat-trick in the 2024 Europa League final. Quick, direct and fearless.",
-    "club": "Atalanta",
-    "league": "Serie A",
+    "club": "Atlético Madrid",
+    "league": "La Liga",
     "scores": {
       "talent_grind": -2,
       "flair_discipline": -2,
@@ -1709,13 +1709,13 @@
     "women": true,
     "scores": {
       "talent_grind": 0,
-      "flair_discipline": 2,
+      "flair_discipline": 4,
       "attack_defence": 5,
       "loyalty_ambition": 1,
-      "star_system": -1,
+      "star_system": 3,
       "risk_control": -1,
-      "heart_head": -2,
-      "underdog_winner": -2
+      "heart_head": 3,
+      "underdog_winner": -3
     }
   },
   {
@@ -1798,7 +1798,7 @@
     "kind": "player",
     "id": "linda-caicedo",
     "name": "Linda Caicedo",
-    "bio": "Colombian teenage star who dazzles with speed and trickery after growing up in a small town.",
+    "bio": "Colombian young star who dazzles with speed and trickery after growing up in a small town.",
     "club": "Real Madrid",
     "league": "Liga F",
     "women": true,
@@ -1906,7 +1906,7 @@
       "star_system": -2,
       "risk_control": -1,
       "heart_head": 0,
-      "underdog_winner": -1
+      "underdog_winner": -3
     }
   },
   {
@@ -1922,7 +1922,7 @@
       "star_system": -2,
       "risk_control": -2,
       "heart_head": -3,
-      "underdog_winner": -2
+      "underdog_winner": -3
     }
   },
   {
@@ -1932,13 +1932,13 @@
     "bio": "England and Manchester United hero who survived the 1958 Munich air disaster and won the 1966 World Cup and 1968 European Cup.",
     "scores": {
       "talent_grind": 1,
-      "flair_discipline": 2,
-      "attack_defence": -2,
-      "loyalty_ambition": -3,
+      "flair_discipline": 3,
+      "attack_defence": -4,
+      "loyalty_ambition": -4,
       "star_system": 2,
       "risk_control": 2,
       "heart_head": -3,
-      "underdog_winner": 0
+      "underdog_winner": 3
     }
   },
   {
@@ -2226,7 +2226,7 @@
       "star_system": -3,
       "risk_control": -2,
       "heart_head": -3,
-      "underdog_winner": -1
+      "underdog_winner": -3
     }
   },
   {
@@ -2237,12 +2237,12 @@
     "scores": {
       "talent_grind": 3,
       "flair_discipline": -1,
-      "attack_defence": 0,
+      "attack_defence": -3,
       "loyalty_ambition": -3,
-      "star_system": -1,
+      "star_system": -3,
       "risk_control": -2,
       "heart_head": -5,
-      "underdog_winner": -2
+      "underdog_winner": -3
     }
   },
   {
@@ -2253,12 +2253,12 @@
     "scores": {
       "talent_grind": 5,
       "flair_discipline": 3,
-      "attack_defence": 0,
-      "loyalty_ambition": 2,
+      "attack_defence": -3,
+      "loyalty_ambition": 3,
       "star_system": -4,
-      "risk_control": 2,
+      "risk_control": 3,
       "heart_head": 0,
-      "underdog_winner": 2
+      "underdog_winner": 4
     }
   },
   {
@@ -2799,7 +2799,7 @@
     "follow": {
       "facts": [
         "Diego Simeone has coached them since 2011.",
-        "Lost two Champions League finals, in 2014 and 2016, both to Real Madrid.",
+        "Lost the 2014 and 2016 finals, both to Real Madrid.",
         "Fans call the team \"Los Colchoneros\", the mattress makers."
       ],
       "classicMatch": "Barcelona, 2014. Godín's header earns a 1–1 draw at Camp Nou and Atlético win the league title."
@@ -3198,7 +3198,7 @@
     },
     "follow": {
       "facts": [
-        "The only French club to have won the Champions League (1993).",
+        "The first French club to win the Champions League (1993).",
         "Play at the Stade Vélodrome, one of France's loudest stadiums.",
         "Their fierce rivals are PSG and the match is called \"Le Classique\"."
       ],
@@ -3400,7 +3400,7 @@
       "facts": [
         "They are Brazil's most-supported club.",
         "Zico played here and is their greatest hero.",
-        "Won the Copa Libertadores in 2019."
+        "Won the Copa Libertadores in 2019 and 2022."
       ],
       "classicMatch": "Lima, 2019. Gabigol scores twice in injury time to beat River Plate 2–1 and win the Copa Libertadores."
     }
@@ -3588,12 +3588,12 @@
     "league": "International",
     "scores": {
       "talent_grind": 0,
-      "flair_discipline": 1,
+      "flair_discipline": 3,
       "attack_defence": 1,
       "loyalty_ambition": 0,
-      "star_system": -2,
+      "star_system": -3,
       "risk_control": 2,
-      "heart_head": -3,
+      "heart_head": -5,
       "underdog_winner": -3
     },
     "follow": {
@@ -3638,13 +3638,13 @@
     "league": "International",
     "scores": {
       "talent_grind": -2,
-      "flair_discipline": 1,
-      "attack_defence": 0,
+      "flair_discipline": -3,
+      "attack_defence": -3,
       "loyalty_ambition": 1,
       "star_system": -3,
       "risk_control": 1,
       "heart_head": 1,
-      "underdog_winner": 2
+      "underdog_winner": 4
     },
     "follow": {
       "facts": [

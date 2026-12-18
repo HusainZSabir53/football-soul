@@ -56,3 +56,10 @@ input:focus-visible {
   .fanL, .fanR, .stamp, .rise, .pop, .live, .peel { animation: none; }
   .tk, .choice { transition: none; }
 }
+
+.dropcap::first-letter {
+  float: left;
+  padding: 6px 3px 0 0;
+  font: 900 70px/0.72 var(--d);
+  color: #d7262e;
+}

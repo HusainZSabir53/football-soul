@@ -1,0 +1,36 @@
+import type { Profile } from './profiles'
+import type { SoulResult } from './resultToken'
+
+export interface Picks {
+  player: Profile
+  legend: Profile
+  team: Profile & { follow: NonNullable<Profile['follow']> }
+  style: Profile
+}
+
+// A profile removed after the link was made gives null.
+export function findPicks(result: SoulResult, profiles: Profile[]): Picks | null {
+  const get = (id: string, kind: Profile['kind']) => profiles.find((p) => p.id === id && p.kind === kind)
+  const player = get(result.playerId, 'player')
+  const legend = get(result.legendId, 'legend')
+  const team = get(result.teamId, 'team')
+  const style = get(result.styleId, 'style')
+  if (!player || !legend || !team?.follow || !style) return null
+  return { player, legend, team: { ...team, follow: team.follow }, style }
+}
+
+export const kitNumber = (soul: string) => ([...soul].reduce((n, c) => n + c.charCodeAt(0), 0) % 99) + 1
+
+// "The Show-Stopper" -> The / Show- / Stopper, each with a font size that fits `width` px.
+export function soulLines(soul: string, width: number, cap = 1): { text: string; size: number }[] {
+  const words = soul.trim().split(/\s+/).flatMap((w) => w.match(/[^-]+-?/g) ?? [w])
+  return words.map((text, i) => {
+    const small = i === 0 && words.length > 1 && /^the$/i.test(text)
+    const max = (small ? 42 : i === words.length - 1 ? 90 : 66) * cap
+    return { text, size: Math.min(max, Math.floor(width / (text.length * 0.5))) }
+  })
+}
+
+// Biggest font size (up to `max`) at which the longest word of `name` still fits `width` px.
+export const fitName = (name: string, width: number, max: number) =>
+  Math.min(max, Math.floor(width / (Math.max(...name.split(/\s+/).map((w) => w.length)) * 0.5)))

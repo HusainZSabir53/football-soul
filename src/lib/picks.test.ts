@@ -1,0 +1,33 @@
+import { describe, expect, it } from 'vitest'
+import { fitName, kitNumber, soulLines } from './picks'
+
+describe('soulLines', () => {
+  it('splits "The Show-Stopper" into The / Show- / Stopper, The smallest and the last word biggest', () => {
+    const lines = soulLines('The Show-Stopper', 300)
+    expect(lines.map((l) => l.text)).toEqual(['The', 'Show-', 'Stopper'])
+    expect(lines[0].size).toBeLessThan(lines[1].size)
+    expect(lines[1].size).toBeLessThan(lines[2].size)
+  })
+
+  it('shrinks a long word so it fits the width', () => {
+    const [line] = soulLines('Unconditionally', 300)
+    expect(line.size * line.text.length * 0.5).toBeLessThanOrEqual(300)
+  })
+})
+
+describe('fitName', () => {
+  it('fits the longest word and never exceeds max', () => {
+    expect(fitName('Mo Salah', 1000, 33)).toBe(33)
+    expect(fitName('Liverpool', 90, 31)).toBe(20)
+  })
+})
+
+describe('kitNumber', () => {
+  it('is stable and between 1 and 99', () => {
+    expect(kitNumber('The Show-Stopper')).toBe(kitNumber('The Show-Stopper'))
+    for (const s of ['a', 'The Joyful Rebel', 'zzzzzzzzzzzzzzzzzzz']) {
+      expect(kitNumber(s)).toBeGreaterThanOrEqual(1)
+      expect(kitNumber(s)).toBeLessThanOrEqual(99)
+    }
+  })
+})

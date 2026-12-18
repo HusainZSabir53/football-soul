@@ -28,7 +28,7 @@ vi.mock('groq-sdk', () => {
 })
 
 import Groq from 'groq-sdk'
-import { LlmBusyError, LlmDailyQuotaError, LlmFormatError, createGroqLlm } from './llm'
+import { LlmBusyError, LlmDailyQuotaError, LlmFormatError, createGroqLlm, spentUntil } from './llm'
 
 type MockErrors = Record<'RateLimitError' | 'BadRequestError' | 'APIConnectionTimeoutError', new (m: string, h?: Record<string, string>) => Error>
 const Errors = Groq as unknown as MockErrors
@@ -44,10 +44,17 @@ const reply = (toolCalls: unknown) => ({
   usage: { prompt_tokens: 12, completion_tokens: 3 },
 })
 
+const ok = reply([{ function: { name: 'x', arguments: '{}' } }])
+const daily = () =>
+  new Errors.RateLimitError('Rate limit reached on requests per day (RPD): Limit 100, Used 100', { 'retry-after': '82000' })
+const busy = (retryAfter = '30') => new Errors.RateLimitError('tokens per minute (TPM)', { 'retry-after': retryAfter })
+const models = () => create.mock.calls.map((c) => c[0].model)
+
 describe('createGroqLlm', () => {
   beforeEach(() => {
     create.mockReset()
     ctor.mockClear()
+    spentUntil.clear()
   })
 
   it('maps a tool call to tool, args and usage, and sends the right request', async () => {
@@ -83,6 +90,7 @@ describe('createGroqLlm', () => {
   it('turns a 429 into LlmBusyError', async () => {
     create.mockRejectedValue(new Errors.RateLimitError('slow down'))
     await expect(createGroqLlm('key').callTool(req)).rejects.toBeInstanceOf(LlmBusyError)
+    expect(create).toHaveBeenCalledTimes(3)
   })
 
   it.each([
@@ -91,21 +99,23 @@ describe('createGroqLlm', () => {
   ])('turns a 429 into LlmDailyQuotaError when %s', async (_, message, headers) => {
     create.mockRejectedValue(new Errors.RateLimitError(message, headers))
     await expect(createGroqLlm('key').callTool(req)).rejects.toBeInstanceOf(LlmDailyQuotaError)
-    expect(create).toHaveBeenCalledTimes(1)
+    expect(create).toHaveBeenCalledTimes(3)
   })
 
   it('waits a short retry-after and retries once', async () => {
     vi.useFakeTimers()
     try {
       create
-        .mockRejectedValueOnce(new Errors.RateLimitError('tokens per minute (TPM)', { 'retry-after': '4' }))
-        .mockResolvedValueOnce(reply([{ function: { name: 'x', arguments: '{}' } }]))
+        .mockRejectedValueOnce(busy('4'))
+        .mockRejectedValueOnce(busy('4'))
+        .mockRejectedValueOnce(busy('4'))
+        .mockResolvedValueOnce(ok)
       const p = createGroqLlm('key').callTool(req)
       await vi.advanceTimersByTimeAsync(3900)
-      expect(create).toHaveBeenCalledTimes(1)
+      expect(create).toHaveBeenCalledTimes(3)
       await vi.advanceTimersByTimeAsync(200)
       await expect(p).resolves.toMatchObject({ tool: 'x' })
-      expect(create).toHaveBeenCalledTimes(2)
+      expect(models()).toEqual(['openai/gpt-oss-120b', 'openai/gpt-oss-20b', 'qwen/qwen3.8-27b', 'openai/gpt-oss-120b'])
     } finally {
       vi.useRealTimers()
     }
@@ -114,21 +124,21 @@ describe('createGroqLlm', () => {
   it('gives up with busy when the retry is rate limited again, after one retry only', async () => {
     vi.useFakeTimers()
     try {
-      create.mockRejectedValue(new Errors.RateLimitError('tokens per minute (TPM)', { 'retry-after': '2' }))
+      create.mockRejectedValue(busy('2'))
       const p = createGroqLlm('key').callTool(req)
       const assertion = expect(p).rejects.toBeInstanceOf(LlmBusyError)
       await vi.advanceTimersByTimeAsync(5000)
       await assertion
-      expect(create).toHaveBeenCalledTimes(2)
+      expect(create).toHaveBeenCalledTimes(4)
     } finally {
       vi.useRealTimers()
     }
   })
 
   it('does not wait for a retry-after between 10 and 60 seconds', async () => {
-    create.mockRejectedValue(new Errors.RateLimitError('tokens per minute (TPM)', { 'retry-after': '30' }))
+    create.mockRejectedValue(busy('30'))
     await expect(createGroqLlm('key').callTool(req)).rejects.toBeInstanceOf(LlmBusyError)
-    expect(create).toHaveBeenCalledTimes(1)
+    expect(create).toHaveBeenCalledTimes(3)
   })
 
   it('turns a timeout into LlmBusyError', async () => {
@@ -139,6 +149,7 @@ describe('createGroqLlm', () => {
   it('turns a 400 into LlmFormatError', async () => {
     create.mockRejectedValue(new Errors.BadRequestError('tool_use_failed'))
     await expect(createGroqLlm('key').callTool(req)).rejects.toBeInstanceOf(LlmFormatError)
+    expect(create).toHaveBeenCalledTimes(1)
   })
 
   it('throws LlmFormatError when there is no tool call or the arguments are not JSON', async () => {
@@ -158,5 +169,70 @@ describe('createGroqLlm', () => {
   it('lets other errors through', async () => {
     create.mockRejectedValue(new Error('network down'))
     await expect(createGroqLlm('key').callTool(req)).rejects.toThrow('network down')
+  })
+
+  it('uses the next model when the first hits its daily quota, and skips it on the next call', async () => {
+    create.mockRejectedValueOnce(daily()).mockResolvedValue(ok)
+    const llm = createGroqLlm('key')
+    await expect(llm.callTool(req)).resolves.toMatchObject({ tool: 'x', usage: { input: 12, output: 3 } })
+    await llm.callTool(req)
+    expect(models()).toEqual(['openai/gpt-oss-120b', 'openai/gpt-oss-20b', 'openai/gpt-oss-20b'])
+  })
+
+  it('uses the next model right away when the first is busy, without marking it spent', async () => {
+    create.mockRejectedValueOnce(busy()).mockResolvedValue(ok)
+    const llm = createGroqLlm('key')
+    await llm.callTool(req)
+    await llm.callTool(req)
+    expect(models()).toEqual(['openai/gpt-oss-120b', 'openai/gpt-oss-20b', 'openai/gpt-oss-120b'])
+  })
+
+  it('throws the daily error without any request when every model is spent', async () => {
+    create.mockRejectedValue(daily())
+    const llm = createGroqLlm('key')
+    await expect(llm.callTool(req)).rejects.toBeInstanceOf(LlmDailyQuotaError)
+    create.mockClear()
+    await expect(llm.callTool(req)).rejects.toBeInstanceOf(LlmDailyQuotaError)
+    expect(create).not.toHaveBeenCalled()
+  })
+
+  it('forgets a spent model after its retry-after', async () => {
+    vi.useFakeTimers()
+    try {
+      create.mockRejectedValueOnce(daily()).mockResolvedValue(ok)
+      const llm = createGroqLlm('key')
+      await llm.callTool(req)
+      await vi.advanceTimersByTimeAsync(82_001_000)
+      await llm.callTool(req)
+      expect(models()).toEqual(['openai/gpt-oss-120b', 'openai/gpt-oss-20b', 'openai/gpt-oss-120b'])
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('treats a timeout like busy and tries the next model', async () => {
+    create.mockRejectedValueOnce(new Errors.APIConnectionTimeoutError('Request timed out.')).mockResolvedValue(ok)
+    await expect(createGroqLlm('key').callTool(req)).resolves.toMatchObject({ tool: 'x' })
+    expect(models()).toEqual(['openai/gpt-oss-120b', 'openai/gpt-oss-20b'])
+  })
+
+  it('stays within 50 seconds when every model times out', async () => {
+    vi.useFakeTimers()
+    try {
+      create.mockImplementation(
+        (_body, opts: { timeout: number }) =>
+          new Promise((_, reject) =>
+            setTimeout(() => reject(new Errors.APIConnectionTimeoutError('Request timed out.')), opts.timeout),
+          ),
+      )
+      const p = createGroqLlm('key').callTool(req)
+      const assertion = expect(p).rejects.toBeInstanceOf(LlmBusyError)
+      await vi.advanceTimersByTimeAsync(60_000)
+      await assertion
+      expect(create).toHaveBeenCalledTimes(2)
+      expect(create.mock.calls.map((c) => c[1].timeout)).toEqual([25_000, 25_000])
+    } finally {
+      vi.useRealTimers()
+    }
   })
 })

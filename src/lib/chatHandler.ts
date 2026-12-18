@@ -1,5 +1,5 @@
 import { checkRequest, recordUsage } from './limits'
-import { LlmBusyError, LlmFormatError, type ChatMsg, type Llm, type Usage } from './llm'
+import { LlmBusyError, LlmDailyQuotaError, LlmFormatError, type ChatMsg, type Llm, type Usage } from './llm'
 import { MAX_MESSAGE_CHARS, nextTurn } from './interview'
 import { pickResult } from './pick'
 import type { Profile } from './profiles'
@@ -81,6 +81,7 @@ export async function handleChat(
     return reply(200, { kind: 'result', token: signResult(result, deps.secret) })
   } catch (e) {
     if (e instanceof LlmBusyError) return reply(429, { error: 'busy' })
+    if (e instanceof LlmDailyQuotaError) return reply(503, { error: 'daily_quota' })
     if (e instanceof LlmFormatError) return reply(502, { error: 'confused' })
     throw e
   }

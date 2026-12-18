@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { Chat } from './Chat'
 
 const push = vi.fn()
@@ -85,13 +85,13 @@ describe('Chat', () => {
     expect(screen.getByLabelText(/own words/i)).toHaveAttribute('maxlength', '500')
   })
 
-  it('shows the busy notice and keeps the chat', async () => {
+  it('shows the busy notice while it waits to retry, and keeps the chat', async () => {
     fetchMock
       .mockReturnValueOnce(json(ask('Q1', ['All in', 'Stay calm'])))
       .mockReturnValueOnce(json({ error: 'busy' }, 429))
     render(<Chat />)
     fireEvent.click(await screen.findByRole('button', { name: /All in/ }))
-    expect(await screen.findByText('The pitch is busy, try again in a minute')).toBeInTheDocument()
+    expect(await screen.findByText('The pitch is busy, trying again in a moment…')).toBeInTheDocument()
     expect(screen.getByText('Q1')).toBeInTheDocument()
     expect(screen.getByText('All in')).toBeInTheDocument()
   })
@@ -172,6 +172,62 @@ describe('Chat', () => {
     render(<Chat />)
     expect(await screen.findByText("Gaffer's still setting up the dressing room. Come back in a bit.")).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: /try again/i })).toBeNull()
+  })
+
+  it('shows its own message without Try again for daily_quota', async () => {
+    fetchMock.mockReturnValueOnce(json({ error: 'daily_quota' }, 503))
+    render(<Chat />)
+    expect(await screen.findByText("Gaffer's done for today. Come back tomorrow.")).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /try again/i })).toBeNull()
+  })
+
+  it('shows Gaffer is thinking while a request is pending', async () => {
+    fetchMock.mockReturnValueOnce(new Promise(() => {}))
+    render(<Chat />)
+    expect(screen.getByRole('status')).toHaveTextContent('Gaffer is thinking…')
+  })
+
+  describe('busy', () => {
+    beforeEach(() => vi.useFakeTimers({ shouldAdvanceTime: true }))
+    afterEach(() => vi.useRealTimers())
+
+    it('retries once by itself after 5 seconds, then offers Try again', async () => {
+      fetchMock
+        .mockReturnValueOnce(json(ask('Q1', ['All in', 'Stay calm'])))
+        .mockReturnValueOnce(json({ error: 'busy' }, 429))
+        .mockReturnValueOnce(json({ error: 'busy' }, 429))
+        .mockReturnValueOnce(json(ask('Q2', ['A', 'B'])))
+      render(<Chat />)
+      fireEvent.click(await screen.findByRole('button', { name: /All in/ }))
+      expect(await screen.findByText('The pitch is busy, trying again in a moment…')).toBeInTheDocument()
+      expect(screen.queryByRole('button', { name: /try again/i })).toBeNull()
+      expect(fetchMock).toHaveBeenCalledTimes(2)
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(5000)
+      })
+      expect(fetchMock).toHaveBeenCalledTimes(3)
+      expect(sentBody(2)).toEqual(sentBody(1))
+      expect(await screen.findByText('The pitch is busy, try again in a minute')).toBeInTheDocument()
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(10000)
+      })
+      expect(fetchMock).toHaveBeenCalledTimes(3)
+      fireEvent.click(screen.getByRole('button', { name: /try again/i }))
+      expect(await screen.findByText('Q2')).toBeInTheDocument()
+    })
+
+    it('shows the answer when the automatic retry works', async () => {
+      fetchMock
+        .mockReturnValueOnce(json({ error: 'busy' }, 429))
+        .mockReturnValueOnce(json(ask('Q1', ['A', 'B'])))
+      render(<Chat />)
+      await screen.findByText('The pitch is busy, trying again in a moment…')
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(5000)
+      })
+      expect(await screen.findByText('Q1')).toBeInTheDocument()
+      expect(screen.queryByRole('alert')).toBeNull()
+    })
   })
 
   it('makes Try again at least 44px tall', async () => {

@@ -6,6 +6,9 @@ import { createGroqLlm } from '@/lib/llm'
 import { loadProfiles } from '@/lib/profiles'
 import { PgStore } from '@/lib/store'
 
+// Room for one short rate-limit wait plus retry on top of the 25s model timeout.
+export const maxDuration = 60
+
 const REQUIRED_ENV = [
   'RESULT_SECRET',
   'GROQ_API_KEY',

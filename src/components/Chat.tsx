@@ -16,7 +16,10 @@ const NOTICES: Record<string, string> = {
   budget: "That's full time for this month.",
   confused: 'I lost my train of thought, try that again',
   not_ready: "Gaffer's still setting up the dressing room. Come back in a bit.",
+  daily_quota: "Gaffer's done for today. Come back tomorrow.",
 }
+const RETRYING_NOTICE = 'The pitch is busy, trying again in a moment…'
+const AUTO_RETRY_MS = 5000
 const GENERIC_NOTICE = 'Something went wrong on my side, try that again'
 const RETRYABLE = new Set(['busy', 'confused', 'generic'])
 
@@ -30,7 +33,11 @@ export function Chat({ onExit }: { onExit?: () => void }) {
   const [errorKey, setErrorKey] = useState<string | null>(null)
   const [done, setDone] = useState(false)
   const [draft, setDraft] = useState('')
+  const [retrying, setRetrying] = useState(false)
   const busy = useRef(false)
+  const autoRetried = useRef(false)
+  const retryTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
+  const alertRef = useRef<HTMLDivElement>(null)
   const started = useRef(false)
   const mounted = useRef(false)
 
@@ -49,6 +56,7 @@ export function Chat({ onExit }: { onExit?: () => void }) {
       const data = await res.json().catch(() => ({}))
       if (!mounted.current) return
       if (res.ok && data.kind === 'ask') {
+        autoRetried.current = false
         setHistory([...next, { role: 'ai', text: data.text, trait: data.trait }])
         setChoices(data.choices)
       } else if (res.ok && data.kind === 'result') {
@@ -57,7 +65,16 @@ export function Chat({ onExit }: { onExit?: () => void }) {
         return
       } else {
         setChoices([])
-        setErrorKey(typeof data.error === 'string' && data.error in NOTICES ? data.error : 'generic')
+        const key = typeof data.error === 'string' && data.error in NOTICES ? data.error : 'generic'
+        setErrorKey(key)
+        if (key === 'busy' && !autoRetried.current) {
+          autoRetried.current = true
+          setRetrying(true)
+          retryTimer.current = setTimeout(() => {
+            setRetrying(false)
+            void turn(next)
+          }, AUTO_RETRY_MS)
+        }
       }
     } catch {
       if (!mounted.current) return
@@ -79,7 +96,15 @@ export function Chat({ onExit }: { onExit?: () => void }) {
     }
   })
 
+  useEffect(() => () => clearTimeout(retryTimer.current), [])
+  useEffect(() => {
+    if (errorKey) alertRef.current?.scrollIntoView?.({ block: 'end' })
+  }, [errorKey])
+
   const restart = () => {
+    clearTimeout(retryTimer.current)
+    setRetrying(false)
+    autoRetried.current = false
     setChoices([])
     void turn([])
   }
@@ -87,6 +112,7 @@ export function Chat({ onExit }: { onExit?: () => void }) {
     const t = text.trim()
     if (!t || busy.current) return
     setDraft('')
+    autoRetried.current = false
     void turn([...history, { role: 'user', text: t }])
   }
   const onSubmit = (e: FormEvent) => {
@@ -169,28 +195,30 @@ export function Chat({ onExit }: { onExit?: () => void }) {
             ),
           )}
           {pending && !done && (
-            <div className="pop" style={{ alignSelf: 'flex-start', font: '500 11px/1 var(--m)', color: '#5E584C', letterSpacing: '0.08em' }}>
-              GAFFER IS THINKING…
+            <div role="status" className="pop" style={{ alignSelf: 'flex-start', display: 'flex', alignItems: 'center', gap: 8, background: '#FBF7EC', border: '1.5px solid #17140F', padding: '10px 12px', font: '500 12px/1 var(--m)', color: '#17140F', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
+              <span className="live" aria-hidden="true" style={{ width: 8, height: 8, borderRadius: '50%', background: '#D7262E' }} />
+              Gaffer is thinking…
+            </div>
+          )}
+          {errorKey && (
+            <div ref={alertRef} role="alert" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, border: '2px solid #D7262E', background: '#FBF7EC', padding: '10px 12px', font: '600 14px/1.3 Barlow, sans-serif', color: '#17140F' }}>
+              <span>{retrying ? RETRYING_NOTICE : (NOTICES[errorKey] ?? GENERIC_NOTICE)}</span>
+              {RETRYABLE.has(errorKey) && !retrying && (
+                <button
+                  type="button"
+                  disabled={pending}
+                  onClick={() => void turn(history)}
+                  style={{ flex: 'none', height: 44, padding: '0 12px', border: 0, background: '#D7262E', color: '#F1E9D8', font: '700 12px/1 var(--c)', letterSpacing: '0.14em', textTransform: 'uppercase' }}
+                >
+                  Try again
+                </button>
+              )}
             </div>
           )}
         </div>
       </div>
 
       <div style={{ flex: 'none', background: '#E4D8BF', borderTop: '3px double #17140F', padding: '12px 16px 12px', display: 'flex', flexDirection: 'column', gap: 9 }}>
-        {errorKey && (
-          <div role="alert" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, border: '2px solid #D7262E', background: '#FBF7EC', padding: '8px 12px', font: '600 14px/1.3 Barlow, sans-serif', color: '#17140F' }}>
-            <span>{NOTICES[errorKey] ?? GENERIC_NOTICE}</span>
-            {RETRYABLE.has(errorKey) && (
-              <button
-                type="button"
-                onClick={() => void turn(history)}
-                style={{ flex: 'none', height: 44, padding: '0 12px', border: 0, background: '#D7262E', color: '#F1E9D8', font: '700 12px/1 var(--c)', letterSpacing: '0.14em', textTransform: 'uppercase' }}
-              >
-                Try again
-              </button>
-            )}
-          </div>
-        )}
         {choices.map((label, i) => (
           <button
             key={`${i}:${label}`}

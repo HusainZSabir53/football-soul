@@ -5,13 +5,20 @@ const { create, ctor } = vi.hoisted(() => ({ create: vi.fn(), ctor: vi.fn() }))
 vi.mock('groq-sdk', () => {
   class RateLimitError extends Error {
     status = 429
+    headers: Headers
+    constructor(message: string, headers: Record<string, string> = {}) {
+      super(message)
+      this.headers = new Headers(headers)
+    }
   }
+  class APIConnectionTimeoutError extends Error {}
   class BadRequestError extends Error {
     status = 400
   }
   class Groq {
     static RateLimitError = RateLimitError
     static BadRequestError = BadRequestError
+    static APIConnectionTimeoutError = APIConnectionTimeoutError
     chat = { completions: { create } }
     constructor(opts: unknown) {
       ctor(opts)
@@ -21,9 +28,9 @@ vi.mock('groq-sdk', () => {
 })
 
 import Groq from 'groq-sdk'
-import { LlmBusyError, LlmFormatError, createGroqLlm } from './llm'
+import { LlmBusyError, LlmDailyQuotaError, LlmFormatError, createGroqLlm } from './llm'
 
-type MockErrors = Record<'RateLimitError' | 'BadRequestError', new (m: string) => Error>
+type MockErrors = Record<'RateLimitError' | 'BadRequestError' | 'APIConnectionTimeoutError', new (m: string, h?: Record<string, string>) => Error>
 const Errors = Groq as unknown as MockErrors
 
 const req = {
@@ -58,7 +65,7 @@ describe('createGroqLlm', () => {
       args: { text: 'Q', choices: ['a', 'b'] },
       usage: { input: 12, output: 3 },
     })
-    expect(ctor).toHaveBeenCalledWith({ apiKey: 'key', maxRetries: 0 })
+    expect(ctor).toHaveBeenCalledWith({ apiKey: 'key', maxRetries: 0, timeout: 25_000 })
     const body = create.mock.calls[0][0]
     expect(body.model).toBe('openai/gpt-oss-120b')
     expect(body.temperature).toBe(0.3)
@@ -75,6 +82,57 @@ describe('createGroqLlm', () => {
 
   it('turns a 429 into LlmBusyError', async () => {
     create.mockRejectedValue(new Errors.RateLimitError('slow down'))
+    await expect(createGroqLlm('key').callTool(req)).rejects.toBeInstanceOf(LlmBusyError)
+  })
+
+  it.each([
+    ['the message says requests per day', 'Rate limit reached on requests per day (RPD): Limit 100, Used 100', { 'retry-after': '30' }],
+    ['retry-after is longer than a minute', 'Rate limit reached', { 'retry-after': '82000' }],
+  ])('turns a 429 into LlmDailyQuotaError when %s', async (_, message, headers) => {
+    create.mockRejectedValue(new Errors.RateLimitError(message, headers))
+    await expect(createGroqLlm('key').callTool(req)).rejects.toBeInstanceOf(LlmDailyQuotaError)
+    expect(create).toHaveBeenCalledTimes(1)
+  })
+
+  it('waits a short retry-after and retries once', async () => {
+    vi.useFakeTimers()
+    try {
+      create
+        .mockRejectedValueOnce(new Errors.RateLimitError('tokens per minute (TPM)', { 'retry-after': '4' }))
+        .mockResolvedValueOnce(reply([{ function: { name: 'x', arguments: '{}' } }]))
+      const p = createGroqLlm('key').callTool(req)
+      await vi.advanceTimersByTimeAsync(3900)
+      expect(create).toHaveBeenCalledTimes(1)
+      await vi.advanceTimersByTimeAsync(200)
+      await expect(p).resolves.toMatchObject({ tool: 'x' })
+      expect(create).toHaveBeenCalledTimes(2)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('gives up with busy when the retry is rate limited again, after one retry only', async () => {
+    vi.useFakeTimers()
+    try {
+      create.mockRejectedValue(new Errors.RateLimitError('tokens per minute (TPM)', { 'retry-after': '2' }))
+      const p = createGroqLlm('key').callTool(req)
+      const assertion = expect(p).rejects.toBeInstanceOf(LlmBusyError)
+      await vi.advanceTimersByTimeAsync(5000)
+      await assertion
+      expect(create).toHaveBeenCalledTimes(2)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('does not wait for a retry-after between 10 and 60 seconds', async () => {
+    create.mockRejectedValue(new Errors.RateLimitError('tokens per minute (TPM)', { 'retry-after': '30' }))
+    await expect(createGroqLlm('key').callTool(req)).rejects.toBeInstanceOf(LlmBusyError)
+    expect(create).toHaveBeenCalledTimes(1)
+  })
+
+  it('turns a timeout into LlmBusyError', async () => {
+    create.mockRejectedValue(new Errors.APIConnectionTimeoutError('Request timed out.'))
     await expect(createGroqLlm('key').callTool(req)).rejects.toBeInstanceOf(LlmBusyError)
   })
 

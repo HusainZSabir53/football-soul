@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { handleChat, type ChatDeps } from './chatHandler'
-import { LlmBusyError, LlmFormatError, type ChatMsg, type Llm } from './llm'
+import { LlmBusyError, LlmDailyQuotaError, LlmFormatError, type ChatMsg, type Llm } from './llm'
 import type { Kind, Profile } from './profiles'
 import { verifyResult } from './resultToken'
 import { shortlist } from './shortlist'
@@ -188,6 +188,14 @@ describe('handleChat', () => {
     expect(await handleChat({ history: [] }, ids, deps(llm))).toEqual({
       status: 429,
       body: { error: 'busy' },
+    })
+  })
+
+  it('returns 503 daily_quota when the model quota for the day is spent', async () => {
+    const { llm } = fakeLlm({ error: new LlmDailyQuotaError() })
+    expect(await handleChat({ history: [] }, ids, deps(llm))).toEqual({
+      status: 503,
+      body: { error: 'daily_quota' },
     })
   })
 

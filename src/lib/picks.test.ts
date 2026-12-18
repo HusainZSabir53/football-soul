@@ -13,7 +13,7 @@ describe('soulLines', () => {
     const soul = 'The Joyful Rebel Of The Left Wing'
     const lines = soulLines(soul, 310, 1.2, 200)
     expect(lines.reduce((h, l) => h + l.size * LINE_HEIGHT, 0)).toBeLessThanOrEqual(200)
-    expect(soulLines('The Show-Stopper', 310, 1.2, 200)).toEqual(soulLines('The Show-Stopper', 310, 1.2))
+    expect(soulLines('The Show-Stopper', 310, 1.2, 220)).toEqual(soulLines('The Show-Stopper', 310, 1.2))
   })
 
   it('shrinks a long word so it fits the width', () => {

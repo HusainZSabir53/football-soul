@@ -85,6 +85,8 @@ export default async function Image({ params }: { params: Promise<{ token: strin
     ),
     {
       ...size,
+      // A token always draws the same card, so the CDN can keep it instead of rendering every fetch.
+      headers: { 'Cache-Control': 'public, max-age=31536000, s-maxage=31536000, immutable' },
       fonts: [
         { name: 'Big Shoulders', data: display, style: 'normal', weight: 900 },
         { name: 'DM Mono', data: mono, style: 'normal', weight: 500 },

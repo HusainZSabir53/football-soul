@@ -38,6 +38,12 @@ function parseTurn(tool: string, args: unknown, forced: boolean): Turn | null {
   return null
 }
 
+function recap(history: ChatMsg[]): string {
+  const asked = history.filter((m) => m.role === 'ai').map((m, i) => `${i + 1}. ${m.text}`)
+  if (!asked.length) return ''
+  return `\n\nQuestions you have already asked:\n${asked.join('\n')}\nNever ask about the same idea twice; each new question must explore something you have not asked yet.`
+}
+
 export async function nextTurn(
   history: ChatMsg[],
   llm: Llm,
@@ -48,7 +54,7 @@ export async function nextTurn(
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
       const res = await llm.callTool({
-        system: INTERVIEWER_PROMPT,
+        system: INTERVIEWER_PROMPT + recap(history),
         messages: history,
         tools: [ASK_QUESTION_TOOL, GIVE_SCORES_TOOL],
         force: forced ? 'give_scores' : tooEarly ? 'ask_question' : undefined,

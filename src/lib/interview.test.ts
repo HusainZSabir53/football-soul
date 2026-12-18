@@ -140,6 +140,19 @@ describe('nextTurn', () => {
     expect(usage).toEqual({ input: 210, output: 50 })
   })
 
+  it('recaps the earlier questions in the system prompt', async () => {
+    const { llm, calls } = fakeLlm([ask(['A', 'B'])])
+    await nextTurn(history(2), llm)
+    expect(calls[0].system).toContain('1. Q0\n2. Q1')
+    expect(calls[0].system).toContain('Never ask about the same idea twice')
+  })
+
+  it('has no recap on the first turn', async () => {
+    const { llm, calls } = fakeLlm([ask(['A', 'B'])])
+    await nextTurn([], llm)
+    expect(calls[0].system).not.toContain('already asked')
+  })
+
   it('passes the system prompt, tools and history to the llm', async () => {
     const { llm, calls } = fakeLlm([ask(['A', 'B'])])
     const h = history(1)

@@ -1,1 +1,4125 @@
-[]
+[
+  {
+    "kind": "player",
+    "id": "erling-haaland",
+    "name": "Erling Haaland",
+    "bio": "Norwegian striker who scores goals at a rate nobody has matched. Huge, fast and ruthless in the box.",
+    "club": "Manchester City",
+    "league": "Premier League",
+    "scores": {
+      "talent_grind": -2,
+      "flair_discipline": 2,
+      "attack_defence": -5,
+      "loyalty_ambition": 1,
+      "star_system": -2,
+      "risk_control": 1,
+      "heart_head": 3,
+      "underdog_winner": 4
+    }
+  },
+  {
+    "kind": "player",
+    "id": "phil-foden",
+    "name": "Phil Foden",
+    "bio": "Stockport-born playmaker who came through City's academy. Quick feet, sharp passes and goals from the left side.",
+    "club": "Manchester City",
+    "league": "Premier League",
+    "scores": {
+      "talent_grind": -4,
+      "flair_discipline": -3,
+      "attack_defence": -2,
+      "loyalty_ambition": -3,
+      "star_system": 2,
+      "risk_control": -1,
+      "heart_head": 2,
+      "underdog_winner": 3
+    }
+  },
+  {
+    "kind": "player",
+    "id": "rodri",
+    "name": "Rodri",
+    "bio": "The calm midfielder who sits in front of the defence and controls the tempo. City rarely lose when he plays.",
+    "club": "Manchester City",
+    "league": "Premier League",
+    "scores": {
+      "talent_grind": 0,
+      "flair_discipline": 4,
+      "attack_defence": 3,
+      "loyalty_ambition": -1,
+      "star_system": 4,
+      "risk_control": 5,
+      "heart_head": 4,
+      "underdog_winner": 4
+    }
+  },
+  {
+    "kind": "player",
+    "id": "bernardo-silva",
+    "name": "Bernardo Silva",
+    "bio": "Tireless Portuguese midfielder who runs all day, keeps the ball and always shows up for the team.",
+    "club": "Manchester City",
+    "league": "Premier League",
+    "scores": {
+      "talent_grind": 3,
+      "flair_discipline": 2,
+      "attack_defence": 0,
+      "loyalty_ambition": -1,
+      "star_system": 4,
+      "risk_control": 3,
+      "heart_head": 1,
+      "underdog_winner": 3
+    }
+  },
+  {
+    "kind": "player",
+    "id": "ruben-dias",
+    "name": "Rúben Dias",
+    "bio": "Portuguese centre-back and dressing-room leader who organises the defence and hates conceding.",
+    "club": "Manchester City",
+    "league": "Premier League",
+    "scores": {
+      "talent_grind": 3,
+      "flair_discipline": 4,
+      "attack_defence": 5,
+      "loyalty_ambition": -1,
+      "star_system": 3,
+      "risk_control": 4,
+      "heart_head": 2,
+      "underdog_winner": 4
+    }
+  },
+  {
+    "kind": "player",
+    "id": "josko-gvardiol",
+    "name": "Joško Gvardiol",
+    "bio": "Croatian defender who is strong, quick and calm on the ball. Can also play at left-back.",
+    "club": "Manchester City",
+    "league": "Premier League",
+    "scores": {
+      "talent_grind": 3,
+      "flair_discipline": 3,
+      "attack_defence": 4,
+      "loyalty_ambition": 1,
+      "star_system": 3,
+      "risk_control": 1,
+      "heart_head": 2,
+      "underdog_winner": 3
+    }
+  },
+  {
+    "kind": "player",
+    "id": "jeremy-doku",
+    "name": "Jérémy Doku",
+    "bio": "Belgian winger with explosive pace who loves to take defenders on one-on-one.",
+    "club": "Manchester City",
+    "league": "Premier League",
+    "scores": {
+      "talent_grind": -5,
+      "flair_discipline": -5,
+      "attack_defence": -4,
+      "loyalty_ambition": 1,
+      "star_system": -2,
+      "risk_control": -5,
+      "heart_head": -2,
+      "underdog_winner": -1
+    }
+  },
+  {
+    "kind": "player",
+    "id": "gianluigi-donnarumma",
+    "name": "Gianluigi Donnarumma",
+    "bio": "Giant Italian goalkeeper who is great at saving shots and was Italy's hero at Euro 2020.",
+    "club": "Manchester City",
+    "league": "Premier League",
+    "scores": {
+      "talent_grind": -1,
+      "flair_discipline": 3,
+      "attack_defence": 5,
+      "loyalty_ambition": 2,
+      "star_system": 1,
+      "risk_control": 2,
+      "heart_head": 2,
+      "underdog_winner": 3
+    }
+  },
+  {
+    "kind": "player",
+    "id": "mohamed-salah",
+    "name": "Mohamed Salah",
+    "bio": "Egyptian winger who has scored goals for Liverpool season after season. Fast, left-footed and deadly in front of goal.",
+    "club": "Liverpool",
+    "league": "Premier League",
+    "scores": {
+      "talent_grind": -3,
+      "flair_discipline": 0,
+      "attack_defence": -5,
+      "loyalty_ambition": 0,
+      "star_system": -3,
+      "risk_control": 0,
+      "heart_head": 1,
+      "underdog_winner": 2
+    }
+  },
+  {
+    "kind": "player",
+    "id": "virgil-van-dijk",
+    "name": "Virgil van Dijk",
+    "bio": "Liverpool's captain and a towering Dutch centre-back. Calm, commanding and very hard to beat in the air.",
+    "club": "Liverpool",
+    "league": "Premier League",
+    "scores": {
+      "talent_grind": -1,
+      "flair_discipline": 4,
+      "attack_defence": 5,
+      "loyalty_ambition": 0,
+      "star_system": 3,
+      "risk_control": 5,
+      "heart_head": 4,
+      "underdog_winner": 5
+    }
+  },
+  {
+    "kind": "player",
+    "id": "florian-wirtz",
+    "name": "Florian Wirtz",
+    "bio": "German creator who sees passes others miss. Became one of the biggest young names in the game at Leverkusen.",
+    "club": "Liverpool",
+    "league": "Premier League",
+    "scores": {
+      "talent_grind": -4,
+      "flair_discipline": -2,
+      "attack_defence": -3,
+      "loyalty_ambition": 3,
+      "star_system": -2,
+      "risk_control": -1,
+      "heart_head": 1,
+      "underdog_winner": 1
+    }
+  },
+  {
+    "kind": "player",
+    "id": "alexander-isak",
+    "name": "Alexander Isak",
+    "bio": "Tall, smooth Swedish striker who glides past defenders and finishes with ice-cold calm.",
+    "club": "Liverpool",
+    "league": "Premier League",
+    "scores": {
+      "talent_grind": -4,
+      "flair_discipline": -2,
+      "attack_defence": -4,
+      "loyalty_ambition": 4,
+      "star_system": -3,
+      "risk_control": 2,
+      "heart_head": 2,
+      "underdog_winner": 2
+    }
+  },
+  {
+    "kind": "player",
+    "id": "alexis-mac-allister",
+    "name": "Alexis Mac Allister",
+    "bio": "Argentine midfielder and 2022 World Cup winner. Clever on the ball and always in the right place.",
+    "club": "Liverpool",
+    "league": "Premier League",
+    "scores": {
+      "talent_grind": 1,
+      "flair_discipline": 2,
+      "attack_defence": 1,
+      "loyalty_ambition": 0,
+      "star_system": 3,
+      "risk_control": 3,
+      "heart_head": 3,
+      "underdog_winner": 4
+    }
+  },
+  {
+    "kind": "player",
+    "id": "dominik-szoboszlai",
+    "name": "Dominik Szoboszlai",
+    "bio": "Hungarian midfielder with a huge engine, a thunderbolt shot and brilliant free kicks.",
+    "club": "Liverpool",
+    "league": "Premier League",
+    "scores": {
+      "talent_grind": 3,
+      "flair_discipline": -1,
+      "attack_defence": -1,
+      "loyalty_ambition": 1,
+      "star_system": 1,
+      "risk_control": -1,
+      "heart_head": -2,
+      "underdog_winner": 1
+    }
+  },
+  {
+    "kind": "player",
+    "id": "alisson-becker",
+    "name": "Alisson Becker",
+    "bio": "Brazilian goalkeeper who stays calm and makes huge saves when the game is on the line.",
+    "club": "Liverpool",
+    "league": "Premier League",
+    "scores": {
+      "talent_grind": 0,
+      "flair_discipline": 3,
+      "attack_defence": 5,
+      "loyalty_ambition": 0,
+      "star_system": 2,
+      "risk_control": 2,
+      "heart_head": 3,
+      "underdog_winner": 3
+    }
+  },
+  {
+    "kind": "player",
+    "id": "bukayo-saka",
+    "name": "Bukayo Saka",
+    "bio": "Arsenal academy graduate who plays on the right wing. Hard-working, brave and a constant threat.",
+    "club": "Arsenal",
+    "league": "Premier League",
+    "scores": {
+      "talent_grind": 1,
+      "flair_discipline": 0,
+      "attack_defence": -3,
+      "loyalty_ambition": -4,
+      "star_system": 1,
+      "risk_control": 0,
+      "heart_head": -3,
+      "underdog_winner": 2
+    }
+  },
+  {
+    "kind": "player",
+    "id": "declan-rice",
+    "name": "Declan Rice",
+    "bio": "England midfielder who wins the ball, drives forward and does the unglamorous work with a smile.",
+    "club": "Arsenal",
+    "league": "Premier League",
+    "scores": {
+      "talent_grind": 4,
+      "flair_discipline": 3,
+      "attack_defence": 2,
+      "loyalty_ambition": 2,
+      "star_system": 4,
+      "risk_control": 3,
+      "heart_head": 2,
+      "underdog_winner": 2
+    }
+  },
+  {
+    "kind": "player",
+    "id": "martin-degaard",
+    "name": "Martin Ødegaard",
+    "bio": "Norwegian captain who links midfield to attack with tidy passes and clever movement.",
+    "club": "Arsenal",
+    "league": "Premier League",
+    "scores": {
+      "talent_grind": -1,
+      "flair_discipline": 1,
+      "attack_defence": -2,
+      "loyalty_ambition": -1,
+      "star_system": 4,
+      "risk_control": 3,
+      "heart_head": 3,
+      "underdog_winner": 1
+    }
+  },
+  {
+    "kind": "player",
+    "id": "william-saliba",
+    "name": "William Saliba",
+    "bio": "Quick, composed French centre-back who rarely makes a mistake.",
+    "club": "Arsenal",
+    "league": "Premier League",
+    "scores": {
+      "talent_grind": 1,
+      "flair_discipline": 4,
+      "attack_defence": 5,
+      "loyalty_ambition": -1,
+      "star_system": 4,
+      "risk_control": 5,
+      "heart_head": 4,
+      "underdog_winner": 3
+    }
+  },
+  {
+    "kind": "player",
+    "id": "gabriel-magalhaes",
+    "name": "Gabriel Magalhães",
+    "bio": "Powerful Brazilian centre-back, strong in the air and very dangerous at set pieces.",
+    "club": "Arsenal",
+    "league": "Premier League",
+    "scores": {
+      "talent_grind": 3,
+      "flair_discipline": 3,
+      "attack_defence": 5,
+      "loyalty_ambition": 0,
+      "star_system": 3,
+      "risk_control": 2,
+      "heart_head": -2,
+      "underdog_winner": 3
+    }
+  },
+  {
+    "kind": "player",
+    "id": "kai-havertz",
+    "name": "Kai Havertz",
+    "bio": "German forward who scored the winning goal in the 2021 Champions League final for Chelsea. Tall, smooth and a clever mover.",
+    "club": "Arsenal",
+    "league": "Premier League",
+    "scores": {
+      "talent_grind": 1,
+      "flair_discipline": 1,
+      "attack_defence": -2,
+      "loyalty_ambition": 2,
+      "star_system": 2,
+      "risk_control": 1,
+      "heart_head": 2,
+      "underdog_winner": 3
+    }
+  },
+  {
+    "kind": "player",
+    "id": "viktor-gyokeres",
+    "name": "Viktor Gyökeres",
+    "bio": "Swedish striker who worked his way up through the lower leagues to become a goal machine.",
+    "club": "Arsenal",
+    "league": "Premier League",
+    "scores": {
+      "talent_grind": 3,
+      "flair_discipline": 0,
+      "attack_defence": -5,
+      "loyalty_ambition": 2,
+      "star_system": -2,
+      "risk_control": -1,
+      "heart_head": 0,
+      "underdog_winner": -3
+    }
+  },
+  {
+    "kind": "player",
+    "id": "cole-palmer",
+    "name": "Cole Palmer",
+    "bio": "English attacker who stays cool in big moments, from penalties to cup finals.",
+    "club": "Chelsea",
+    "league": "Premier League",
+    "scores": {
+      "talent_grind": -4,
+      "flair_discipline": -2,
+      "attack_defence": -3,
+      "loyalty_ambition": 1,
+      "star_system": -2,
+      "risk_control": -1,
+      "heart_head": 4,
+      "underdog_winner": 2
+    }
+  },
+  {
+    "kind": "player",
+    "id": "enzo-fernandez",
+    "name": "Enzo Fernández",
+    "bio": "Argentine midfielder and 2022 World Cup winner. Spreads the ball around and never stops working.",
+    "club": "Chelsea",
+    "league": "Premier League",
+    "scores": {
+      "talent_grind": -1,
+      "flair_discipline": 1,
+      "attack_defence": 0,
+      "loyalty_ambition": 1,
+      "star_system": 3,
+      "risk_control": 1,
+      "heart_head": -1,
+      "underdog_winner": 3
+    }
+  },
+  {
+    "kind": "player",
+    "id": "moises-caicedo",
+    "name": "Moisés Caicedo",
+    "bio": "Ecuadorian midfielder who wins the ball back all over the pitch and starts attacks.",
+    "club": "Chelsea",
+    "league": "Premier League",
+    "scores": {
+      "talent_grind": 4,
+      "flair_discipline": 3,
+      "attack_defence": 3,
+      "loyalty_ambition": 2,
+      "star_system": 4,
+      "risk_control": 1,
+      "heart_head": 0,
+      "underdog_winner": 1
+    }
+  },
+  {
+    "kind": "player",
+    "id": "bruno-fernandes",
+    "name": "Bruno Fernandes",
+    "bio": "Portuguese captain who creates chances, takes risks and wears his heart on his sleeve.",
+    "club": "Manchester United",
+    "league": "Premier League",
+    "scores": {
+      "talent_grind": 1,
+      "flair_discipline": -2,
+      "attack_defence": -3,
+      "loyalty_ambition": 0,
+      "star_system": -3,
+      "risk_control": -4,
+      "heart_head": -4,
+      "underdog_winner": 2
+    }
+  },
+  {
+    "kind": "player",
+    "id": "bryan-mbeumo",
+    "name": "Bryan Mbeumo",
+    "bio": "Cameroonian-born forward who grew into a top scorer at Brentford before moving to United.",
+    "club": "Manchester United",
+    "league": "Premier League",
+    "scores": {
+      "talent_grind": 1,
+      "flair_discipline": 0,
+      "attack_defence": -3,
+      "loyalty_ambition": 1,
+      "star_system": 1,
+      "risk_control": 0,
+      "heart_head": -1,
+      "underdog_winner": -3
+    }
+  },
+  {
+    "kind": "player",
+    "id": "bruno-guimaraes",
+    "name": "Bruno Guimarães",
+    "bio": "Brazilian midfielder who is the heartbeat of Newcastle. Good on the ball and loved by the fans.",
+    "club": "Newcastle United",
+    "league": "Premier League",
+    "scores": {
+      "talent_grind": -1,
+      "flair_discipline": -1,
+      "attack_defence": 0,
+      "loyalty_ambition": -2,
+      "star_system": 2,
+      "risk_control": 0,
+      "heart_head": -2,
+      "underdog_winner": 2
+    }
+  },
+  {
+    "kind": "player",
+    "id": "anthony-gordon",
+    "name": "Anthony Gordon",
+    "bio": "Liverpool-born winger who runs, presses and chases defenders all game long.",
+    "club": "Newcastle United",
+    "league": "Premier League",
+    "scores": {
+      "talent_grind": 2,
+      "flair_discipline": -1,
+      "attack_defence": -3,
+      "loyalty_ambition": -2,
+      "star_system": 0,
+      "risk_control": -1,
+      "heart_head": -3,
+      "underdog_winner": -2
+    }
+  },
+  {
+    "kind": "player",
+    "id": "cristian-romero",
+    "name": "Cristian Romero",
+    "bio": "Fiery Argentine centre-back who tackles hard, talks a lot and loves a fight. A 2022 World Cup winner.",
+    "club": "Tottenham Hotspur",
+    "league": "Premier League",
+    "scores": {
+      "talent_grind": 2,
+      "flair_discipline": 3,
+      "attack_defence": 5,
+      "loyalty_ambition": -1,
+      "star_system": 1,
+      "risk_control": -3,
+      "heart_head": -5,
+      "underdog_winner": 3
+    }
+  },
+  {
+    "kind": "player",
+    "id": "emiliano-martinez",
+    "name": "Emiliano Martínez",
+    "bio": "Argentine goalkeeper famous for penalty shootout saves and cheeky mind games. A 2022 World Cup winner.",
+    "club": "Aston Villa",
+    "league": "Premier League",
+    "scores": {
+      "talent_grind": 1,
+      "flair_discipline": -2,
+      "attack_defence": 5,
+      "loyalty_ambition": 1,
+      "star_system": -3,
+      "risk_control": -4,
+      "heart_head": -4,
+      "underdog_winner": 4
+    }
+  },
+  {
+    "kind": "player",
+    "id": "ollie-watkins",
+    "name": "Ollie Watkins",
+    "bio": "English striker who runs the channels all day. Worked his way up from the lower leagues.",
+    "club": "Aston Villa",
+    "league": "Premier League",
+    "scores": {
+      "talent_grind": 4,
+      "flair_discipline": 1,
+      "attack_defence": -4,
+      "loyalty_ambition": -1,
+      "star_system": 3,
+      "risk_control": 1,
+      "heart_head": -1,
+      "underdog_winner": -3
+    }
+  },
+  {
+    "kind": "player",
+    "id": "morgan-rogers",
+    "name": "Morgan Rogers",
+    "bio": "Powerful young English attacker who drives forward with the ball and scores big goals.",
+    "club": "Aston Villa",
+    "league": "Premier League",
+    "scores": {
+      "talent_grind": -3,
+      "flair_discipline": -3,
+      "attack_defence": -3,
+      "loyalty_ambition": -2,
+      "star_system": -1,
+      "risk_control": -3,
+      "heart_head": -2,
+      "underdog_winner": -3
+    }
+  },
+  {
+    "kind": "player",
+    "id": "jack-grealish",
+    "name": "Jack Grealish",
+    "bio": "English dribbler with socks down who loves the ball and a daring trick.",
+    "club": "Everton (on loan from Manchester City)",
+    "league": "Premier League",
+    "scores": {
+      "talent_grind": -4,
+      "flair_discipline": -4,
+      "attack_defence": -2,
+      "loyalty_ambition": 0,
+      "star_system": -3,
+      "risk_control": -4,
+      "heart_head": -3,
+      "underdog_winner": -2
+    }
+  },
+  {
+    "kind": "player",
+    "id": "jordan-pickford",
+    "name": "Jordan Pickford",
+    "bio": "England goalkeeper with a long throw, a loud voice and a lot of passion for Everton.",
+    "club": "Everton",
+    "league": "Premier League",
+    "scores": {
+      "talent_grind": 3,
+      "flair_discipline": -1,
+      "attack_defence": 5,
+      "loyalty_ambition": -4,
+      "star_system": 1,
+      "risk_control": -3,
+      "heart_head": -4,
+      "underdog_winner": -3
+    }
+  },
+  {
+    "kind": "player",
+    "id": "kevin-de-bruyne",
+    "name": "Kevin De Bruyne",
+    "bio": "Belgian playmaker with amazing passing. Won everything at Manchester City before moving to Italy.",
+    "club": "Napoli",
+    "league": "Serie A",
+    "scores": {
+      "talent_grind": -4,
+      "flair_discipline": 2,
+      "attack_defence": -2,
+      "loyalty_ambition": 2,
+      "star_system": -1,
+      "risk_control": 3,
+      "heart_head": 4,
+      "underdog_winner": 4
+    }
+  },
+  {
+    "kind": "player",
+    "id": "lamine-yamal",
+    "name": "Lamine Yamal",
+    "bio": "Spanish teenage winger who came through Barcelona's academy and is already a world star. A dribbling genius.",
+    "club": "Barcelona",
+    "league": "La Liga",
+    "scores": {
+      "talent_grind": -5,
+      "flair_discipline": -5,
+      "attack_defence": -3,
+      "loyalty_ambition": -3,
+      "star_system": -3,
+      "risk_control": -3,
+      "heart_head": -2,
+      "underdog_winner": 0
+    }
+  },
+  {
+    "kind": "player",
+    "id": "pedri",
+    "name": "Pedri",
+    "bio": "Spanish midfielder who glides through games. Smooth passes and rarely loses the ball.",
+    "club": "Barcelona",
+    "league": "La Liga",
+    "scores": {
+      "talent_grind": -4,
+      "flair_discipline": -1,
+      "attack_defence": 0,
+      "loyalty_ambition": -3,
+      "star_system": 3,
+      "risk_control": 2,
+      "heart_head": 2,
+      "underdog_winner": 2
+    }
+  },
+  {
+    "kind": "player",
+    "id": "raphinha",
+    "name": "Raphinha",
+    "bio": "Brazilian winger from a tough Porto Alegre neighbourhood. Quick, direct and a free-kick threat.",
+    "club": "Barcelona",
+    "league": "La Liga",
+    "scores": {
+      "talent_grind": -1,
+      "flair_discipline": -2,
+      "attack_defence": -4,
+      "loyalty_ambition": 1,
+      "star_system": 0,
+      "risk_control": -1,
+      "heart_head": -3,
+      "underdog_winner": 0
+    }
+  },
+  {
+    "kind": "player",
+    "id": "robert-lewandowski",
+    "name": "Robert Lewandowski",
+    "bio": "Poland's record scorer. A complete striker who has scored goals everywhere he has played.",
+    "club": "Barcelona",
+    "league": "La Liga",
+    "scores": {
+      "talent_grind": 3,
+      "flair_discipline": 3,
+      "attack_defence": -5,
+      "loyalty_ambition": 2,
+      "star_system": -1,
+      "risk_control": 4,
+      "heart_head": 4,
+      "underdog_winner": 4
+    }
+  },
+  {
+    "kind": "player",
+    "id": "frenkie-de-jong",
+    "name": "Frenkie de Jong",
+    "bio": "Dutch midfielder who carries the ball out of defence with beautiful balance.",
+    "club": "Barcelona",
+    "league": "La Liga",
+    "scores": {
+      "talent_grind": -2,
+      "flair_discipline": 1,
+      "attack_defence": 1,
+      "loyalty_ambition": -2,
+      "star_system": 3,
+      "risk_control": 3,
+      "heart_head": 2,
+      "underdog_winner": 2
+    }
+  },
+  {
+    "kind": "player",
+    "id": "marcus-rashford",
+    "name": "Marcus Rashford",
+    "bio": "Manchester-born forward with pace and a powerful shot, also known for charity work off the pitch.",
+    "club": "Barcelona (on loan from Manchester United)",
+    "league": "La Liga",
+    "scores": {
+      "talent_grind": -3,
+      "flair_discipline": -3,
+      "attack_defence": -3,
+      "loyalty_ambition": -2,
+      "star_system": -3,
+      "risk_control": -3,
+      "heart_head": -3,
+      "underdog_winner": -1
+    }
+  },
+  {
+    "kind": "player",
+    "id": "kylian-mbappe",
+    "name": "Kylian Mbappé",
+    "bio": "French superstar with blistering speed and an eye for goal. A World Cup winner at 19.",
+    "club": "Real Madrid",
+    "league": "La Liga",
+    "scores": {
+      "talent_grind": -4,
+      "flair_discipline": -2,
+      "attack_defence": -5,
+      "loyalty_ambition": 3,
+      "star_system": -4,
+      "risk_control": -2,
+      "heart_head": 0,
+      "underdog_winner": 3
+    }
+  },
+  {
+    "kind": "player",
+    "id": "vinicius-junior",
+    "name": "Vinícius Júnior",
+    "bio": "Brazilian winger who dribbles at full speed, celebrates every goal and plays with fire.",
+    "club": "Real Madrid",
+    "league": "La Liga",
+    "scores": {
+      "talent_grind": -4,
+      "flair_discipline": -5,
+      "attack_defence": -4,
+      "loyalty_ambition": -1,
+      "star_system": -4,
+      "risk_control": -4,
+      "heart_head": -5,
+      "underdog_winner": 0
+    }
+  },
+  {
+    "kind": "player",
+    "id": "jude-bellingham",
+    "name": "Jude Bellingham",
+    "bio": "English midfielder who scores big goals and wants to win every single game.",
+    "club": "Real Madrid",
+    "league": "La Liga",
+    "scores": {
+      "talent_grind": -2,
+      "flair_discipline": -1,
+      "attack_defence": -2,
+      "loyalty_ambition": 2,
+      "star_system": -2,
+      "risk_control": -2,
+      "heart_head": -4,
+      "underdog_winner": 4
+    }
+  },
+  {
+    "kind": "player",
+    "id": "federico-valverde",
+    "name": "Federico Valverde",
+    "bio": "Uruguayan midfielder who covers every blade of grass. Strong, fast and fearless.",
+    "club": "Real Madrid",
+    "league": "La Liga",
+    "scores": {
+      "talent_grind": 5,
+      "flair_discipline": 1,
+      "attack_defence": 1,
+      "loyalty_ambition": -3,
+      "star_system": 3,
+      "risk_control": -2,
+      "heart_head": -3,
+      "underdog_winner": 3
+    }
+  },
+  {
+    "kind": "player",
+    "id": "thibaut-courtois",
+    "name": "Thibaut Courtois",
+    "bio": "Belgian goalkeeper at 6 foot 6 who stops almost everything with big saves and calm hands.",
+    "club": "Real Madrid",
+    "league": "La Liga",
+    "scores": {
+      "talent_grind": 0,
+      "flair_discipline": 3,
+      "attack_defence": 5,
+      "loyalty_ambition": 0,
+      "star_system": 1,
+      "risk_control": 4,
+      "heart_head": 3,
+      "underdog_winner": 3
+    }
+  },
+  {
+    "kind": "player",
+    "id": "trent-alexander-arnold",
+    "name": "Trent Alexander-Arnold",
+    "bio": "Liverpool-born right-back who passes like a midfielder and delivers curling crosses.",
+    "club": "Real Madrid",
+    "league": "La Liga",
+    "scores": {
+      "talent_grind": -4,
+      "flair_discipline": -3,
+      "attack_defence": -2,
+      "loyalty_ambition": 2,
+      "star_system": -1,
+      "risk_control": -1,
+      "heart_head": 1,
+      "underdog_winner": 3
+    }
+  },
+  {
+    "kind": "player",
+    "id": "antonio-rudiger",
+    "name": "Antonio Rüdiger",
+    "bio": "German centre-back who is physical, loud and hates to lose.",
+    "club": "Real Madrid",
+    "league": "La Liga",
+    "scores": {
+      "talent_grind": 3,
+      "flair_discipline": 2,
+      "attack_defence": 5,
+      "loyalty_ambition": 1,
+      "star_system": 2,
+      "risk_control": -2,
+      "heart_head": -5,
+      "underdog_winner": 4
+    }
+  },
+  {
+    "kind": "player",
+    "id": "antoine-griezmann",
+    "name": "Antoine Griezmann",
+    "bio": "French forward who plays like a team player. Passes, presses and scores with equal ease.",
+    "club": "Atlético Madrid",
+    "league": "La Liga",
+    "scores": {
+      "talent_grind": 2,
+      "flair_discipline": -1,
+      "attack_defence": -2,
+      "loyalty_ambition": -3,
+      "star_system": 3,
+      "risk_control": 1,
+      "heart_head": 1,
+      "underdog_winner": 2
+    }
+  },
+  {
+    "kind": "player",
+    "id": "julian-alvarez",
+    "name": "Julián Álvarez",
+    "bio": "Argentine forward nicknamed \"The Spider\" who presses all game and scores big goals. A 2022 World Cup winner.",
+    "club": "Atlético Madrid",
+    "league": "La Liga",
+    "scores": {
+      "talent_grind": 4,
+      "flair_discipline": 0,
+      "attack_defence": -3,
+      "loyalty_ambition": 1,
+      "star_system": 3,
+      "risk_control": 1,
+      "heart_head": 1,
+      "underdog_winner": 4
+    }
+  },
+  {
+    "kind": "player",
+    "id": "jan-oblak",
+    "name": "Jan Oblak",
+    "bio": "Slovenian goalkeeper who has been Atlético's last line of defence for over a decade.",
+    "club": "Atlético Madrid",
+    "league": "La Liga",
+    "scores": {
+      "talent_grind": 3,
+      "flair_discipline": 4,
+      "attack_defence": 5,
+      "loyalty_ambition": -4,
+      "star_system": 2,
+      "risk_control": 4,
+      "heart_head": 4,
+      "underdog_winner": 2
+    }
+  },
+  {
+    "kind": "player",
+    "id": "nico-williams",
+    "name": "Nico Williams",
+    "bio": "Basque winger with lightning speed who has stayed loyal to his club.",
+    "club": "Athletic Club",
+    "league": "La Liga",
+    "scores": {
+      "talent_grind": -3,
+      "flair_discipline": -3,
+      "attack_defence": -4,
+      "loyalty_ambition": -5,
+      "star_system": 1,
+      "risk_control": -2,
+      "heart_head": -2,
+      "underdog_winner": -3
+    }
+  },
+  {
+    "kind": "player",
+    "id": "takefusa-kubo",
+    "name": "Takefusa Kubo",
+    "bio": "Japanese winger who trained at Barcelona's academy and now dribbles past defenders in Spain.",
+    "club": "Real Sociedad",
+    "league": "La Liga",
+    "scores": {
+      "talent_grind": -3,
+      "flair_discipline": -2,
+      "attack_defence": -2,
+      "loyalty_ambition": 0,
+      "star_system": 1,
+      "risk_control": -1,
+      "heart_head": -1,
+      "underdog_winner": -3
+    }
+  },
+  {
+    "kind": "player",
+    "id": "lautaro-martinez",
+    "name": "Lautaro Martínez",
+    "bio": "Argentine captain of Inter, a hard-working striker and 2022 World Cup winner.",
+    "club": "Inter",
+    "league": "Serie A",
+    "scores": {
+      "talent_grind": 3,
+      "flair_discipline": 1,
+      "attack_defence": -5,
+      "loyalty_ambition": -2,
+      "star_system": 1,
+      "risk_control": 0,
+      "heart_head": -3,
+      "underdog_winner": 4
+    }
+  },
+  {
+    "kind": "player",
+    "id": "nicolo-barella",
+    "name": "Nicolò Barella",
+    "bio": "Italian midfielder who runs, tackles and shouts all game. A real fighter in the middle of the pitch.",
+    "club": "Inter",
+    "league": "Serie A",
+    "scores": {
+      "talent_grind": 5,
+      "flair_discipline": -1,
+      "attack_defence": 0,
+      "loyalty_ambition": -2,
+      "star_system": 3,
+      "risk_control": -2,
+      "heart_head": -4,
+      "underdog_winner": 3
+    }
+  },
+  {
+    "kind": "player",
+    "id": "hakan-calhanoglu",
+    "name": "Hakan Çalhanoğlu",
+    "bio": "Turkish midfielder who sets the pace in the middle and is a specialist at set pieces and penalties.",
+    "club": "Inter",
+    "league": "Serie A",
+    "scores": {
+      "talent_grind": -2,
+      "flair_discipline": 2,
+      "attack_defence": 0,
+      "loyalty_ambition": 1,
+      "star_system": 3,
+      "risk_control": 4,
+      "heart_head": 3,
+      "underdog_winner": 3
+    }
+  },
+  {
+    "kind": "player",
+    "id": "rafael-leao",
+    "name": "Rafael Leão",
+    "bio": "Portuguese winger who is tall, quick and loves to run at defenders for fun.",
+    "club": "AC Milan",
+    "league": "Serie A",
+    "scores": {
+      "talent_grind": -5,
+      "flair_discipline": -4,
+      "attack_defence": -5,
+      "loyalty_ambition": 0,
+      "star_system": -3,
+      "risk_control": -4,
+      "heart_head": -3,
+      "underdog_winner": 0
+    }
+  },
+  {
+    "kind": "player",
+    "id": "mike-maignan",
+    "name": "Mike Maignan",
+    "bio": "French goalkeeper who is a great shot-stopper and a leader at the back.",
+    "club": "AC Milan",
+    "league": "Serie A",
+    "scores": {
+      "talent_grind": -1,
+      "flair_discipline": 2,
+      "attack_defence": 5,
+      "loyalty_ambition": 0,
+      "star_system": 2,
+      "risk_control": -1,
+      "heart_head": -1,
+      "underdog_winner": 2
+    }
+  },
+  {
+    "kind": "player",
+    "id": "luka-modric",
+    "name": "Luka Modrić",
+    "bio": "Croatian midfield maestro who won five Champions Leagues at Real Madrid and is still playing at the top.",
+    "club": "AC Milan",
+    "league": "Serie A",
+    "scores": {
+      "talent_grind": -3,
+      "flair_discipline": 1,
+      "attack_defence": 0,
+      "loyalty_ambition": 1,
+      "star_system": 4,
+      "risk_control": 4,
+      "heart_head": 3,
+      "underdog_winner": 4
+    }
+  },
+  {
+    "kind": "player",
+    "id": "christian-pulisic",
+    "name": "Christian Pulisic",
+    "bio": "American attacker who has become a star in Italy. Fast, direct and a great role model for US football.",
+    "club": "AC Milan",
+    "league": "Serie A",
+    "scores": {
+      "talent_grind": 1,
+      "flair_discipline": 0,
+      "attack_defence": -3,
+      "loyalty_ambition": 3,
+      "star_system": 0,
+      "risk_control": -1,
+      "heart_head": -3,
+      "underdog_winner": -1
+    }
+  },
+  {
+    "kind": "player",
+    "id": "scott-mctominay",
+    "name": "Scott McTominay",
+    "bio": "Scottish midfielder who runs from box to box and scores goals from nowhere.",
+    "club": "Napoli",
+    "league": "Serie A",
+    "scores": {
+      "talent_grind": 4,
+      "flair_discipline": 2,
+      "attack_defence": 1,
+      "loyalty_ambition": 1,
+      "star_system": 2,
+      "risk_control": -1,
+      "heart_head": -2,
+      "underdog_winner": -3
+    }
+  },
+  {
+    "kind": "player",
+    "id": "dusan-vlahovic",
+    "name": "Dušan Vlahović",
+    "bio": "Serbian striker who is tall, strong and a powerful finisher with both feet.",
+    "club": "Juventus",
+    "league": "Serie A",
+    "scores": {
+      "talent_grind": -2,
+      "flair_discipline": -2,
+      "attack_defence": -5,
+      "loyalty_ambition": 2,
+      "star_system": -3,
+      "risk_control": -1,
+      "heart_head": 0,
+      "underdog_winner": 1
+    }
+  },
+  {
+    "kind": "player",
+    "id": "kenan-y-ld-z",
+    "name": "Kenan Yıldız",
+    "bio": "Turkish youngster wearing Juventus's number 10 who dribbles and shoots with both feet.",
+    "club": "Juventus",
+    "league": "Serie A",
+    "scores": {
+      "talent_grind": -4,
+      "flair_discipline": -3,
+      "attack_defence": -3,
+      "loyalty_ambition": -2,
+      "star_system": 0,
+      "risk_control": -3,
+      "heart_head": -2,
+      "underdog_winner": -2
+    }
+  },
+  {
+    "kind": "player",
+    "id": "ademola-lookman",
+    "name": "Ademola Lookman",
+    "bio": "Nigerian winger who scored a hat-trick in the 2024 Europa League final. Quick, direct and fearless.",
+    "club": "Atalanta",
+    "league": "Serie A",
+    "scores": {
+      "talent_grind": -2,
+      "flair_discipline": -2,
+      "attack_defence": -4,
+      "loyalty_ambition": 1,
+      "star_system": -1,
+      "risk_control": -2,
+      "heart_head": -3,
+      "underdog_winner": -4
+    }
+  },
+  {
+    "kind": "player",
+    "id": "paulo-dybala",
+    "name": "Paulo Dybala",
+    "bio": "Argentine forward with a silky left foot and the elegant \"mask\" goal celebration. A 2022 World Cup winner.",
+    "club": "Roma",
+    "league": "Serie A",
+    "scores": {
+      "talent_grind": -5,
+      "flair_discipline": -3,
+      "attack_defence": -3,
+      "loyalty_ambition": -2,
+      "star_system": -2,
+      "risk_control": -2,
+      "heart_head": -1,
+      "underdog_winner": -1
+    }
+  },
+  {
+    "kind": "player",
+    "id": "harry-kane",
+    "name": "Harry Kane",
+    "bio": "England captain and record scorer who drops deep to create as well as score.",
+    "club": "Bayern Munich",
+    "league": "Bundesliga",
+    "scores": {
+      "talent_grind": 2,
+      "flair_discipline": 4,
+      "attack_defence": -4,
+      "loyalty_ambition": 3,
+      "star_system": 3,
+      "risk_control": 2,
+      "heart_head": 2,
+      "underdog_winner": 1
+    }
+  },
+  {
+    "kind": "player",
+    "id": "jamal-musiala",
+    "name": "Jamal Musiala",
+    "bio": "German dribbler with tricks, close control and the ability to wriggle through crowds.",
+    "club": "Bayern Munich",
+    "league": "Bundesliga",
+    "scores": {
+      "talent_grind": -5,
+      "flair_discipline": -5,
+      "attack_defence": -3,
+      "loyalty_ambition": -2,
+      "star_system": -2,
+      "risk_control": -4,
+      "heart_head": -2,
+      "underdog_winner": 0
+    }
+  },
+  {
+    "kind": "player",
+    "id": "michael-olise",
+    "name": "Michael Olise",
+    "bio": "French winger with a lovely left foot who can both create and score.",
+    "club": "Bayern Munich",
+    "league": "Bundesliga",
+    "scores": {
+      "talent_grind": -4,
+      "flair_discipline": -4,
+      "attack_defence": -3,
+      "loyalty_ambition": 1,
+      "star_system": -1,
+      "risk_control": -3,
+      "heart_head": -1,
+      "underdog_winner": -1
+    }
+  },
+  {
+    "kind": "player",
+    "id": "joshua-kimmich",
+    "name": "Joshua Kimmich",
+    "bio": "German midfielder and leader who passes well, works hard and demands high standards.",
+    "club": "Bayern Munich",
+    "league": "Bundesliga",
+    "scores": {
+      "talent_grind": 3,
+      "flair_discipline": 4,
+      "attack_defence": 2,
+      "loyalty_ambition": 0,
+      "star_system": 4,
+      "risk_control": 3,
+      "heart_head": 3,
+      "underdog_winner": 5
+    }
+  },
+  {
+    "kind": "player",
+    "id": "manuel-neuer",
+    "name": "Manuel Neuer",
+    "bio": "German goalkeeper who changed the position by playing like an extra defender.",
+    "club": "Bayern Munich",
+    "league": "Bundesliga",
+    "scores": {
+      "talent_grind": -2,
+      "flair_discipline": -1,
+      "attack_defence": 5,
+      "loyalty_ambition": -3,
+      "star_system": -1,
+      "risk_control": -5,
+      "heart_head": 2,
+      "underdog_winner": 5
+    }
+  },
+  {
+    "kind": "player",
+    "id": "alphonso-davies",
+    "name": "Alphonso Davies",
+    "bio": "Canadian left-back who is one of the fastest players in world football.",
+    "club": "Bayern Munich",
+    "league": "Bundesliga",
+    "scores": {
+      "talent_grind": -3,
+      "flair_discipline": -2,
+      "attack_defence": -2,
+      "loyalty_ambition": 0,
+      "star_system": 0,
+      "risk_control": -4,
+      "heart_head": -2,
+      "underdog_winner": -2
+    }
+  },
+  {
+    "kind": "player",
+    "id": "luis-diaz",
+    "name": "Luis Díaz",
+    "bio": "Colombian winger from a small indigenous community in the north of the country who runs defenders ragged.",
+    "club": "Bayern Munich",
+    "league": "Bundesliga",
+    "scores": {
+      "talent_grind": 0,
+      "flair_discipline": -3,
+      "attack_defence": -4,
+      "loyalty_ambition": 1,
+      "star_system": 0,
+      "risk_control": -2,
+      "heart_head": -3,
+      "underdog_winner": -3
+    }
+  },
+  {
+    "kind": "player",
+    "id": "serhou-guirassy",
+    "name": "Serhou Guirassy",
+    "bio": "Guinean striker who scores plenty of goals with strength, timing and calm finishing.",
+    "club": "Borussia Dortmund",
+    "league": "Bundesliga",
+    "scores": {
+      "talent_grind": 0,
+      "flair_discipline": 1,
+      "attack_defence": -5,
+      "loyalty_ambition": 1,
+      "star_system": -2,
+      "risk_control": 0,
+      "heart_head": 0,
+      "underdog_winner": -2
+    }
+  },
+  {
+    "kind": "player",
+    "id": "ousmane-dembele",
+    "name": "Ousmane Dembélé",
+    "bio": "French winger who is quick with both feet and was key to PSG's 2025 Champions League win.",
+    "club": "Paris Saint-Germain",
+    "league": "Ligue 1",
+    "scores": {
+      "talent_grind": -4,
+      "flair_discipline": -4,
+      "attack_defence": -4,
+      "loyalty_ambition": 3,
+      "star_system": -2,
+      "risk_control": -4,
+      "heart_head": 1,
+      "underdog_winner": 4
+    }
+  },
+  {
+    "kind": "player",
+    "id": "vitinha",
+    "name": "Vitinha",
+    "bio": "Portuguese midfielder who keeps PSG ticking with neat, quick passing.",
+    "club": "Paris Saint-Germain",
+    "league": "Ligue 1",
+    "scores": {
+      "talent_grind": 2,
+      "flair_discipline": 3,
+      "attack_defence": 0,
+      "loyalty_ambition": -2,
+      "star_system": 4,
+      "risk_control": 3,
+      "heart_head": 2,
+      "underdog_winner": 3
+    }
+  },
+  {
+    "kind": "player",
+    "id": "achraf-hakimi",
+    "name": "Achraf Hakimi",
+    "bio": "Moroccan right-back who flies up the wing and scores goals. Helped Morocco reach the 2022 World Cup semi-final.",
+    "club": "Paris Saint-Germain",
+    "league": "Ligue 1",
+    "scores": {
+      "talent_grind": -2,
+      "flair_discipline": -2,
+      "attack_defence": 0,
+      "loyalty_ambition": 1,
+      "star_system": -1,
+      "risk_control": -2,
+      "heart_head": -1,
+      "underdog_winner": 3
+    }
+  },
+  {
+    "kind": "player",
+    "id": "marquinhos",
+    "name": "Marquinhos",
+    "bio": "Brazilian centre-back and PSG's captain who has stayed at the club for over a decade.",
+    "club": "Paris Saint-Germain",
+    "league": "Ligue 1",
+    "scores": {
+      "talent_grind": 2,
+      "flair_discipline": 4,
+      "attack_defence": 5,
+      "loyalty_ambition": -4,
+      "star_system": 3,
+      "risk_control": 4,
+      "heart_head": 3,
+      "underdog_winner": 3
+    }
+  },
+  {
+    "kind": "player",
+    "id": "khvicha-kvaratskhelia",
+    "name": "Khvicha Kvaratskhelia",
+    "bio": "Georgian winger who dribbles with confidence and made Napoli champions before moving to PSG.",
+    "club": "Paris Saint-Germain",
+    "league": "Ligue 1",
+    "scores": {
+      "talent_grind": -4,
+      "flair_discipline": -4,
+      "attack_defence": -4,
+      "loyalty_ambition": -3,
+      "star_system": -3,
+      "risk_control": -4,
+      "heart_head": -4,
+      "underdog_winner": -3
+    }
+  },
+  {
+    "kind": "player",
+    "id": "mason-greenwood",
+    "name": "Mason Greenwood",
+    "bio": "English forward who found a fresh start in France with brilliant finishing and a lethal left foot.",
+    "club": "Marseille",
+    "league": "Ligue 1",
+    "scores": {
+      "talent_grind": -4,
+      "flair_discipline": -2,
+      "attack_defence": -4,
+      "loyalty_ambition": 1,
+      "star_system": -3,
+      "risk_control": -2,
+      "heart_head": 0,
+      "underdog_winner": -3
+    }
+  },
+  {
+    "kind": "player",
+    "id": "lionel-messi",
+    "name": "Lionel Messi",
+    "bio": "Argentine legend who won the 2022 World Cup and eight Ballons d'Or, still playing in the United States.",
+    "club": "Inter Miami",
+    "league": "MLS",
+    "scores": {
+      "talent_grind": -5,
+      "flair_discipline": -3,
+      "attack_defence": -3,
+      "loyalty_ambition": -3,
+      "star_system": -3,
+      "risk_control": 1,
+      "heart_head": 1,
+      "underdog_winner": 4
+    }
+  },
+  {
+    "kind": "player",
+    "id": "cristiano-ronaldo",
+    "name": "Cristiano Ronaldo",
+    "bio": "Portuguese icon and the all-time top scorer in men's football, who has won leagues and Champions Leagues in several countries.",
+    "club": "Al Nassr",
+    "league": "Saudi Pro League",
+    "scores": {
+      "talent_grind": 5,
+      "flair_discipline": 1,
+      "attack_defence": -5,
+      "loyalty_ambition": 4,
+      "star_system": -5,
+      "risk_control": 0,
+      "heart_head": 0,
+      "underdog_winner": 5
+    }
+  },
+  {
+    "kind": "player",
+    "id": "neymar",
+    "name": "Neymar",
+    "bio": "Brazilian showman who plays with tricks and flair. Returned to boyhood club Santos.",
+    "club": "Santos",
+    "league": "Brasileirão",
+    "scores": {
+      "talent_grind": -5,
+      "flair_discipline": -5,
+      "attack_defence": -3,
+      "loyalty_ambition": 3,
+      "star_system": -5,
+      "risk_control": -5,
+      "heart_head": -5,
+      "underdog_winner": 0
+    }
+  },
+  {
+    "kind": "player",
+    "id": "son-heung-min",
+    "name": "Son Heung-min",
+    "bio": "South Korea's captain and a smiling Premier League legend who now plays in Los Angeles.",
+    "club": "LAFC",
+    "league": "MLS",
+    "scores": {
+      "talent_grind": 2,
+      "flair_discipline": -1,
+      "attack_defence": -4,
+      "loyalty_ambition": -3,
+      "star_system": 0,
+      "risk_control": 1,
+      "heart_head": -3,
+      "underdog_winner": -2
+    }
+  },
+  {
+    "kind": "player",
+    "id": "sadio-mane",
+    "name": "Sadio Mané",
+    "bio": "Senegalese winger who won the Africa Cup of Nations and is known for his humility.",
+    "club": "Al Nassr",
+    "league": "Saudi Pro League",
+    "scores": {
+      "talent_grind": 2,
+      "flair_discipline": 0,
+      "attack_defence": -4,
+      "loyalty_ambition": 0,
+      "star_system": 1,
+      "risk_control": 0,
+      "heart_head": -3,
+      "underdog_winner": -3
+    }
+  },
+  {
+    "kind": "player",
+    "id": "victor-osimhen",
+    "name": "Victor Osimhen",
+    "bio": "Nigerian striker who fights for every ball, scores headers and wears his heart on his sleeve.",
+    "club": "Galatasaray",
+    "league": "Süper Lig",
+    "scores": {
+      "talent_grind": 2,
+      "flair_discipline": -2,
+      "attack_defence": -5,
+      "loyalty_ambition": 2,
+      "star_system": -2,
+      "risk_control": -3,
+      "heart_head": -5,
+      "underdog_winner": -2
+    }
+  },
+  {
+    "kind": "player",
+    "id": "aitana-bonmati",
+    "name": "Aitana Bonmatí",
+    "bio": "Spanish midfielder and Ballon d'Or winner who controls games with sharp passing and movement.",
+    "club": "FC Barcelona Femení",
+    "league": "Liga F",
+    "women": true,
+    "scores": {
+      "talent_grind": -3,
+      "flair_discipline": 0,
+      "attack_defence": 0,
+      "loyalty_ambition": -3,
+      "star_system": 3,
+      "risk_control": 3,
+      "heart_head": 3,
+      "underdog_winner": 4
+    }
+  },
+  {
+    "kind": "player",
+    "id": "alexia-putellas",
+    "name": "Alexia Putellas",
+    "bio": "Barcelona captain and two-time Ballon d'Or winner who came back from a serious knee injury.",
+    "club": "FC Barcelona Femení",
+    "league": "Liga F",
+    "women": true,
+    "scores": {
+      "talent_grind": -4,
+      "flair_discipline": -2,
+      "attack_defence": -1,
+      "loyalty_ambition": -4,
+      "star_system": 1,
+      "risk_control": 0,
+      "heart_head": -3,
+      "underdog_winner": 3
+    }
+  },
+  {
+    "kind": "player",
+    "id": "ewa-pajor",
+    "name": "Ewa Pajor",
+    "bio": "Poland women's record scorer, a pure goalscorer who joined Barcelona in 2025.",
+    "club": "FC Barcelona Femení",
+    "league": "Liga F",
+    "women": true,
+    "scores": {
+      "talent_grind": 3,
+      "flair_discipline": 1,
+      "attack_defence": -5,
+      "loyalty_ambition": 1,
+      "star_system": -1,
+      "risk_control": 0,
+      "heart_head": 0,
+      "underdog_winner": 1
+    }
+  },
+  {
+    "kind": "player",
+    "id": "ada-hegerberg",
+    "name": "Ada Hegerberg",
+    "bio": "Norwegian striker who won the first-ever women's Ballon d'Or in 2018 and came back from knee injury.",
+    "club": "Olympique Lyonnais Féminin",
+    "league": "Première Ligue",
+    "women": true,
+    "scores": {
+      "talent_grind": 2,
+      "flair_discipline": 1,
+      "attack_defence": -5,
+      "loyalty_ambition": 0,
+      "star_system": -2,
+      "risk_control": -1,
+      "heart_head": 0,
+      "underdog_winner": 2
+    }
+  },
+  {
+    "kind": "player",
+    "id": "sam-kerr",
+    "name": "Sam Kerr",
+    "bio": "Australia's captain and a top striker famous for backflip celebrations and headers.",
+    "club": "Chelsea",
+    "league": "Women's Super League",
+    "women": true,
+    "scores": {
+      "talent_grind": -2,
+      "flair_discipline": -2,
+      "attack_defence": -5,
+      "loyalty_ambition": 1,
+      "star_system": -3,
+      "risk_control": -2,
+      "heart_head": -1,
+      "underdog_winner": 2
+    }
+  },
+  {
+    "kind": "player",
+    "id": "lauren-james",
+    "name": "Lauren James",
+    "bio": "English forward with the quick feet, big confidence and the flair to beat any defender.",
+    "club": "Chelsea",
+    "league": "Women's Super League",
+    "women": true,
+    "scores": {
+      "talent_grind": -5,
+      "flair_discipline": -4,
+      "attack_defence": -3,
+      "loyalty_ambition": 0,
+      "star_system": -2,
+      "risk_control": -3,
+      "heart_head": -2,
+      "underdog_winner": 0
+    }
+  },
+  {
+    "kind": "player",
+    "id": "alessia-russo",
+    "name": "Alessia Russo",
+    "bio": "English striker famous for her backheel goal at Euro 2022. Sharp, clever and always in the right place.",
+    "club": "Arsenal",
+    "league": "Women's Super League",
+    "women": true,
+    "scores": {
+      "talent_grind": 2,
+      "flair_discipline": 0,
+      "attack_defence": -4,
+      "loyalty_ambition": 2,
+      "star_system": 1,
+      "risk_control": 0,
+      "heart_head": 1,
+      "underdog_winner": 2
+    }
+  },
+  {
+    "kind": "player",
+    "id": "mariona-caldentey",
+    "name": "Mariona Caldentey",
+    "bio": "Spanish midfielder who is a left-footed creator and won the 2023 Women's World Cup with Spain.",
+    "club": "Arsenal",
+    "league": "Women's Super League",
+    "women": true,
+    "scores": {
+      "talent_grind": -1,
+      "flair_discipline": 1,
+      "attack_defence": 0,
+      "loyalty_ambition": 1,
+      "star_system": 2,
+      "risk_control": 1,
+      "heart_head": 1,
+      "underdog_winner": 2
+    }
+  },
+  {
+    "kind": "player",
+    "id": "mary-earps",
+    "name": "Mary Earps",
+    "bio": "England goalkeeper and a Euro 2022 winner, known for big saves and a calm voice.",
+    "club": "Paris Saint-Germain",
+    "league": "Première Ligue",
+    "women": true,
+    "scores": {
+      "talent_grind": 0,
+      "flair_discipline": 2,
+      "attack_defence": 5,
+      "loyalty_ambition": 1,
+      "star_system": -1,
+      "risk_control": -1,
+      "heart_head": -2,
+      "underdog_winner": -2
+    }
+  },
+  {
+    "kind": "player",
+    "id": "khadija-bunny-shaw",
+    "name": "Khadija \"Bunny\" Shaw",
+    "bio": "Jamaican striker who has scored goals everywhere and led her country to its first World Cup knockout round.",
+    "club": "Manchester City",
+    "league": "Women's Super League",
+    "women": true,
+    "scores": {
+      "talent_grind": 3,
+      "flair_discipline": -1,
+      "attack_defence": -5,
+      "loyalty_ambition": 2,
+      "star_system": -2,
+      "risk_control": -1,
+      "heart_head": -3,
+      "underdog_winner": -3
+    }
+  },
+  {
+    "kind": "player",
+    "id": "trinity-rodman",
+    "name": "Trinity Rodman",
+    "bio": "American winger who is fast and fearless with a powerful shot. Daughter of NBA legend Dennis Rodman.",
+    "club": "Washington Spirit",
+    "league": "NWSL",
+    "women": true,
+    "scores": {
+      "talent_grind": -3,
+      "flair_discipline": -4,
+      "attack_defence": -4,
+      "loyalty_ambition": -2,
+      "star_system": -2,
+      "risk_control": -4,
+      "heart_head": -5,
+      "underdog_winner": -2
+    }
+  },
+  {
+    "kind": "player",
+    "id": "sophia-smith",
+    "name": "Sophia Smith",
+    "bio": "American forward with pace and flair who has won the NWSL's top honours at Portland.",
+    "club": "Portland Thorns",
+    "league": "NWSL",
+    "women": true,
+    "scores": {
+      "talent_grind": -3,
+      "flair_discipline": -2,
+      "attack_defence": -4,
+      "loyalty_ambition": -3,
+      "star_system": 0,
+      "risk_control": -2,
+      "heart_head": -2,
+      "underdog_winner": -1
+    }
+  },
+  {
+    "kind": "player",
+    "id": "marta",
+    "name": "Marta",
+    "bio": "Brazilian legend and six-time world player of the year, the all-time top scorer at Women's World Cups.",
+    "club": "Orlando Pride",
+    "league": "NWSL",
+    "women": true,
+    "scores": {
+      "talent_grind": -5,
+      "flair_discipline": -3,
+      "attack_defence": -4,
+      "loyalty_ambition": -1,
+      "star_system": -2,
+      "risk_control": -3,
+      "heart_head": -2,
+      "underdog_winner": -4
+    }
+  },
+  {
+    "kind": "player",
+    "id": "linda-caicedo",
+    "name": "Linda Caicedo",
+    "bio": "Colombian teenage star who dazzles with speed and trickery after growing up in a small town.",
+    "club": "Real Madrid",
+    "league": "Liga F",
+    "women": true,
+    "scores": {
+      "talent_grind": -4,
+      "flair_discipline": -4,
+      "attack_defence": -3,
+      "loyalty_ambition": 0,
+      "star_system": -1,
+      "risk_control": -3,
+      "heart_head": -2,
+      "underdog_winner": -3
+    }
+  },
+  {
+    "id": "pele",
+    "kind": "legend",
+    "name": "Pelé",
+    "bio": "Brazilian king of football who won three World Cups (1958, 1962 and 1970), the only player ever to do so.",
+    "scores": {
+      "talent_grind": -5,
+      "flair_discipline": -3,
+      "attack_defence": -4,
+      "loyalty_ambition": -2,
+      "star_system": -3,
+      "risk_control": -2,
+      "heart_head": 0,
+      "underdog_winner": 5
+    }
+  },
+  {
+    "id": "diego-maradona",
+    "kind": "legend",
+    "name": "Diego Maradona",
+    "bio": "Argentina's captain who carried his country to the 1986 World Cup and Napoli to two league titles. Genius, rebel and idol.",
+    "scores": {
+      "talent_grind": -5,
+      "flair_discipline": -5,
+      "attack_defence": -4,
+      "loyalty_ambition": 1,
+      "star_system": -5,
+      "risk_control": -5,
+      "heart_head": -5,
+      "underdog_winner": 1
+    }
+  },
+  {
+    "id": "johan-cruyff",
+    "kind": "legend",
+    "name": "Johan Cruyff",
+    "bio": "Dutch master who led Ajax and Holland's \"Total Football\" and later changed Barcelona as a player and coach.",
+    "scores": {
+      "talent_grind": -5,
+      "flair_discipline": -2,
+      "attack_defence": -3,
+      "loyalty_ambition": 3,
+      "star_system": 1,
+      "risk_control": -2,
+      "heart_head": 1,
+      "underdog_winner": 3
+    }
+  },
+  {
+    "id": "franz-beckenbauer",
+    "kind": "legend",
+    "name": "Franz Beckenbauer",
+    "bio": "German \"Kaiser\" who captained West Germany to the 1974 World Cup and coached them to the 1990 title. Reinvented the sweeper role.",
+    "scores": {
+      "talent_grind": -3,
+      "flair_discipline": 3,
+      "attack_defence": 4,
+      "loyalty_ambition": 1,
+      "star_system": 2,
+      "risk_control": 3,
+      "heart_head": 4,
+      "underdog_winner": 5
+    }
+  },
+  {
+    "id": "alfredo-di-stefano",
+    "kind": "legend",
+    "name": "Alfredo Di Stéfano",
+    "bio": "Argentine-born star who powered Real Madrid to five straight European Cups from 1956 to 1960. Played everywhere on the pitch.",
+    "scores": {
+      "talent_grind": 2,
+      "flair_discipline": 0,
+      "attack_defence": -3,
+      "loyalty_ambition": 3,
+      "star_system": 3,
+      "risk_control": 1,
+      "heart_head": 1,
+      "underdog_winner": 5
+    }
+  },
+  {
+    "id": "ferenc-puskas",
+    "kind": "legend",
+    "name": "Ferenc Puskás",
+    "bio": "Hungarian \"Galloping Major\" with a thunderous left foot who scored four goals in the 1960 European Cup final.",
+    "scores": {
+      "talent_grind": -4,
+      "flair_discipline": -2,
+      "attack_defence": -5,
+      "loyalty_ambition": 2,
+      "star_system": -2,
+      "risk_control": -1,
+      "heart_head": 0,
+      "underdog_winner": -1
+    }
+  },
+  {
+    "id": "eusebio",
+    "kind": "legend",
+    "name": "Eusébio",
+    "bio": "Portuguese star born in Mozambique who top-scored at the 1966 World Cup and was Benfica's hero.",
+    "scores": {
+      "talent_grind": -4,
+      "flair_discipline": -3,
+      "attack_defence": -4,
+      "loyalty_ambition": -4,
+      "star_system": -2,
+      "risk_control": -2,
+      "heart_head": -3,
+      "underdog_winner": -2
+    }
+  },
+  {
+    "id": "bobby-charlton",
+    "kind": "legend",
+    "name": "Bobby Charlton",
+    "bio": "England and Manchester United hero who survived the 1958 Munich air disaster and won the 1966 World Cup and 1968 European Cup.",
+    "scores": {
+      "talent_grind": 1,
+      "flair_discipline": 2,
+      "attack_defence": -2,
+      "loyalty_ambition": -3,
+      "star_system": 2,
+      "risk_control": 2,
+      "heart_head": -3,
+      "underdog_winner": 0
+    }
+  },
+  {
+    "id": "george-best",
+    "kind": "legend",
+    "name": "George Best",
+    "bio": "Northern Irish winger who dribbled past everyone in the 1960s and was European Footballer of the Year in 1968.",
+    "scores": {
+      "talent_grind": -5,
+      "flair_discipline": -5,
+      "attack_defence": -5,
+      "loyalty_ambition": -2,
+      "star_system": -5,
+      "risk_control": -5,
+      "heart_head": -5,
+      "underdog_winner": -4
+    }
+  },
+  {
+    "id": "lev-yashin",
+    "kind": "legend",
+    "name": "Lev Yashin",
+    "bio": "Soviet goalkeeper known as the \"Black Spider\" and the only goalkeeper to win the Ballon d'Or (1963). Spent his whole career at Dynamo Moscow.",
+    "scores": {
+      "talent_grind": 2,
+      "flair_discipline": 4,
+      "attack_defence": 5,
+      "loyalty_ambition": -5,
+      "star_system": 2,
+      "risk_control": 3,
+      "heart_head": 3,
+      "underdog_winner": 1
+    }
+  },
+  {
+    "id": "bobby-moore",
+    "kind": "legend",
+    "name": "Bobby Moore",
+    "bio": "Calm England captain who lifted the 1966 World Cup at Wembley. Read the game brilliantly for West Ham.",
+    "scores": {
+      "talent_grind": 1,
+      "flair_discipline": 5,
+      "attack_defence": 5,
+      "loyalty_ambition": -4,
+      "star_system": 2,
+      "risk_control": 5,
+      "heart_head": 5,
+      "underdog_winner": 1
+    }
+  },
+  {
+    "id": "garrincha",
+    "kind": "legend",
+    "name": "Garrincha",
+    "bio": "Brazilian \"Joy of the People\" with bent legs and unstoppable dribbling who won two World Cups (1958 and 1962).",
+    "scores": {
+      "talent_grind": -5,
+      "flair_discipline": -5,
+      "attack_defence": -4,
+      "loyalty_ambition": -3,
+      "star_system": -4,
+      "risk_control": -5,
+      "heart_head": -5,
+      "underdog_winner": -4
+    }
+  },
+  {
+    "id": "paolo-maldini",
+    "kind": "legend",
+    "name": "Paolo Maldini",
+    "bio": "Italian defender who played his whole 25-year career for AC Milan and won five European Cups.",
+    "scores": {
+      "talent_grind": 0,
+      "flair_discipline": 5,
+      "attack_defence": 5,
+      "loyalty_ambition": -5,
+      "star_system": 3,
+      "risk_control": 5,
+      "heart_head": 4,
+      "underdog_winner": 4
+    }
+  },
+  {
+    "id": "zinedine-zidane",
+    "kind": "legend",
+    "name": "Zinedine Zidane",
+    "bio": "French maestro who won the 1998 World Cup and Euro 2000, and scored a famous volley in the 2002 Champions League final.",
+    "scores": {
+      "talent_grind": -5,
+      "flair_discipline": -3,
+      "attack_defence": -2,
+      "loyalty_ambition": 1,
+      "star_system": -1,
+      "risk_control": 1,
+      "heart_head": -2,
+      "underdog_winner": 3
+    }
+  },
+  {
+    "id": "ronaldo-nazario",
+    "kind": "legend",
+    "name": "Ronaldo Nazário",
+    "bio": "Brazilian striker known as \"R9\" who came back from terrible knee injuries to win the 2002 World Cup and score 15 World Cup goals.",
+    "scores": {
+      "talent_grind": -5,
+      "flair_discipline": -3,
+      "attack_defence": -5,
+      "loyalty_ambition": 3,
+      "star_system": -4,
+      "risk_control": -3,
+      "heart_head": -3,
+      "underdog_winner": 0
+    }
+  },
+  {
+    "id": "ronaldinho",
+    "kind": "legend",
+    "name": "Ronaldinho",
+    "bio": "Brazilian entertainer who won the 2002 World Cup and 2005 Ballon d'Or with Barcelona. Always smiling and playing for fun.",
+    "scores": {
+      "talent_grind": -5,
+      "flair_discipline": -5,
+      "attack_defence": -4,
+      "loyalty_ambition": 0,
+      "star_system": -4,
+      "risk_control": -5,
+      "heart_head": -4,
+      "underdog_winner": -2
+    }
+  },
+  {
+    "id": "zico",
+    "kind": "legend",
+    "name": "Zico",
+    "bio": "Brazilian \"White Pelé\" and Flamengo's greatest star. Led the beautiful 1982 Brazil side that dazzled the world.",
+    "scores": {
+      "talent_grind": -4,
+      "flair_discipline": -3,
+      "attack_defence": -3,
+      "loyalty_ambition": -3,
+      "star_system": -2,
+      "risk_control": -2,
+      "heart_head": -3,
+      "underdog_winner": -3
+    }
+  },
+  {
+    "id": "michel-platini",
+    "kind": "legend",
+    "name": "Michel Platini",
+    "bio": "French playmaker who won three Ballons d'Or in a row (1983 to 1985) and led France to Euro 1984.",
+    "scores": {
+      "talent_grind": -4,
+      "flair_discipline": -2,
+      "attack_defence": -3,
+      "loyalty_ambition": 3,
+      "star_system": -2,
+      "risk_control": 1,
+      "heart_head": 3,
+      "underdog_winner": 3
+    }
+  },
+  {
+    "id": "marco-van-basten",
+    "kind": "legend",
+    "name": "Marco van Basten",
+    "bio": "Dutch striker with a famous volley at Euro 1988 and three Ballons d'Or. His career was cut short by an ankle injury.",
+    "scores": {
+      "talent_grind": -5,
+      "flair_discipline": -3,
+      "attack_defence": -5,
+      "loyalty_ambition": 2,
+      "star_system": -2,
+      "risk_control": -1,
+      "heart_head": 1,
+      "underdog_winner": 3
+    }
+  },
+  {
+    "id": "roberto-baggio",
+    "kind": "legend",
+    "name": "Roberto Baggio",
+    "bio": "Italian forward with the famous ponytail who won the 1993 Ballon d'Or. Missed the penalty in the 1994 World Cup final.",
+    "scores": {
+      "talent_grind": -5,
+      "flair_discipline": -4,
+      "attack_defence": -4,
+      "loyalty_ambition": 3,
+      "star_system": -4,
+      "risk_control": -3,
+      "heart_head": -4,
+      "underdog_winner": -3
+    }
+  },
+  {
+    "id": "eric-cantona",
+    "kind": "legend",
+    "name": "Eric Cantona",
+    "bio": "French forward who won four league titles in five seasons at Manchester United. Philosophical, fiery and unforgettable.",
+    "scores": {
+      "talent_grind": -3,
+      "flair_discipline": -4,
+      "attack_defence": -3,
+      "loyalty_ambition": -1,
+      "star_system": -4,
+      "risk_control": -5,
+      "heart_head": -5,
+      "underdog_winner": 2
+    }
+  },
+  {
+    "id": "thierry-henry",
+    "kind": "legend",
+    "name": "Thierry Henry",
+    "bio": "French striker who is Arsenal's record scorer and a star of the unbeaten 2003-04 \"Invincibles\". Won the 1998 World Cup.",
+    "scores": {
+      "talent_grind": -3,
+      "flair_discipline": -1,
+      "attack_defence": -5,
+      "loyalty_ambition": 1,
+      "star_system": -1,
+      "risk_control": -2,
+      "heart_head": 1,
+      "underdog_winner": 3
+    }
+  },
+  {
+    "id": "xavi",
+    "kind": "legend",
+    "name": "Xavi",
+    "bio": "Spanish midfield conductor at Barcelona who won the World Cup in 2010 and two Euros by passing and passing again.",
+    "scores": {
+      "talent_grind": 0,
+      "flair_discipline": 4,
+      "attack_defence": 3,
+      "loyalty_ambition": -3,
+      "star_system": 5,
+      "risk_control": 5,
+      "heart_head": 4,
+      "underdog_winner": 4
+    }
+  },
+  {
+    "id": "andres-iniesta",
+    "kind": "legend",
+    "name": "Andrés Iniesta",
+    "bio": "Spanish midfielder who scored the winning goal in the 2010 World Cup final. A quiet genius at Barcelona.",
+    "scores": {
+      "talent_grind": -3,
+      "flair_discipline": 2,
+      "attack_defence": 1,
+      "loyalty_ambition": -3,
+      "star_system": 4,
+      "risk_control": 4,
+      "heart_head": 1,
+      "underdog_winner": 3
+    }
+  },
+  {
+    "id": "andrea-pirlo",
+    "kind": "legend",
+    "name": "Andrea Pirlo",
+    "bio": "Italian \"Maestro\" who played from deep with beautiful passes and free kicks. Won the 2006 World Cup.",
+    "scores": {
+      "talent_grind": -4,
+      "flair_discipline": 4,
+      "attack_defence": 2,
+      "loyalty_ambition": 1,
+      "star_system": 3,
+      "risk_control": 4,
+      "heart_head": 5,
+      "underdog_winner": 3
+    }
+  },
+  {
+    "id": "francesco-totti",
+    "kind": "legend",
+    "name": "Francesco Totti",
+    "bio": "Italian number 10 who spent his whole 25-year career at Roma and won the 2006 World Cup.",
+    "scores": {
+      "talent_grind": -4,
+      "flair_discipline": -2,
+      "attack_defence": -3,
+      "loyalty_ambition": -5,
+      "star_system": -3,
+      "risk_control": -2,
+      "heart_head": -3,
+      "underdog_winner": -1
+    }
+  },
+  {
+    "id": "steven-gerrard",
+    "kind": "legend",
+    "name": "Steven Gerrard",
+    "bio": "Liverpool captain who dragged his side to the 2005 Champions League in Istanbul. Never won the league title.",
+    "scores": {
+      "talent_grind": 3,
+      "flair_discipline": -1,
+      "attack_defence": 0,
+      "loyalty_ambition": -3,
+      "star_system": -1,
+      "risk_control": -2,
+      "heart_head": -5,
+      "underdog_winner": -2
+    }
+  },
+  {
+    "id": "david-beckham",
+    "kind": "legend",
+    "name": "David Beckham",
+    "bio": "English captain who became a global icon, famous for free kicks and crosses. Played for Manchester United, Real Madrid and more.",
+    "scores": {
+      "talent_grind": 5,
+      "flair_discipline": 3,
+      "attack_defence": 0,
+      "loyalty_ambition": 2,
+      "star_system": -4,
+      "risk_control": 2,
+      "heart_head": 0,
+      "underdog_winner": 2
+    }
+  },
+  {
+    "id": "ryan-giggs",
+    "kind": "legend",
+    "name": "Ryan Giggs",
+    "bio": "Welsh winger who won 13 Premier League titles with Manchester United, more than anyone.",
+    "scores": {
+      "talent_grind": -2,
+      "flair_discipline": 2,
+      "attack_defence": -2,
+      "loyalty_ambition": -5,
+      "star_system": 2,
+      "risk_control": 2,
+      "heart_head": 1,
+      "underdog_winner": 5
+    }
+  },
+  {
+    "id": "paul-scholes",
+    "kind": "legend",
+    "name": "Paul Scholes",
+    "bio": "English midfielder who spent his whole career at Manchester United, famous for long passes and volleys.",
+    "scores": {
+      "talent_grind": -3,
+      "flair_discipline": -1,
+      "attack_defence": 0,
+      "loyalty_ambition": -5,
+      "star_system": 3,
+      "risk_control": -1,
+      "heart_head": 2,
+      "underdog_winner": 3
+    }
+  },
+  {
+    "id": "roy-keane",
+    "kind": "legend",
+    "name": "Roy Keane",
+    "bio": "Irish midfielder and fierce Manchester United captain who won the 1999 treble. Demanded the best from everyone.",
+    "scores": {
+      "talent_grind": 5,
+      "flair_discipline": 0,
+      "attack_defence": 2,
+      "loyalty_ambition": 0,
+      "star_system": 3,
+      "risk_control": -3,
+      "heart_head": -5,
+      "underdog_winner": 5
+    }
+  },
+  {
+    "id": "wayne-rooney",
+    "kind": "legend",
+    "name": "Wayne Rooney",
+    "bio": "English forward who scored a hat-trick on his Manchester United debut at 18 and became their record scorer.",
+    "scores": {
+      "talent_grind": 4,
+      "flair_discipline": -1,
+      "attack_defence": -3,
+      "loyalty_ambition": 3,
+      "star_system": 0,
+      "risk_control": -3,
+      "heart_head": -5,
+      "underdog_winner": 1
+    }
+  },
+  {
+    "id": "gianluigi-buffon",
+    "kind": "legend",
+    "name": "Gianluigi Buffon",
+    "bio": "Italian goalkeeper who won the 2006 World Cup and played at the top level well into his forties, mostly for Juventus.",
+    "scores": {
+      "talent_grind": 1,
+      "flair_discipline": 4,
+      "attack_defence": 5,
+      "loyalty_ambition": -3,
+      "star_system": 1,
+      "risk_control": 3,
+      "heart_head": 3,
+      "underdog_winner": 2
+    }
+  },
+  {
+    "id": "iker-casillas",
+    "kind": "legend",
+    "name": "Iker Casillas",
+    "bio": "Spanish goalkeeper nicknamed \"Saint Iker\" who captained Spain to the 2010 World Cup and two Euros.",
+    "scores": {
+      "talent_grind": 0,
+      "flair_discipline": 3,
+      "attack_defence": 5,
+      "loyalty_ambition": -4,
+      "star_system": 1,
+      "risk_control": 2,
+      "heart_head": 3,
+      "underdog_winner": 4
+    }
+  },
+  {
+    "id": "zlatan-ibrahimovic",
+    "kind": "legend",
+    "name": "Zlatan Ibrahimović",
+    "bio": "Swedish striker with huge confidence who scored acrobatic goals and won league titles in many countries.",
+    "scores": {
+      "talent_grind": -4,
+      "flair_discipline": -5,
+      "attack_defence": -4,
+      "loyalty_ambition": 5,
+      "star_system": -5,
+      "risk_control": -5,
+      "heart_head": -2,
+      "underdog_winner": 5
+    }
+  },
+  {
+    "id": "didier-drogba",
+    "kind": "legend",
+    "name": "Didier Drogba",
+    "bio": "Ivorian striker who won the 2012 Champions League for Chelsea with a late equaliser and the winning penalty.",
+    "scores": {
+      "talent_grind": 3,
+      "flair_discipline": -2,
+      "attack_defence": -5,
+      "loyalty_ambition": 0,
+      "star_system": 1,
+      "risk_control": -2,
+      "heart_head": -5,
+      "underdog_winner": 4
+    }
+  },
+  {
+    "id": "dennis-bergkamp",
+    "kind": "legend",
+    "name": "Dennis Bergkamp",
+    "bio": "Dutch forward with a magical first touch who starred in Arsenal's \"Invincibles\". Famously afraid of flying.",
+    "scores": {
+      "talent_grind": -5,
+      "flair_discipline": 3,
+      "attack_defence": -3,
+      "loyalty_ambition": -2,
+      "star_system": 2,
+      "risk_control": 3,
+      "heart_head": 5,
+      "underdog_winner": 1
+    }
+  },
+  {
+    "id": "carles-puyol",
+    "kind": "legend",
+    "name": "Carles Puyol",
+    "bio": "Barcelona's long-haired one-club captain who headed in the winner in the 2010 World Cup semi-final for Spain.",
+    "scores": {
+      "talent_grind": 5,
+      "flair_discipline": 3,
+      "attack_defence": 5,
+      "loyalty_ambition": -5,
+      "star_system": 4,
+      "risk_control": -1,
+      "heart_head": -5,
+      "underdog_winner": 4
+    }
+  },
+  {
+    "id": "mia-hamm",
+    "kind": "legend",
+    "name": "Mia Hamm",
+    "bio": "American forward who won two World Cups and two Olympic golds, and made women's football famous in the USA.",
+    "women": true,
+    "scores": {
+      "talent_grind": 0,
+      "flair_discipline": 1,
+      "attack_defence": -4,
+      "loyalty_ambition": -2,
+      "star_system": 2,
+      "risk_control": 0,
+      "heart_head": 1,
+      "underdog_winner": 4
+    }
+  },
+  {
+    "id": "abby-wambach",
+    "kind": "legend",
+    "name": "Abby Wambach",
+    "bio": "American striker who scored 184 international goals, a record when she retired, and won the 2015 World Cup. Famous for her powerful headers.",
+    "women": true,
+    "scores": {
+      "talent_grind": 5,
+      "flair_discipline": 3,
+      "attack_defence": -5,
+      "loyalty_ambition": 0,
+      "star_system": 1,
+      "risk_control": -1,
+      "heart_head": -5,
+      "underdog_winner": 3
+    }
+  },
+  {
+    "id": "manchester-city",
+    "kind": "team",
+    "name": "Manchester City",
+    "bio": "Pep Guardiola's champions from Manchester who keep the ball and squeeze opponents until they crack.",
+    "league": "Premier League",
+    "scores": {
+      "talent_grind": -2,
+      "flair_discipline": 4,
+      "attack_defence": -2,
+      "loyalty_ambition": 3,
+      "star_system": 3,
+      "risk_control": 4,
+      "heart_head": 4,
+      "underdog_winner": 4
+    },
+    "follow": {
+      "facts": [
+        "Won four Premier League titles in a row from 2021 to 2024, an English first.",
+        "Won the Champions League for the first time in 2023, beating Inter 1–0 in Istanbul.",
+        "Play patient, passing football: they hold the ball and wait for gaps."
+      ],
+      "classicMatch": "Manchester, 2012. Agüero's injury-time winner against QPR wins City's first league title in 44 years."
+    }
+  },
+  {
+    "id": "manchester-united",
+    "kind": "team",
+    "name": "Manchester United",
+    "bio": "One of the biggest clubs on earth, known for glory, drama and late goals.",
+    "league": "Premier League",
+    "scores": {
+      "talent_grind": -2,
+      "flair_discipline": -2,
+      "attack_defence": -3,
+      "loyalty_ambition": -1,
+      "star_system": -3,
+      "risk_control": -3,
+      "heart_head": -3,
+      "underdog_winner": 2
+    },
+    "follow": {
+      "facts": [
+        "Won 20 English league titles, level with Liverpool.",
+        "Alex Ferguson managed the club for 26 years and won 13 Premier League titles.",
+        "Home is Old Trafford, nicknamed the \"Theatre of Dreams\"."
+      ],
+      "classicMatch": "Barcelona, 1999. Two goals in injury time beat Bayern Munich and win the Champions League."
+    }
+  },
+  {
+    "id": "liverpool",
+    "kind": "team",
+    "name": "Liverpool",
+    "bio": "Passionate Merseyside giants who play fast, loud and with the Anfield crowd roaring them on.",
+    "league": "Premier League",
+    "scores": {
+      "talent_grind": 2,
+      "flair_discipline": -1,
+      "attack_defence": -3,
+      "loyalty_ambition": -2,
+      "star_system": 2,
+      "risk_control": -4,
+      "heart_head": -5,
+      "underdog_winner": 3
+    },
+    "follow": {
+      "facts": [
+        "European champions six times, the most of any English club.",
+        "Fans sing \"You'll Never Walk Alone\" before every home game at Anfield.",
+        "Won the Premier League in 2024-25 under Arne Slot."
+      ],
+      "classicMatch": "Istanbul, 2005. 3–0 down to AC Milan at half-time, European champions on penalties."
+    }
+  },
+  {
+    "id": "arsenal",
+    "kind": "team",
+    "name": "Arsenal",
+    "bio": "North London side with a patient, tidy style and a reputation for beautiful football.",
+    "league": "Premier League",
+    "scores": {
+      "talent_grind": -2,
+      "flair_discipline": 3,
+      "attack_defence": 0,
+      "loyalty_ambition": -1,
+      "star_system": 3,
+      "risk_control": 3,
+      "heart_head": 2,
+      "underdog_winner": 0
+    },
+    "follow": {
+      "facts": [
+        "Went unbeaten through the whole 2003-04 league season, the \"Invincibles\".",
+        "Finished second in the Premier League three seasons in a row from 2023 to 2025.",
+        "Their north London rivals are Tottenham, and the derby is fierce."
+      ],
+      "classicMatch": "Anfield, 1989. Michael Thomas scores in the last minute to win the league title at Liverpool."
+    }
+  },
+  {
+    "id": "chelsea",
+    "kind": "team",
+    "name": "Chelsea",
+    "bio": "West London club that spends big, hires top coaches and has won a lot in the last 20 years.",
+    "league": "Premier League",
+    "scores": {
+      "talent_grind": -1,
+      "flair_discipline": 0,
+      "attack_defence": -1,
+      "loyalty_ambition": 5,
+      "star_system": -2,
+      "risk_control": 0,
+      "heart_head": 1,
+      "underdog_winner": 3
+    },
+    "follow": {
+      "facts": [
+        "Won the Champions League in 2012 and again in 2021.",
+        "Won the Club World Cup in 2025, beating PSG 3–0 in the final.",
+        "Play at Stamford Bridge and became a regular trophy winner after 2003."
+      ],
+      "classicMatch": "Munich, 2012. Didier Drogba equalises late and then wins the Champions League final on penalties against Bayern in their own stadium."
+    }
+  },
+  {
+    "id": "tottenham-hotspur",
+    "kind": "team",
+    "name": "Tottenham Hotspur",
+    "bio": "North London club famous for attacking football and for being a bit unlucky, until 2025.",
+    "league": "Premier League",
+    "scores": {
+      "talent_grind": -3,
+      "flair_discipline": -3,
+      "attack_defence": -4,
+      "loyalty_ambition": 1,
+      "star_system": -2,
+      "risk_control": -4,
+      "heart_head": -3,
+      "underdog_winner": -3
+    },
+    "follow": {
+      "facts": [
+        "Won the Europa League in 2025, their first trophy in 17 years.",
+        "Were the first British club to win a European trophy, in 1963.",
+        "Their stadium opened in 2019 and is one of the best in Europe."
+      ],
+      "classicMatch": "Amsterdam, 2019. Lucas Moura scores a hat-trick, the last goal in the 96th minute, to send Spurs to the Champions League final."
+    }
+  },
+  {
+    "id": "newcastle-united",
+    "kind": "team",
+    "name": "Newcastle United",
+    "bio": "Passionate Geordie fans, a black-and-white shirt and the noisy St James' Park in the middle of the city.",
+    "league": "Premier League",
+    "scores": {
+      "talent_grind": 1,
+      "flair_discipline": 0,
+      "attack_defence": -3,
+      "loyalty_ambition": 2,
+      "star_system": 0,
+      "risk_control": -2,
+      "heart_head": -5,
+      "underdog_winner": -2
+    },
+    "follow": {
+      "facts": [
+        "Won the League Cup in 2025, ending a 70-year wait for a major domestic trophy.",
+        "The fans are called the Toon Army and the stadium is right in the city centre.",
+        "The club was bought by a Saudi-led group in 2021."
+      ],
+      "classicMatch": "Wembley, 2025. Newcastle beat Liverpool 2–1 in the League Cup final to end a 70-year wait for silverware."
+    }
+  },
+  {
+    "id": "aston-villa",
+    "kind": "team",
+    "name": "Aston Villa",
+    "bio": "Big Birmingham club with a proud history, now back competing at the top under Unai Emery.",
+    "league": "Premier League",
+    "scores": {
+      "talent_grind": 1,
+      "flair_discipline": 3,
+      "attack_defence": 1,
+      "loyalty_ambition": 0,
+      "star_system": 3,
+      "risk_control": 1,
+      "heart_head": 0,
+      "underdog_winner": -2
+    },
+    "follow": {
+      "facts": [
+        "Won the European Cup in 1982.",
+        "Played in the Champions League in 2024-25 and reached the quarter-finals.",
+        "Home is Villa Park in Birmingham."
+      ],
+      "classicMatch": "Rotterdam, 1982. Peter Withe scores the only goal against Bayern Munich and Villa are champions of Europe."
+    }
+  },
+  {
+    "id": "everton",
+    "kind": "team",
+    "name": "Everton",
+    "bio": "Liverpool's blue side. Never-say-die Merseyside club that fights hard for every point.",
+    "league": "Premier League",
+    "scores": {
+      "talent_grind": 3,
+      "flair_discipline": 4,
+      "attack_defence": 4,
+      "loyalty_ambition": -4,
+      "star_system": 3,
+      "risk_control": -1,
+      "heart_head": -5,
+      "underdog_winner": -4
+    },
+    "follow": {
+      "facts": [
+        "Have played in England's top division every season since 1954.",
+        "Have won the league nine times.",
+        "Moved in 2025 from Goodison Park to a new stadium on the Liverpool waterfront."
+      ],
+      "classicMatch": "Wembley, 1995. Paul Rideout's header beats Manchester United 1–0 in the FA Cup final."
+    }
+  },
+  {
+    "id": "nottingham-forest",
+    "kind": "team",
+    "name": "Nottingham Forest",
+    "bio": "Small East Midlands club that went from the second tier to European champions in a flash under Brian Clough.",
+    "league": "Premier League",
+    "scores": {
+      "talent_grind": 2,
+      "flair_discipline": 3,
+      "attack_defence": 3,
+      "loyalty_ambition": -1,
+      "star_system": 3,
+      "risk_control": -2,
+      "heart_head": -3,
+      "underdog_winner": -5
+    },
+    "follow": {
+      "facts": [
+        "Won the European Cup in both 1979 and 1980.",
+        "Brian Clough built the side and won the league title in 1978, the year after promotion.",
+        "Back among England's top clubs, finishing seventh in 2024-25."
+      ],
+      "classicMatch": "Madrid, 1980. John Robertson scores the only goal against Hamburg and Forest retain the European Cup."
+    }
+  },
+  {
+    "id": "crystal-palace",
+    "kind": "team",
+    "name": "Crystal Palace",
+    "bio": "South London club with loud, colourful fans and a love of surprising big sides.",
+    "league": "Premier League",
+    "scores": {
+      "talent_grind": 1,
+      "flair_discipline": 1,
+      "attack_defence": 1,
+      "loyalty_ambition": -2,
+      "star_system": 1,
+      "risk_control": -2,
+      "heart_head": -3,
+      "underdog_winner": -4
+    },
+    "follow": {
+      "facts": [
+        "Won the FA Cup in 2025, the club's first major trophy.",
+        "Have never won the English league.",
+        "Home is Selhurst Park in south London, with passionate supporters."
+      ],
+      "classicMatch": "Wembley, 2025. Eberechi Eze scores the only goal against Manchester City and Palace win the FA Cup for the first time."
+    }
+  },
+  {
+    "id": "real-madrid",
+    "kind": "team",
+    "name": "Real Madrid",
+    "bio": "The most successful club in European football, known for stars and late comebacks.",
+    "league": "La Liga",
+    "scores": {
+      "talent_grind": -3,
+      "flair_discipline": 0,
+      "attack_defence": -1,
+      "loyalty_ambition": 4,
+      "star_system": -4,
+      "risk_control": -2,
+      "heart_head": -1,
+      "underdog_winner": 5
+    },
+    "follow": {
+      "facts": [
+        "Have won the Champions League 15 times, more than anyone else.",
+        "Won five European Cups in a row from 1956 to 1960.",
+        "Home is the Santiago Bernabéu and the shirt is all white."
+      ],
+      "classicMatch": "Lisbon, 2014. Sergio Ramos equalises in the 93rd minute and Madrid beat Atlético 4–1 in extra time."
+    }
+  },
+  {
+    "id": "barcelona",
+    "kind": "team",
+    "name": "Barcelona",
+    "bio": "Catalan giants known for passing, young talent and the slogan \"More than a club\".",
+    "league": "La Liga",
+    "scores": {
+      "talent_grind": -4,
+      "flair_discipline": -3,
+      "attack_defence": -4,
+      "loyalty_ambition": -4,
+      "star_system": 2,
+      "risk_control": -3,
+      "heart_head": -2,
+      "underdog_winner": 2
+    },
+    "follow": {
+      "facts": [
+        "Their academy, La Masia, produced Messi, Xavi and Iniesta.",
+        "Won the Champions League five times.",
+        "Home is Camp Nou in Barcelona, and the great rival is Real Madrid."
+      ],
+      "classicMatch": "Barcelona, 2017. Down 4–0 from the first leg against PSG, Barça win 6–1 with a goal in the 95th minute."
+    }
+  },
+  {
+    "id": "atletico-madrid",
+    "kind": "team",
+    "name": "Atlético Madrid",
+    "bio": "Red-and-white fighters from Madrid who defend hard, run all day and never give up.",
+    "league": "La Liga",
+    "scores": {
+      "talent_grind": 5,
+      "flair_discipline": 5,
+      "attack_defence": 4,
+      "loyalty_ambition": 0,
+      "star_system": 3,
+      "risk_control": 4,
+      "heart_head": -4,
+      "underdog_winner": -2
+    },
+    "follow": {
+      "facts": [
+        "Diego Simeone has coached them since 2011.",
+        "Lost two Champions League finals, in 2014 and 2016, both to Real Madrid.",
+        "Fans call the team \"Los Colchoneros\", the mattress makers."
+      ],
+      "classicMatch": "Barcelona, 2014. Godín's header earns a 1–1 draw at Camp Nou and Atlético win the league title."
+    }
+  },
+  {
+    "id": "athletic-club",
+    "kind": "team",
+    "name": "Athletic Club",
+    "bio": "Basque club that only fields players from the Basque Country. Proud, local and tough.",
+    "league": "La Liga",
+    "scores": {
+      "talent_grind": 2,
+      "flair_discipline": 3,
+      "attack_defence": 3,
+      "loyalty_ambition": -5,
+      "star_system": 3,
+      "risk_control": 2,
+      "heart_head": -5,
+      "underdog_winner": -4
+    },
+    "follow": {
+      "facts": [
+        "Only sign Basque players or players developed in the region.",
+        "Have never been relegated from La Liga.",
+        "Won the Copa del Rey in 2024, their first trophy in 40 years."
+      ],
+      "classicMatch": "Seville, 2024. Athletic beat Mallorca on penalties to win the Copa del Rey for the first time in 40 years."
+    }
+  },
+  {
+    "id": "sevilla",
+    "kind": "team",
+    "name": "Sevilla",
+    "bio": "Southern Spanish side that has made the Europa League its home, thanks to nerve and noise.",
+    "league": "La Liga",
+    "scores": {
+      "talent_grind": 2,
+      "flair_discipline": 2,
+      "attack_defence": 1,
+      "loyalty_ambition": -2,
+      "star_system": 3,
+      "risk_control": 0,
+      "heart_head": -3,
+      "underdog_winner": 1
+    },
+    "follow": {
+      "facts": [
+        "Have won the Europa League or UEFA Cup a record seven times.",
+        "Home is the Ramón Sánchez-Pizjuán stadium.",
+        "The Seville derby against Real Betis is one of Spain's fiercest."
+      ],
+      "classicMatch": "Budapest, 2023. Sevilla beat Roma on penalties to win a record seventh Europa League."
+    }
+  },
+  {
+    "id": "villarreal",
+    "kind": "team",
+    "name": "Villarreal",
+    "bio": "Small-town club nicknamed the \"Yellow Submarine\" that regularly beats much bigger sides.",
+    "league": "La Liga",
+    "scores": {
+      "talent_grind": 0,
+      "flair_discipline": 3,
+      "attack_defence": 0,
+      "loyalty_ambition": -3,
+      "star_system": 4,
+      "risk_control": 3,
+      "heart_head": 2,
+      "underdog_winner": -4
+    },
+    "follow": {
+      "facts": [
+        "The town has about 50,000 people, tiny for a top club.",
+        "Won the Europa League in 2021, beating Manchester United on penalties.",
+        "Reached the Champions League semi-finals in 2006 and 2022."
+      ],
+      "classicMatch": "Gdańsk, 2021. Villarreal beat Manchester United 11–10 on penalties to win the Europa League."
+    }
+  },
+  {
+    "id": "juventus",
+    "kind": "team",
+    "name": "Juventus",
+    "bio": "Italy's most successful club in black and white stripes, with a winning obsession.",
+    "league": "Serie A",
+    "scores": {
+      "talent_grind": 3,
+      "flair_discipline": 5,
+      "attack_defence": 5,
+      "loyalty_ambition": 1,
+      "star_system": 2,
+      "risk_control": 5,
+      "heart_head": 5,
+      "underdog_winner": 5
+    },
+    "follow": {
+      "facts": [
+        "Have won the Italian league a record 36 times.",
+        "Won nine league titles in a row from 2012 to 2020.",
+        "Nicknamed \"the Old Lady\" and based in Turin."
+      ],
+      "classicMatch": "Turin, 2017. Paulo Dybala scores twice as Juventus beat Barcelona 3–0 in the Champions League quarter-final."
+    }
+  },
+  {
+    "id": "ac-milan",
+    "kind": "team",
+    "name": "AC Milan",
+    "bio": "Red-and-black Milan giants with a glamorous history, long a power in European football.",
+    "league": "Serie A",
+    "scores": {
+      "talent_grind": -1,
+      "flair_discipline": 2,
+      "attack_defence": 1,
+      "loyalty_ambition": -2,
+      "star_system": 1,
+      "risk_control": 1,
+      "heart_head": 0,
+      "underdog_winner": 4
+    },
+    "follow": {
+      "facts": [
+        "Won the European Cup or Champions League seven times.",
+        "Have won the Italian league 19 times.",
+        "Share the San Siro stadium with city rivals Inter."
+      ],
+      "classicMatch": "Athens, 2007. Pippo Inzaghi scores twice as Milan beat Liverpool 2–1 to win the Champions League, revenge for 2005."
+    }
+  },
+  {
+    "id": "inter",
+    "kind": "team",
+    "name": "Inter",
+    "bio": "Blue-and-black Milan side with a clever, patient style and a proud record of never being relegated.",
+    "league": "Serie A",
+    "scores": {
+      "talent_grind": 2,
+      "flair_discipline": 3,
+      "attack_defence": 3,
+      "loyalty_ambition": 1,
+      "star_system": 2,
+      "risk_control": 2,
+      "heart_head": 2,
+      "underdog_winner": 3
+    },
+    "follow": {
+      "facts": [
+        "Won the Serie A title for the 20th time in 2024.",
+        "Won the treble in 2010 under José Mourinho.",
+        "Have never been relegated from Serie A."
+      ],
+      "classicMatch": "Madrid, 2010. Diego Milito scores twice as Inter beat Bayern Munich 2–0 to win the Champions League."
+    }
+  },
+  {
+    "id": "napoli",
+    "kind": "team",
+    "name": "Napoli",
+    "bio": "Passionate southern Italian club whose fans adored Maradona and sing for every minute.",
+    "league": "Serie A",
+    "scores": {
+      "talent_grind": -2,
+      "flair_discipline": -3,
+      "attack_defence": -3,
+      "loyalty_ambition": 0,
+      "star_system": -3,
+      "risk_control": -2,
+      "heart_head": -5,
+      "underdog_winner": -2
+    },
+    "follow": {
+      "facts": [
+        "Maradona led Napoli to league titles in 1987 and 1990.",
+        "Won Serie A in 2022-23 after a 33-year wait, then again in 2024-25.",
+        "The stadium is named after Diego Armando Maradona."
+      ],
+      "classicMatch": "Udine, 2023. A 1–1 draw at Udinese ends a 33-year wait for the Italian league title."
+    }
+  },
+  {
+    "id": "roma",
+    "kind": "team",
+    "name": "Roma",
+    "bio": "Passionate Rome club, the \"Giallorossi\", led for 25 years by a hometown hero.",
+    "league": "Serie A",
+    "scores": {
+      "talent_grind": -2,
+      "flair_discipline": -1,
+      "attack_defence": -1,
+      "loyalty_ambition": -4,
+      "star_system": -2,
+      "risk_control": -3,
+      "heart_head": -5,
+      "underdog_winner": -3
+    },
+    "follow": {
+      "facts": [
+        "Francesco Totti played his whole 25-year career here.",
+        "Won the Conference League in 2022 under José Mourinho.",
+        "Share the Stadio Olimpico with Lazio for the Rome derby."
+      ],
+      "classicMatch": "Rome, 2018. Roma trail Barcelona 4–1 from the first leg and win 3–0 to reach the Champions League semi-finals."
+    }
+  },
+  {
+    "id": "atalanta",
+    "kind": "team",
+    "name": "Atalanta",
+    "bio": "Small-city club from Bergamo that plays bold, aggressive football and beats bigger sides.",
+    "league": "Serie A",
+    "scores": {
+      "talent_grind": 2,
+      "flair_discipline": 3,
+      "attack_defence": -3,
+      "loyalty_ambition": -1,
+      "star_system": 4,
+      "risk_control": -2,
+      "heart_head": 0,
+      "underdog_winner": -5
+    },
+    "follow": {
+      "facts": [
+        "Won the Europa League in 2024, their first major European trophy.",
+        "Come from Bergamo, a city of about 120,000 people.",
+        "Known for chasing opponents all over the pitch, man for man."
+      ],
+      "classicMatch": "Dublin, 2024. Ademola Lookman scores a hat-trick as Atalanta beat the unbeaten Leverkusen 3–0 in the Europa League final."
+    }
+  },
+  {
+    "id": "bayern-munich",
+    "kind": "team",
+    "name": "Bayern Munich",
+    "bio": "German record champions who win almost everything in Germany and expect more.",
+    "league": "Bundesliga",
+    "scores": {
+      "talent_grind": 1,
+      "flair_discipline": 3,
+      "attack_defence": -2,
+      "loyalty_ambition": 4,
+      "star_system": 1,
+      "risk_control": 3,
+      "heart_head": 5,
+      "underdog_winner": 5
+    },
+    "follow": {
+      "facts": [
+        "Won 11 league titles in a row from 2013 to 2023.",
+        "Won the European Cup or Champions League six times.",
+        "Play in the Allianz Arena in Munich."
+      ],
+      "classicMatch": "Wembley, 2013. Arjen Robben scores a late winner as Bayern beat Dortmund 2–1 in the Champions League final."
+    }
+  },
+  {
+    "id": "borussia-dortmund",
+    "kind": "team",
+    "name": "Borussia Dortmund",
+    "bio": "Yellow-and-black team famous for a stunning wall of fans and for developing young stars.",
+    "league": "Bundesliga",
+    "scores": {
+      "talent_grind": 1,
+      "flair_discipline": -2,
+      "attack_defence": -3,
+      "loyalty_ambition": -1,
+      "star_system": 2,
+      "risk_control": -3,
+      "heart_head": -4,
+      "underdog_winner": -2
+    },
+    "follow": {
+      "facts": [
+        "Their \"Yellow Wall\" is Europe's biggest standing terrace.",
+        "Won the Champions League in 1997 and reached the final in 2024.",
+        "Haaland, Bellingham and Sancho all played here before moving on."
+      ],
+      "classicMatch": "Dortmund, 2013. Robert Lewandowski scores four as Dortmund beat Real Madrid 4–1 in the Champions League semi-final."
+    }
+  },
+  {
+    "id": "bayer-leverkusen",
+    "kind": "team",
+    "name": "Bayer Leverkusen",
+    "bio": "Rising German side that went a whole season unbeaten to win their first title.",
+    "league": "Bundesliga",
+    "scores": {
+      "talent_grind": -1,
+      "flair_discipline": 2,
+      "attack_defence": -2,
+      "loyalty_ambition": 0,
+      "star_system": 3,
+      "risk_control": 2,
+      "heart_head": 1,
+      "underdog_winner": -3
+    },
+    "follow": {
+      "facts": [
+        "Won the 2023-24 Bundesliga without losing a single league game.",
+        "Were coached by Xabi Alonso during that title run.",
+        "For years the club was nicknamed \"Neverkusen\" for finishing second so often."
+      ],
+      "classicMatch": "Bremen, 2024. Florian Wirtz scores a hat-trick in a 5–0 win that makes Leverkusen champions for the first time."
+    }
+  },
+  {
+    "id": "fc-st-pauli",
+    "kind": "team",
+    "name": "FC St. Pauli",
+    "bio": "Hamburg's cult club with a skull-and-crossbones flag, loud fans and strong ideals.",
+    "league": "Bundesliga",
+    "scores": {
+      "talent_grind": 5,
+      "flair_discipline": 0,
+      "attack_defence": 3,
+      "loyalty_ambition": -4,
+      "star_system": 5,
+      "risk_control": -2,
+      "heart_head": -5,
+      "underdog_winner": -5
+    },
+    "follow": {
+      "facts": [
+        "Their fans are famous for left-wing views and for welcoming everyone.",
+        "The club's flag is a skull and crossbones.",
+        "Returned to the Bundesliga in 2024."
+      ],
+      "classicMatch": "Hamburg, 2002. St. Pauli beat world champions Bayern Munich 2–1, and the fans printed \"world champion conquerors\" shirts."
+    }
+  },
+  {
+    "id": "eintracht-frankfurt",
+    "kind": "team",
+    "name": "Eintracht Frankfurt",
+    "bio": "Hessian side with loud, travelling fans and a knack for big European nights.",
+    "league": "Bundesliga",
+    "scores": {
+      "talent_grind": 3,
+      "flair_discipline": 1,
+      "attack_defence": 0,
+      "loyalty_ambition": -1,
+      "star_system": 3,
+      "risk_control": -2,
+      "heart_head": -3,
+      "underdog_winner": -3
+    },
+    "follow": {
+      "facts": [
+        "Won the Europa League in 2022.",
+        "Beat Bayern Munich 3–1 in the 2018 German Cup final.",
+        "Their fans travel in huge numbers."
+      ],
+      "classicMatch": "Seville, 2022. Eintracht beat Rangers on penalties to win the Europa League."
+    }
+  },
+  {
+    "id": "paris-saint-germain",
+    "kind": "team",
+    "name": "Paris Saint-Germain",
+    "bio": "Parisian side stacked with stars that finally won the Champions League in 2025.",
+    "league": "Ligue 1",
+    "scores": {
+      "talent_grind": -5,
+      "flair_discipline": -3,
+      "attack_defence": -4,
+      "loyalty_ambition": 5,
+      "star_system": -5,
+      "risk_control": -2,
+      "heart_head": 1,
+      "underdog_winner": 3
+    },
+    "follow": {
+      "facts": [
+        "Won the Champions League for the first time in 2025.",
+        "Owned by Qatar Sports Investments since 2011.",
+        "Dominate French football with most of the league titles in the last decade."
+      ],
+      "classicMatch": "Munich, 2025. PSG beat Inter 5–0 in the Champions League final, the biggest win in a final."
+    }
+  },
+  {
+    "id": "marseille",
+    "kind": "team",
+    "name": "Marseille",
+    "bio": "Southern French port club with a fierce, passionate crowd at the Vélodrome.",
+    "league": "Ligue 1",
+    "scores": {
+      "talent_grind": 0,
+      "flair_discipline": -3,
+      "attack_defence": -2,
+      "loyalty_ambition": -3,
+      "star_system": -2,
+      "risk_control": -4,
+      "heart_head": -5,
+      "underdog_winner": -1
+    },
+    "follow": {
+      "facts": [
+        "The only French club to have won the Champions League (1993).",
+        "Play at the Stade Vélodrome, one of France's loudest stadiums.",
+        "Their fierce rivals are PSG and the match is called \"Le Classique\"."
+      ],
+      "classicMatch": "Munich, 1993. Basile Boli heads in the only goal against AC Milan and Marseille win the Champions League."
+    }
+  },
+  {
+    "id": "as-monaco",
+    "kind": "team",
+    "name": "AS Monaco",
+    "bio": "Tiny Mediterranean club that finds young talent, develops it and sells it for big money.",
+    "league": "Ligue 1",
+    "scores": {
+      "talent_grind": -2,
+      "flair_discipline": 1,
+      "attack_defence": -2,
+      "loyalty_ambition": 3,
+      "star_system": 3,
+      "risk_control": 1,
+      "heart_head": 3,
+      "underdog_winner": -2
+    },
+    "follow": {
+      "facts": [
+        "Reached the Champions League final in 2004.",
+        "Won Ligue 1 in 2017 with Kylian Mbappé and Radamel Falcao.",
+        "Monaco is a tiny principality with about 40,000 residents."
+      ],
+      "classicMatch": "Monaco, 2017. Monaco beat Manchester City 3–1 to win a wild tie 6–6 on away goals, after losing 5–3 in the first leg."
+    }
+  },
+  {
+    "id": "ajax",
+    "kind": "team",
+    "name": "Ajax",
+    "bio": "Amsterdam's famous youth-driven club, the home of \"Total Football\".",
+    "league": "Eredivisie",
+    "scores": {
+      "talent_grind": -3,
+      "flair_discipline": 1,
+      "attack_defence": -4,
+      "loyalty_ambition": -3,
+      "star_system": 4,
+      "risk_control": -1,
+      "heart_head": 1,
+      "underdog_winner": 0
+    },
+    "follow": {
+      "facts": [
+        "Won the European Cup three years in a row from 1971 to 1973.",
+        "Their academy produced Cruyff, Bergkamp and many more.",
+        "Won the Champions League again in 1995."
+      ],
+      "classicMatch": "Vienna, 1995. Patrick Kluivert scores the only goal against AC Milan as young Ajax win the Champions League."
+    }
+  },
+  {
+    "id": "benfica",
+    "kind": "team",
+    "name": "Benfica",
+    "bio": "Lisbon's red giants who have produced stars for decades and trust their academy.",
+    "league": "Primeira Liga",
+    "scores": {
+      "talent_grind": -2,
+      "flair_discipline": 1,
+      "attack_defence": -2,
+      "loyalty_ambition": -3,
+      "star_system": 2,
+      "risk_control": -1,
+      "heart_head": -1,
+      "underdog_winner": 0
+    },
+    "follow": {
+      "facts": [
+        "Won the European Cup in 1961 and 1962.",
+        "Eusébio, one of football's greats, played here.",
+        "An eagle named Vitória flies around the stadium before home games."
+      ],
+      "classicMatch": "Amsterdam, 1962. Benfica beat Real Madrid 5–3 in the European Cup final, with two goals from Eusébio."
+    }
+  },
+  {
+    "id": "fc-porto",
+    "kind": "team",
+    "name": "FC Porto",
+    "bio": "Blue-and-white northern Portugal club that wins a lot and punches above its weight in Europe.",
+    "league": "Primeira Liga",
+    "scores": {
+      "talent_grind": 2,
+      "flair_discipline": 3,
+      "attack_defence": 0,
+      "loyalty_ambition": 2,
+      "star_system": 3,
+      "risk_control": 3,
+      "heart_head": 4,
+      "underdog_winner": 3
+    },
+    "follow": {
+      "facts": [
+        "Won the Champions League in 1987 and 2004.",
+        "José Mourinho coached them to the 2004 title.",
+        "Play in the Estádio do Dragão."
+      ],
+      "classicMatch": "Gelsenkirchen, 2004. Porto beat Monaco 3–0 in the Champions League final under José Mourinho."
+    }
+  },
+  {
+    "id": "celtic",
+    "kind": "team",
+    "name": "Celtic",
+    "bio": "Glasgow green-and-white hoops with huge support and a proud, community feel.",
+    "league": "Scottish Premiership",
+    "scores": {
+      "talent_grind": 2,
+      "flair_discipline": -1,
+      "attack_defence": -4,
+      "loyalty_ambition": -3,
+      "star_system": 3,
+      "risk_control": -2,
+      "heart_head": -5,
+      "underdog_winner": 2
+    },
+    "follow": {
+      "facts": [
+        "Became the first British club to win the European Cup, in 1967.",
+        "The \"Lisbon Lions\" winners were all born within about 30 miles of Glasgow.",
+        "Their rivals are Rangers, and the match is the Old Firm."
+      ],
+      "classicMatch": "Lisbon, 1967. Celtic beat Inter 2–1 to become the first British club to win the European Cup."
+    }
+  },
+  {
+    "id": "boca-juniors",
+    "kind": "team",
+    "name": "Boca Juniors",
+    "bio": "Buenos Aires club with the most passionate fans in the game and a stadium that shakes.",
+    "league": "Argentine Primera División",
+    "scores": {
+      "talent_grind": 3,
+      "flair_discipline": 4,
+      "attack_defence": 4,
+      "loyalty_ambition": -3,
+      "star_system": 2,
+      "risk_control": 1,
+      "heart_head": -5,
+      "underdog_winner": 3
+    },
+    "follow": {
+      "facts": [
+        "Play at La Bombonera, famous for its steep stands and noise.",
+        "Diego Maradona was a hero of the club.",
+        "Their great rivals are River Plate, in the Superclásico."
+      ],
+      "classicMatch": "Tokyo, 2000. Martín Palermo scores twice as Boca beat Real Madrid 2–1 to win the Intercontinental Cup."
+    }
+  },
+  {
+    "id": "river-plate",
+    "kind": "team",
+    "name": "River Plate",
+    "bio": "Buenos Aires club known as \"Los Millonarios\", famous for attractive football and a big stadium.",
+    "league": "Argentine Primera División",
+    "scores": {
+      "talent_grind": -2,
+      "flair_discipline": -1,
+      "attack_defence": -2,
+      "loyalty_ambition": -3,
+      "star_system": 1,
+      "risk_control": -2,
+      "heart_head": -3,
+      "underdog_winner": 3
+    },
+    "follow": {
+      "facts": [
+        "Play at the Monumental, Argentina's biggest stadium.",
+        "Won the Copa Libertadores four times.",
+        "Their great rivals are Boca Juniors, in the Superclásico."
+      ],
+      "classicMatch": "Madrid, 2018. River beat Boca 3–1 in extra time to win the Copa Libertadores final at the Bernabéu."
+    }
+  },
+  {
+    "id": "flamengo",
+    "kind": "team",
+    "name": "Flamengo",
+    "bio": "Rio de Janeiro club with the biggest fanbase in Brazil, famed for attacking, smiling football.",
+    "league": "Brasileirão",
+    "scores": {
+      "talent_grind": -4,
+      "flair_discipline": -5,
+      "attack_defence": -5,
+      "loyalty_ambition": -2,
+      "star_system": -3,
+      "risk_control": -5,
+      "heart_head": -5,
+      "underdog_winner": 2
+    },
+    "follow": {
+      "facts": [
+        "They are Brazil's most-supported club.",
+        "Zico played here and is their greatest hero.",
+        "Won the Copa Libertadores in 2019."
+      ],
+      "classicMatch": "Lima, 2019. Gabigol scores twice in injury time to beat River Plate 2–1 and win the Copa Libertadores."
+    }
+  },
+  {
+    "id": "galatasaray",
+    "kind": "team",
+    "name": "Galatasaray",
+    "bio": "Istanbul giants with a famously loud, fiery home crowd.",
+    "league": "Süper Lig",
+    "scores": {
+      "talent_grind": 0,
+      "flair_discipline": -3,
+      "attack_defence": -3,
+      "loyalty_ambition": 2,
+      "star_system": -2,
+      "risk_control": -3,
+      "heart_head": -5,
+      "underdog_winner": 2
+    },
+    "follow": {
+      "facts": [
+        "Won the UEFA Cup in 2000.",
+        "Their stadium is known as one of Europe's loudest.",
+        "The fiery Istanbul derbies are huge, against Fenerbahçe and Beşiktaş."
+      ],
+      "classicMatch": "Copenhagen, 2000. Galatasaray beat Arsenal on penalties to win the UEFA Cup."
+    }
+  },
+  {
+    "id": "inter-miami",
+    "kind": "team",
+    "name": "Inter Miami",
+    "bio": "David Beckham's Florida club, home to Lionel Messi since 2023.",
+    "league": "MLS",
+    "scores": {
+      "talent_grind": -4,
+      "flair_discipline": -2,
+      "attack_defence": -2,
+      "loyalty_ambition": 5,
+      "star_system": -5,
+      "risk_control": -3,
+      "heart_head": -2,
+      "underdog_winner": 0
+    },
+    "follow": {
+      "facts": [
+        "Lionel Messi joined in 2023.",
+        "David Beckham is a co-owner.",
+        "Play in Major League Soccer in the United States."
+      ],
+      "classicMatch": "Nashville, 2023. Inter Miami beat Nashville on penalties to win the club's first trophy, the Leagues Cup, with Messi."
+    }
+  },
+  {
+    "id": "brazil",
+    "kind": "team",
+    "name": "Brazil",
+    "bio": "Five-time world champions who play with samba-style flair.",
+    "league": "International",
+    "scores": {
+      "talent_grind": -5,
+      "flair_discipline": -5,
+      "attack_defence": -5,
+      "loyalty_ambition": -1,
+      "star_system": -3,
+      "risk_control": -4,
+      "heart_head": -3,
+      "underdog_winner": 3
+    },
+    "follow": {
+      "facts": [
+        "Won the World Cup five times, more than any other country.",
+        "Famous for flair, dribbling and the yellow shirt.",
+        "Brazil is the only team to have played at every World Cup."
+      ],
+      "classicMatch": "Mexico City, 1970. Brazil beat Italy 4–1 in the World Cup final, often called the greatest team ever."
+    }
+  },
+  {
+    "id": "argentina",
+    "kind": "team",
+    "name": "Argentina",
+    "bio": "Passionate South American side led for years by Lionel Messi.",
+    "league": "International",
+    "scores": {
+      "talent_grind": -3,
+      "flair_discipline": -3,
+      "attack_defence": 0,
+      "loyalty_ambition": 0,
+      "star_system": -2,
+      "risk_control": -2,
+      "heart_head": -5,
+      "underdog_winner": 4
+    },
+    "follow": {
+      "facts": [
+        "Won the World Cup in 1978, 1986 and 2022.",
+        "Won the Copa América in 2021 and 2024.",
+        "Messi finally won the World Cup in 2022."
+      ],
+      "classicMatch": "Lusail, 2022. Argentina draw 3–3 with France and win on penalties as Messi finally lifts the World Cup."
+    }
+  },
+  {
+    "id": "france",
+    "kind": "team",
+    "name": "France",
+    "bio": "Talented, fast, deep squad full of stars and two-time world champions.",
+    "league": "International",
+    "scores": {
+      "talent_grind": -4,
+      "flair_discipline": -3,
+      "attack_defence": -1,
+      "loyalty_ambition": 2,
+      "star_system": -2,
+      "risk_control": 0,
+      "heart_head": 1,
+      "underdog_winner": 4
+    },
+    "follow": {
+      "facts": [
+        "Won the World Cup in 1998 and 2018.",
+        "Lost the 2022 World Cup final on penalties.",
+        "Have a huge pool of young talent, led by Kylian Mbappé."
+      ],
+      "classicMatch": "Moscow, 2018. France beat Croatia 4–2 in the World Cup final, with Mbappé scoring."
+    }
+  },
+  {
+    "id": "germany",
+    "kind": "team",
+    "name": "Germany",
+    "bio": "Efficient, well-organised four-time world champions who rarely lose in big games.",
+    "league": "International",
+    "scores": {
+      "talent_grind": 2,
+      "flair_discipline": 5,
+      "attack_defence": 1,
+      "loyalty_ambition": 1,
+      "star_system": 4,
+      "risk_control": 5,
+      "heart_head": 5,
+      "underdog_winner": 5
+    },
+    "follow": {
+      "facts": [
+        "Won the World Cup four times (1954, 1974, 1990, 2014).",
+        "Famous for efficiency and winning mentality.",
+        "Often reach the final stages of big tournaments."
+      ],
+      "classicMatch": "Belo Horizonte, 2014. Germany beat Brazil 7–1 in the World Cup semi-final."
+    }
+  },
+  {
+    "id": "spain",
+    "kind": "team",
+    "name": "Spain",
+    "bio": "Passing masters who won the World Cup in 2010 and the Euros in 2008, 2012 and 2024.",
+    "league": "International",
+    "scores": {
+      "talent_grind": -3,
+      "flair_discipline": 2,
+      "attack_defence": -2,
+      "loyalty_ambition": -2,
+      "star_system": 5,
+      "risk_control": 4,
+      "heart_head": 3,
+      "underdog_winner": 3
+    },
+    "follow": {
+      "facts": [
+        "Won Euro 2024, a record fourth European title.",
+        "Won their first World Cup in 2010.",
+        "Their young stars, like Lamine Yamal, are a joy to watch."
+      ],
+      "classicMatch": "Berlin, 2024. Spain beat England 2–1 in the Euro final, with Oyarzabal's late winner."
+    }
+  },
+  {
+    "id": "england",
+    "kind": "team",
+    "name": "England",
+    "bio": "The inventors of the modern game, hungry to win a first major title since 1966.",
+    "league": "International",
+    "scores": {
+      "talent_grind": 0,
+      "flair_discipline": 1,
+      "attack_defence": 1,
+      "loyalty_ambition": 0,
+      "star_system": -2,
+      "risk_control": 2,
+      "heart_head": -3,
+      "underdog_winner": -3
+    },
+    "follow": {
+      "facts": [
+        "Won the World Cup once, in 1966.",
+        "Lost the Euro 2020 and Euro 2024 finals.",
+        "Home is Wembley, in London."
+      ],
+      "classicMatch": "Wembley, 1966. England beat West Germany 4–2 after extra time, with a Geoff Hurst hat-trick."
+    }
+  },
+  {
+    "id": "italy",
+    "kind": "team",
+    "name": "Italy",
+    "bio": "Four-time world champions famous for tight defence and clever tactics.",
+    "league": "International",
+    "scores": {
+      "talent_grind": 3,
+      "flair_discipline": 5,
+      "attack_defence": 5,
+      "loyalty_ambition": -1,
+      "star_system": 3,
+      "risk_control": 5,
+      "heart_head": 4,
+      "underdog_winner": 3
+    },
+    "follow": {
+      "facts": [
+        "Won the World Cup four times (1934, 1938, 1982, 2006).",
+        "Won the Euros in 2021.",
+        "Famous for the catenaccio style of tight defending."
+      ],
+      "classicMatch": "Berlin, 2006. Italy beat France on penalties in the World Cup final, the match where Zidane was sent off."
+    }
+  },
+  {
+    "id": "portugal",
+    "kind": "team",
+    "name": "Portugal",
+    "bio": "Ronaldo's country, with a bright mix of flair and tough, clever football.",
+    "league": "International",
+    "scores": {
+      "talent_grind": -2,
+      "flair_discipline": 1,
+      "attack_defence": 0,
+      "loyalty_ambition": 1,
+      "star_system": -3,
+      "risk_control": 1,
+      "heart_head": 1,
+      "underdog_winner": 2
+    },
+    "follow": {
+      "facts": [
+        "Won Euro 2016 and the Nations League in 2019 and 2025.",
+        "Cristiano Ronaldo is the all-time top scorer in men's international football.",
+        "Have many top stars like Bruno Fernandes and Rafael Leão."
+      ],
+      "classicMatch": "Paris, 2016. Éder scores in extra time to beat France 1–0 and win Portugal's first major title."
+    }
+  },
+  {
+    "id": "netherlands",
+    "kind": "team",
+    "name": "Netherlands",
+    "bio": "The Oranje, inventors of \"Total Football\", famous for beautiful play and big finals lost.",
+    "league": "International",
+    "scores": {
+      "talent_grind": -3,
+      "flair_discipline": -3,
+      "attack_defence": -4,
+      "loyalty_ambition": 0,
+      "star_system": 4,
+      "risk_control": -4,
+      "heart_head": -1,
+      "underdog_winner": -3
+    },
+    "follow": {
+      "facts": [
+        "Lost three World Cup finals (1974, 1978 and 2010).",
+        "Won Euro 1988.",
+        "Wear a bright orange shirt and have huge travelling support."
+      ],
+      "classicMatch": "Munich, 1988. Marco van Basten scores a stunning volley as Holland beat USSR 2–0 in the Euro final."
+    }
+  },
+  {
+    "id": "croatia",
+    "kind": "team",
+    "name": "Croatia",
+    "bio": "A country of about four million that keeps reaching the biggest stages.",
+    "league": "International",
+    "scores": {
+      "talent_grind": 1,
+      "flair_discipline": 2,
+      "attack_defence": 0,
+      "loyalty_ambition": -2,
+      "star_system": 3,
+      "risk_control": 2,
+      "heart_head": -4,
+      "underdog_winner": -5
+    },
+    "follow": {
+      "facts": [
+        "Reached the World Cup final in 2018 and finished third in 2022.",
+        "Their red-and-white chequered shirt is famous.",
+        "Luka Modrić has led them for over a decade."
+      ],
+      "classicMatch": "Doha, 2022. Croatia draw 1–1 with Brazil and win on penalties in the World Cup quarter-final."
+    }
+  },
+  {
+    "id": "morocco",
+    "kind": "team",
+    "name": "Morocco",
+    "bio": "North African side that became the first African team to reach a World Cup semi-final in 2022.",
+    "league": "International",
+    "scores": {
+      "talent_grind": 3,
+      "flair_discipline": 4,
+      "attack_defence": 5,
+      "loyalty_ambition": -2,
+      "star_system": 4,
+      "risk_control": 3,
+      "heart_head": -4,
+      "underdog_winner": -4
+    },
+    "follow": {
+      "facts": [
+        "Reached the 2022 World Cup semi-finals, a first for an African team.",
+        "Beat Spain on penalties in the 2022 round of 16.",
+        "Achraf Hakimi is their star."
+      ],
+      "classicMatch": "Doha, 2022. Morocco beat Portugal 1–0 to reach a World Cup semi-final, the first African team ever to do so."
+    }
+  },
+  {
+    "id": "japan",
+    "kind": "team",
+    "name": "Japan",
+    "bio": "Quick, disciplined Asian giants who keep beating the big nations.",
+    "league": "International",
+    "scores": {
+      "talent_grind": 4,
+      "flair_discipline": 5,
+      "attack_defence": -2,
+      "loyalty_ambition": -2,
+      "star_system": 5,
+      "risk_control": 2,
+      "heart_head": 3,
+      "underdog_winner": -4
+    },
+    "follow": {
+      "facts": [
+        "Have qualified for every World Cup since 1998.",
+        "Beat Germany and Spain at the 2022 World Cup.",
+        "Their fans are known for cleaning up the stadium after games."
+      ],
+      "classicMatch": "Doha, 2022. Japan come from behind to beat Germany 2–1 at the World Cup."
+    }
+  },
+  {
+    "id": "usa",
+    "kind": "team",
+    "name": "USA",
+    "bio": "Hard-working American side with big crowds ahead of hosting the 2026 World Cup.",
+    "league": "International",
+    "scores": {
+      "talent_grind": 3,
+      "flair_discipline": 2,
+      "attack_defence": 0,
+      "loyalty_ambition": 2,
+      "star_system": 3,
+      "risk_control": 0,
+      "heart_head": -2,
+      "underdog_winner": -3
+    },
+    "follow": {
+      "facts": [
+        "Will co-host the 2026 World Cup with Canada and Mexico.",
+        "Finished third at the first World Cup in 1930.",
+        "Christian Pulisic is the team's star."
+      ],
+      "classicMatch": "Pretoria, 2010. Landon Donovan scores in injury time to beat Algeria 1–0 and send the US through at the World Cup."
+    }
+  },
+  {
+    "id": "fc-barcelona-femeni",
+    "kind": "team",
+    "name": "FC Barcelona Femení",
+    "bio": "Barcelona's all-conquering women's team with magical midfielders and thousands of fans.",
+    "league": "Liga F",
+    "women": true,
+    "scores": {
+      "talent_grind": -4,
+      "flair_discipline": 1,
+      "attack_defence": -4,
+      "loyalty_ambition": -3,
+      "star_system": 4,
+      "risk_control": 3,
+      "heart_head": 2,
+      "underdog_winner": 4
+    },
+    "follow": {
+      "facts": [
+        "Won the Champions League in 2021, 2023 and 2024.",
+        "Set a world record crowd of over 91,000 at Camp Nou.",
+        "Play with the same passing style as the men's team."
+      ],
+      "classicMatch": "Bilbao, 2024. Barcelona beat Lyon 2–0 in the Champions League final."
+    }
+  },
+  {
+    "id": "olympique-lyonnais-feminin",
+    "kind": "team",
+    "name": "Olympique Lyonnais Féminin",
+    "bio": "French club that dominated European women's football for a decade.",
+    "league": "Première Ligue",
+    "women": true,
+    "scores": {
+      "talent_grind": -2,
+      "flair_discipline": 2,
+      "attack_defence": -3,
+      "loyalty_ambition": 2,
+      "star_system": 1,
+      "risk_control": 2,
+      "heart_head": 3,
+      "underdog_winner": 5
+    },
+    "follow": {
+      "facts": [
+        "Won the women's Champions League a record eight times.",
+        "Won five times in a row from 2016 to 2020.",
+        "Stars like Wendie Renard and Ada Hegerberg played here."
+      ],
+      "classicMatch": "Turin, 2022. Lyon beat Barcelona 3–1 to win the Champions League."
+    }
+  },
+  {
+    "id": "arsenal-women",
+    "kind": "team",
+    "name": "Arsenal Women",
+    "bio": "London side that won the 2025 Champions League by beating Barcelona.",
+    "league": "Women's Super League",
+    "women": true,
+    "scores": {
+      "talent_grind": -1,
+      "flair_discipline": 2,
+      "attack_defence": -1,
+      "loyalty_ambition": -1,
+      "star_system": 3,
+      "risk_control": 2,
+      "heart_head": 0,
+      "underdog_winner": -2
+    },
+    "follow": {
+      "facts": [
+        "Won the Champions League in 2025.",
+        "Won the UEFA Women's Cup in 2007.",
+        "Based in north London alongside the men's team."
+      ],
+      "classicMatch": "Lisbon, 2025. Stina Blackstenius scores late as Arsenal beat Barcelona 1–0 to win the Champions League."
+    }
+  },
+  {
+    "id": "england-women",
+    "kind": "team",
+    "name": "England Women",
+    "bio": "The Lionesses, European champions who made women's football a national event.",
+    "league": "International",
+    "women": true,
+    "scores": {
+      "talent_grind": 1,
+      "flair_discipline": 2,
+      "attack_defence": 0,
+      "loyalty_ambition": -1,
+      "star_system": 3,
+      "risk_control": 1,
+      "heart_head": -3,
+      "underdog_winner": 2
+    },
+    "follow": {
+      "facts": [
+        "Won Euro 2022 and Euro 2025.",
+        "Were runners-up at the 2023 World Cup.",
+        "Home is Wembley, with huge crowds."
+      ],
+      "classicMatch": "Wembley, 2022. Chloe Kelly scores in extra time to beat Germany 2–1 and win England's first major women's trophy."
+    }
+  },
+  {
+    "id": "usa-women",
+    "kind": "team",
+    "name": "USA Women",
+    "bio": "The USWNT, the most successful team in women's international football.",
+    "league": "International",
+    "women": true,
+    "scores": {
+      "talent_grind": 3,
+      "flair_discipline": 3,
+      "attack_defence": -3,
+      "loyalty_ambition": 1,
+      "star_system": 3,
+      "risk_control": 1,
+      "heart_head": -1,
+      "underdog_winner": 5
+    },
+    "follow": {
+      "facts": [
+        "Won the World Cup four times (1991, 1999, 2015, 2019).",
+        "Won Olympic gold four times.",
+        "Have inspired generations of players, including Mia Hamm."
+      ],
+      "classicMatch": "Pasadena, 1999. Brandi Chastain scores the winning penalty against China to win the World Cup."
+    }
+  },
+  {
+    "id": "spain-women",
+    "kind": "team",
+    "name": "Spain Women",
+    "bio": "World champions in 2023 with a passing style in the Barcelona mould.",
+    "league": "International",
+    "women": true,
+    "scores": {
+      "talent_grind": -3,
+      "flair_discipline": 0,
+      "attack_defence": -4,
+      "loyalty_ambition": 0,
+      "star_system": 3,
+      "risk_control": 1,
+      "heart_head": 1,
+      "underdog_winner": 3
+    },
+    "follow": {
+      "facts": [
+        "Won the World Cup in 2023.",
+        "Their team is built around Barcelona stars like Aitana Bonmatí.",
+        "Won the Nations League in 2024."
+      ],
+      "classicMatch": "Sydney, 2023. Olga Carmona scores and Spain beat England 1–0 in the World Cup final."
+    }
+  },
+  {
+    "id": "australia-women",
+    "kind": "team",
+    "name": "Australia Women",
+    "bio": "The Matildas, whose home World Cup in 2023 brought a country together.",
+    "league": "International",
+    "women": true,
+    "scores": {
+      "talent_grind": 3,
+      "flair_discipline": 1,
+      "attack_defence": -2,
+      "loyalty_ambition": -3,
+      "star_system": 2,
+      "risk_control": -2,
+      "heart_head": -5,
+      "underdog_winner": -4
+    },
+    "follow": {
+      "facts": [
+        "Reached the World Cup semi-finals in 2023, their best ever.",
+        "Sam Kerr is their captain and top scorer.",
+        "Drew huge home crowds in 2023."
+      ],
+      "classicMatch": "Brisbane, 2023. Australia beat France 7–6 on penalties after 0–0 to reach the World Cup semi-final."
+    }
+  },
+  {
+    "id": "tiki-taka",
+    "kind": "style",
+    "name": "Tiki-taka",
+    "bio": "Short, quick passes and constant movement. The team keeps the ball so long the other side gets tired chasing it.",
+    "scores": {
+      "talent_grind": -1,
+      "flair_discipline": 3,
+      "attack_defence": -1,
+      "loyalty_ambition": 0,
+      "star_system": 5,
+      "risk_control": 4,
+      "heart_head": 3,
+      "underdog_winner": 2
+    }
+  },
+  {
+    "id": "gegenpress",
+    "kind": "style",
+    "name": "Gegenpress",
+    "bio": "Win the ball back the moment you lose it. Hunt in packs, then strike fast while the defence is still out of shape.",
+    "scores": {
+      "talent_grind": 5,
+      "flair_discipline": 2,
+      "attack_defence": -3,
+      "loyalty_ambition": 2,
+      "star_system": 4,
+      "risk_control": -3,
+      "heart_head": -4,
+      "underdog_winner": 2
+    }
+  },
+  {
+    "id": "counter-attack",
+    "kind": "style",
+    "name": "Counter-attack",
+    "bio": "Sit deep, soak up pressure and spring forward at speed when the ball is won. Patient, then sudden.",
+    "scores": {
+      "talent_grind": 1,
+      "flair_discipline": 3,
+      "attack_defence": 2,
+      "loyalty_ambition": 1,
+      "star_system": 2,
+      "risk_control": -2,
+      "heart_head": 3,
+      "underdog_winner": -3
+    }
+  },
+  {
+    "id": "catenaccio",
+    "kind": "style",
+    "name": "Catenaccio",
+    "bio": "Italian-style defending. Stay tight, stay organised and take your one chance. A fortress built to win 1–0.",
+    "scores": {
+      "talent_grind": 4,
+      "flair_discipline": 5,
+      "attack_defence": 5,
+      "loyalty_ambition": 1,
+      "star_system": 4,
+      "risk_control": 5,
+      "heart_head": 4,
+      "underdog_winner": 3
+    }
+  },
+  {
+    "id": "total-football",
+    "kind": "style",
+    "name": "Total Football",
+    "bio": "Every player can play everywhere. When one attacker drops back, a defender moves up, so the team flows as one.",
+    "scores": {
+      "talent_grind": -3,
+      "flair_discipline": -2,
+      "attack_defence": -3,
+      "loyalty_ambition": 0,
+      "star_system": 3,
+      "risk_control": -2,
+      "heart_head": 1,
+      "underdog_winner": 2
+    }
+  },
+  {
+    "id": "route-one",
+    "kind": "style",
+    "name": "Route One",
+    "bio": "Go long and go direct. Big kicks to a big target, then fight for every second ball.",
+    "scores": {
+      "talent_grind": 4,
+      "flair_discipline": 0,
+      "attack_defence": -1,
+      "loyalty_ambition": 0,
+      "star_system": 1,
+      "risk_control": -2,
+      "heart_head": -2,
+      "underdog_winner": -3
+    }
+  },
+  {
+    "id": "wing-play",
+    "kind": "style",
+    "name": "Wing play",
+    "bio": "Get the ball wide, beat the full-back and whip the cross in. Speedy wingers and sharp forwards in the middle.",
+    "scores": {
+      "talent_grind": 0,
+      "flair_discipline": -3,
+      "attack_defence": -3,
+      "loyalty_ambition": 0,
+      "star_system": 1,
+      "risk_control": -3,
+      "heart_head": -2,
+      "underdog_winner": 0
+    }
+  },
+  {
+    "id": "joga-bonito",
+    "kind": "style",
+    "name": "Joga bonito",
+    "bio": "\"The beautiful game.\" Tricks, flair and fun on the pitch. Brazil's way of playing for joy as much as for points.",
+    "scores": {
+      "talent_grind": -5,
+      "flair_discipline": -5,
+      "attack_defence": -5,
+      "loyalty_ambition": -2,
+      "star_system": -4,
+      "risk_control": -5,
+      "heart_head": -4,
+      "underdog_winner": -1
+    }
+  },
+  {
+    "id": "set-piece-power",
+    "kind": "style",
+    "name": "Set-piece power",
+    "bio": "Corners, free kicks and long throws are the weapons. Practise it, then dominate it.",
+    "scores": {
+      "talent_grind": 3,
+      "flair_discipline": 4,
+      "attack_defence": 2,
+      "loyalty_ambition": 0,
+      "star_system": 3,
+      "risk_control": 3,
+      "heart_head": 2,
+      "underdog_winner": -2
+    }
+  },
+  {
+    "id": "end-to-end",
+    "kind": "style",
+    "name": "End-to-end",
+    "bio": "Chaos on purpose. Both teams attack, defences are stretched and everyone is on the edge of their seat.",
+    "scores": {
+      "talent_grind": 1,
+      "flair_discipline": -4,
+      "attack_defence": -5,
+      "loyalty_ambition": 3,
+      "star_system": -2,
+      "risk_control": -5,
+      "heart_head": -5,
+      "underdog_winner": -2
+    }
+  }
+]

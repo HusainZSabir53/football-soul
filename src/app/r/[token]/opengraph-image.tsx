@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { headers } from 'next/headers'
 import { ImageResponse } from 'next/og'
+import { resultSecret } from '@/lib/env'
 import { findPicks, kitNumber, LINE_HEIGHT, soulLines } from '@/lib/picks'
 import { loadProfiles } from '@/lib/profiles'
 import { verifyResult } from '@/lib/resultToken'
@@ -15,7 +16,7 @@ const k = 2.5 // the design is 432x768; the card is 1080x1920
 
 export default async function Image({ params }: { params: Promise<{ token: string }> }) {
   const { token } = await params
-  const secret = process.env.RESULT_SECRET?.trim()
+  const secret = resultSecret()
   const result = secret ? verifyResult(token, secret) : null
   const picks = result && findPicks(result, loadProfiles())
   if (!result || !picks) return new Response('Not found', { status: 404 })
@@ -29,9 +30,9 @@ export default async function Image({ params }: { params: Promise<{ token: strin
   const host = (await headers()).get('host') ?? ''
   const no = kitNumber(result.soul)
   const cells: [string, string][] = [
-    ['PLAYER', picks.player.name.split(' ').at(-1)!],
+    ['PLAYER', picks.player.name],
     ['TEAM', picks.team.name],
-    ['LEGEND TWIN', picks.legend.name.split(' ').at(-1)!],
+    ['LEGEND TWIN', picks.legend.name],
     ['STYLE', picks.style.name],
   ]
   const lines = soulLines(result.soul, 310, 1.2, 200)

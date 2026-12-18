@@ -59,3 +59,7 @@ Rotating `RESULT_SECRET` invalidates every share link and resets the daily count
 The profile data (`src/data/profiles.json`) is a 2025-26 snapshot: clubs and form go stale.
 
 Working on it with a coding agent? Start with [`AGENTS.md`](AGENTS.md).
+
+## License
+
+MIT. See [LICENSE](LICENSE).

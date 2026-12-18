@@ -23,7 +23,7 @@ A mobile-first website for people who are new to football and have no team yet. 
 - A result that doesn't match what the person said in the chat.
 
 ## The database (launch scope)
-About 100 active stars, 40 legends, 60 teams (top clubs, big national teams, a few famous women's sides), 10 styles. Women's players and teams are in from day one. Each entry is scored on the same 8 traits, each from -5 to +5:
+About 86 active stars, 38 legends, 53 teams (top clubs and big national teams), 10 styles. Women's profiles removed at the owner's request (2026-12-18). Each entry is scored on the same 8 traits, each from -5 to +5:
 
 Talent to Grind, Flair to Discipline, Attack to Defence, Loyalty to Ambition, Star power to Team system, Risk to Control, Heart to Cool head, Underdog to Winner.
 
@@ -78,4 +78,4 @@ Low temperature throughout. The full chat is sent each turn.
 - **Analytics.** Anonymous counts only: started, finished, shared.
 
 ## Left to the builder
-Exact persona and prompt wording, the 10 styles, choosing the 100 active players, 40 legends and 60 teams (owner approves the list), visual design, database provider, rate-limit mechanism, the notice text.
+Exact persona and prompt wording, the 10 styles, choosing the 86 active players, 38 legends and 53 teams (owner approves the list), visual design, database provider, rate-limit mechanism, the notice text.

@@ -4,7 +4,7 @@ import { validateProfiles, type Kind, type Profile } from '../src/lib/profiles'
 import { TRAITS, type Trait } from '../src/lib/traits'
 
 const KINDS: Kind[] = ['player', 'legend', 'team', 'style']
-const EXPECTED: Record<Kind, number> = { player: 100, legend: 40, team: 60, style: 10 }
+const EXPECTED: Record<Kind, number> = { player: 86, legend: 38, team: 53, style: 10 }
 
 export function coverage(profiles: Profile[]): { kind: Kind; trait: Trait; hasLow: boolean; hasHigh: boolean }[] {
   return KINDS.flatMap((kind) => {

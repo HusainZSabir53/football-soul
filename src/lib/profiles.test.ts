@@ -62,7 +62,7 @@ describe('validateProfiles', () => {
   })
 })
 
-it('loads the real profile file: 100 players, 40 legends, 60 teams, 10 styles', () => {
+it('loads the real profile file: 86 players, 38 legends, 53 teams, 10 styles', () => {
   const count = (kind: string) => loadProfiles().filter((p) => p.kind === kind).length
-  expect([count('player'), count('legend'), count('team'), count('style')]).toEqual([100, 40, 60, 10])
+  expect([count('player'), count('legend'), count('team'), count('style')]).toEqual([86, 38, 53, 10])
 })

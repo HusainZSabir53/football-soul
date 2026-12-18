@@ -1712,10 +1712,10 @@
       "flair_discipline": 4,
       "attack_defence": 5,
       "loyalty_ambition": 1,
-      "star_system": 3,
+      "star_system": 1,
       "risk_control": -1,
       "heart_head": 3,
-      "underdog_winner": -3
+      "underdog_winner": -1
     }
   },
   {
@@ -1906,7 +1906,7 @@
       "star_system": -2,
       "risk_control": -1,
       "heart_head": 0,
-      "underdog_winner": -3
+      "underdog_winner": -2
     }
   },
   {
@@ -3638,13 +3638,13 @@
     "league": "International",
     "scores": {
       "talent_grind": -2,
-      "flair_discipline": -3,
+      "flair_discipline": -2,
       "attack_defence": -3,
       "loyalty_ambition": 1,
       "star_system": -3,
       "risk_control": 1,
       "heart_head": 1,
-      "underdog_winner": 4
+      "underdog_winner": 3
     },
     "follow": {
       "facts": [

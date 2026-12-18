@@ -13,7 +13,7 @@ const NOTICES: Record<string, string> = {
   busy: 'The pitch is busy, try again in a minute',
   device_limit: "That's full time for today. Come back tomorrow.",
   ip_limit: "That's full time for today. Come back tomorrow.",
-  budget: "That's full time for today. Come back tomorrow.",
+  budget: "That's full time for this month.",
   confused: 'I lost my train of thought, try that again',
   not_ready: "Gaffer's still setting up the dressing room. Come back in a bit.",
 }
@@ -193,7 +193,7 @@ export function Chat({ onExit }: { onExit?: () => void }) {
         )}
         {choices.map((label, i) => (
           <button
-            key={label}
+            key={`${i}:${label}`}
             type="button"
             className="choice pop"
             disabled={pending}

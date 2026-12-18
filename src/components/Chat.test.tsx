@@ -97,16 +97,16 @@ describe('Chat', () => {
   })
 
   it.each([
-    ['device_limit', 429],
-    ['ip_limit', 429],
-    ['budget', 503],
-  ])('shows full time for %s', async (error, status) => {
+    ['device_limit', 429, "That's full time for today. Come back tomorrow."],
+    ['ip_limit', 429, "That's full time for today. Come back tomorrow."],
+    ['budget', 503, "That's full time for this month."],
+  ])('shows full time for %s', async (error, status, notice) => {
     fetchMock
       .mockReturnValueOnce(json(ask('Q1', ['All in', 'Stay calm'])))
       .mockReturnValueOnce(json({ error }, status))
     render(<Chat />)
     fireEvent.click(await screen.findByRole('button', { name: /All in/ }))
-    expect(await screen.findByText("That's full time for today. Come back tomorrow.")).toBeInTheDocument()
+    expect(await screen.findByText(notice)).toBeInTheDocument()
   })
 
   it('shows the confused notice with a retry button that resends the same history', async () => {

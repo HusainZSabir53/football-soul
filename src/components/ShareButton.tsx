@@ -1,20 +1,41 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
-export function ShareButton() {
+export function ShareButton({ token, soul }: { token: string; soul: string }) {
   const [copied, setCopied] = useState(false)
+  const card = useRef<File | null>(null)
+
+  // Fetched up front: iOS Safari rejects share() if an await sits between the tap and the call.
+  useEffect(() => {
+    let live = true
+    fetch(`/r/${token}/opengraph-image`)
+      .then((r) => (r.ok ? r.blob() : Promise.reject()))
+      .then((b) => {
+        if (live) card.current = new File([b], 'football-soul.png', { type: 'image/png' })
+      })
+      .catch(() => {})
+    return () => {
+      live = false
+    }
+  }, [token])
 
   async function share() {
     const url = window.location.href
+    const text = `My football soul is ${soul}. What's yours?`
+    const file = card.current
+    const data = file && navigator.canShare?.({ files: [file] }) ? { files: [file], text, url } : { text, url }
     try {
-      if (typeof navigator.share === 'function') await navigator.share({ url })
-      else {
-        await navigator.clipboard.writeText(url)
+      if (typeof navigator.share !== 'function') throw new Error('no share sheet')
+      await navigator.share(data)
+    } catch (e) {
+      if (e instanceof DOMException && e.name === 'AbortError') return
+      try {
+        await navigator.clipboard.writeText(`${text} ${url}`)
         setCopied(true)
+      } catch {
+        // nothing left to try
       }
-    } catch {
-      // the share sheet was dismissed
     }
   }
 

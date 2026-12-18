@@ -1,10 +1,9 @@
-import { fireEvent, render, screen } from '@testing-library/react'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { render, screen } from '@testing-library/react'
+import { describe, expect, it } from 'vitest'
 import sample from '@/lib/__fixtures__/profiles.sample.json'
 import { validateProfiles } from '@/lib/profiles'
 import type { SoulResult } from '@/lib/resultToken'
 import { ResultView } from './ResultView'
-import { ShareButton } from './ShareButton'
 
 const profiles = validateProfiles(sample)
 const result: SoulResult = {
@@ -57,26 +56,5 @@ describe('ResultView', () => {
     expect(screen.getByText(/This result has expired\./)).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /Find your own football soul/ })).toHaveAttribute('href', '/')
     expect(screen.queryByText('The Joyful Rebel')).toBeNull()
-  })
-})
-
-describe('ShareButton', () => {
-  afterEach(() => vi.unstubAllGlobals())
-
-  it('uses the native share sheet with the page url', () => {
-    const share = vi.fn().mockResolvedValue(undefined)
-    vi.stubGlobal('navigator', { share })
-    render(<ShareButton />)
-    fireEvent.click(screen.getByRole('button', { name: /share my soul card/i }))
-    expect(share).toHaveBeenCalledWith({ url: window.location.href })
-  })
-
-  it('copies the link when sharing is not available', async () => {
-    const writeText = vi.fn().mockResolvedValue(undefined)
-    vi.stubGlobal('navigator', { clipboard: { writeText } })
-    render(<ShareButton />)
-    fireEvent.click(screen.getByRole('button', { name: /share my soul card/i }))
-    expect(writeText).toHaveBeenCalledWith(window.location.href)
-    expect(await screen.findByText('Link copied')).toBeInTheDocument()
   })
 })

@@ -146,7 +146,7 @@ export function ResultView({ result, profiles, token }: { result: SoulResult; pr
         </div>
       </div>
 
-      <ShareButton />
+      <ShareButton token={token} soul={result.soul} />
       <a href={`/r/${token}/opengraph-image`} download="my-football-soul.png" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: 44, marginTop: 14, borderBottom: '2px dashed #17140F', color: '#17140F', textDecoration: 'none', font: '700 14px/1 var(--c)', letterSpacing: '0.14em', textTransform: 'uppercase' }}>
         <span>Save card</span>
         <span aria-hidden="true">↓</span>

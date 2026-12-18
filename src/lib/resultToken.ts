@@ -11,6 +11,8 @@ export interface SoulResult {
 
 const FIELDS = ['soul', 'playerId', 'legendId', 'teamId', 'styleId', 'why'] as const
 
+const TOKEN_SHAPE = /^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/
+
 const mac = (payload: string, secret: string) =>
   createHmac('sha256', secret).update(payload).digest()
 
@@ -22,11 +24,11 @@ export function signResult(r: SoulResult, secret: string): string {
 }
 
 export function verifyResult(token: string, secret: string): SoulResult | null {
-  const parts = token.split('.')
-  if (parts.length !== 2) return null
-  const [payload, sig] = parts
+  if (!TOKEN_SHAPE.test(token)) return null
+  const [payload, sig] = token.split('.')
   const given = Buffer.from(sig, 'base64url')
   const expected = mac(payload, secret)
+  if (given.toString('base64url') !== sig) return null
   if (given.length !== expected.length || !timingSafeEqual(given, expected)) return null
   try {
     const data = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'))

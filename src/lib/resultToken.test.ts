@@ -27,6 +27,28 @@ describe('signResult / verifyResult', () => {
     }
   })
 
+  it('rejects a token whose signature is garbled or non-canonical', () => {
+    const [payload, sig] = signResult(result, SECRET).split('.')
+    const lastChar = sig[sig.length - 1]
+    const forgeries = [
+      `${payload}.${sig}=`,
+      `${payload}.${sig}!!`,
+      `${payload}.${sig}\n`,
+      `${payload}.!${sig}`,
+      `${payload}.${sig.slice(0, -1)}${lastChar === 'A' ? 'B' : 'A'}`,
+      `${payload}.${sig.slice(0, -1)}${lastChar === 'Q' ? 'R' : 'Q'}`,
+    ]
+    for (const token of forgeries) expect(verifyResult(token, SECRET)).toBeNull()
+  })
+
+  it('rejects a token with any signature character changed', () => {
+    const [payload, sig] = signResult(result, SECRET).split('.')
+    for (let i = 0; i < sig.length; i++) {
+      const swapped = sig[i] === 'A' ? 'B' : 'A'
+      expect(verifyResult(`${payload}.${sig.slice(0, i)}${swapped}${sig.slice(i + 1)}`, SECRET)).toBeNull()
+    }
+  })
+
   it('rejects the wrong secret', () => {
     expect(verifyResult(signResult(result, SECRET), 'other-secret')).toBeNull()
   })

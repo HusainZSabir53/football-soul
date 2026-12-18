@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Football Soul · The chat</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Barlow:wght@400;500&amp;family=Big+Shoulders+Display:wght@800;900&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{cursor:url(/_blob/600a0ffe98a0c01aa66330e369c064f8) 3 2, auto}
+a,button{cursor:url(/_blob/007504fdc8a41ccf05e4812442c77914) 19 16, pointer}
+input,textarea{cursor:url(/_blob/68ed9be12cfeb9fdd3b70ac7ee82dfab) 3 29, text}
+button:disabled{cursor:url(/_blob/685e6da3ec6060f0cb3cff5ca4e07837) 3 2, not-allowed}
+
+body{margin:0;background:#E4D8BF}
+input::placeholder{color:#5E584C;opacity:1}
+.choice{transition:transform 120ms}
+.choice:hover{background:#FFD23F!important;transform:translateX(3px)}
+.choice:focus-visible,.tk:focus-visible,input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #1F4FB8;outline-offset:2px}
+.tk:hover{transform:rotate(0deg) translateY(-2px)!important}
+@keyframes pop{from{transform:translateY(10px) rotate(-1deg);opacity:0}}
+@keyframes blink{50%{opacity:.25}}
+.pop{animation:pop 320ms ease-out}
+.live{animation:blink 1.4s steps(2,jump-none) infinite}
+@media (prefers-reduced-motion: reduce){.pop,.live{animation:none}.choice{transition:none}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F1E9D8; color: #17140F; font-family: Barlow, system-ui, sans-serif; --d: 'Big Shoulders Display', Impact, sans-serif; --c: 'Barlow Condensed', 'Arial Narrow', sans-serif; --m: 'DM Mono', monospace; display: flex; flex-direction: column">
+
+  <header style="flex: none; background: #17140F; color: #F1E9D8; padding: 6px 12px 12px 4px; display: flex; flex-direction: column; gap: 6px">
+    <div style="display: flex; align-items: center; gap: 4px; height: 48px">
+      <a href="Main.dc.html" aria-label="Back to start" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; flex: none">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F1E9D8" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"></path></svg>
+      </a>
+      <h1 style="margin: 0; flex: 1; font: 900 34px/1 var(--d); letter-spacing: 0.01em; text-transform: uppercase">Team talk</h1>
+      <button onClick="{{restart}}" style="height: 44px; padding: 0 12px; border: 1.5px solid #F1E9D8; background: transparent; color: #F1E9D8; font: 700 12px/1 var(--c); letter-spacing: 0.14em; text-transform: uppercase">Start over</button>
+    </div>
+    <div style="display: flex; align-items: stretch; gap: 12px; padding-left: 12px">
+      <div style="flex: none; width: 76px; box-sizing: border-box; background: #FFD23F; color: #17140F; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 6px 0 5px; gap: 3px">
+        <span style="font: 500 30px/1 var(--m)">{{clock}}</span>
+        <span style="display: flex; align-items: center; gap: 4px; font: 500 9px/1 var(--m); letter-spacing: 0.1em"><span class="live" aria-hidden="true" style="width: 6px; height: 6px; border-radius: 50%; background: #D7262E"></span>CLOCK</span>
+      </div>
+      <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 2px 0">
+        <span style="font: 500 11px/1 var(--m); letter-spacing: 0.08em; text-transform: uppercase">{{progressLabel}}</span>
+        <div style="position: relative; height: 12px; border: 1.5px solid #F1E9D8">
+          <div style="height: 100%; background: #FFD23F; width: {{pct}}"></div>
+          <div aria-hidden="true" style="position: absolute; left: 25%; top: 0; bottom: 0; width: 1.5px; background: #F1E9D8"></div>
+          <div aria-hidden="true" style="position: absolute; left: 50%; top: 0; bottom: 0; width: 1.5px; background: #F1E9D8"></div>
+          <div aria-hidden="true" style="position: absolute; left: 75%; top: 0; bottom: 0; width: 1.5px; background: #F1E9D8"></div>
+        </div>
+        <div aria-hidden="true" style="display: flex; justify-content: space-between; font: 400 9px/1 var(--m); color: #C9BFA8"><span>0'</span><span>23'</span><span>45'</span><span>68'</span><span>90'</span></div>
+      </div>
+    </div>
+  </header>
+
+  <div style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column-reverse; padding: 18px 16px 12px; background-image: repeating-linear-gradient(180deg, transparent 0, transparent 27px, #17140F18 27px, #17140F18 28px)">
+    <div style="display: flex; flex-direction: column; gap: 18px">
+      <sc-for list="{{turns}}" as="t" hint-placeholder-count="2">
+        <div style="display: flex; flex-direction: column; gap: 16px">
+          <div class="pop" style="align-self: flex-start; position: relative; max-width: 86%; box-sizing: border-box; background: #FBF7EC; border: 1.5px solid #17140F; padding: 16px 14px 12px; font: 500 15px/1.45 Barlow, sans-serif; transform: rotate(-0.6deg); box-shadow: 3px 3px 0 #17140F">
+            <span style="position: absolute; top: -11px; left: 10px; background: #FBF7EC; border: 2px solid #D7262E; color: #D7262E; padding: 3px 6px 2px; font: 700 11px/1 var(--c); letter-spacing: 0.18em; transform: rotate(-3deg)">GAFFER</span>
+            <span aria-hidden="true" style="position: absolute; top: -9px; right: 18px; width: 44px; height: 16px; background: #FFF3C4CC; transform: rotate(5deg)"></span>
+            {{t.ai}}
+          </div>
+          <sc-if value="{{t.hasUser}}" hint-placeholder-val="{{true}}">
+            <div class="pop" style="align-self: flex-end; max-width: 78%; box-sizing: border-box; background: #FFD23F; color: #17140F; border-radius: 2px 9px 3px 7px; padding: 9px 14px; font: 600 15px/1.35 Barlow, sans-serif; transform: rotate(1.2deg)">{{t.user}}</div>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="flex: none; background: #E4D8BF; border-top: 3px double #17140F; padding: 12px 16px 16px; display: flex; flex-direction: column; gap: 9px">
+    <sc-if value="{{asking}}" hint-placeholder-val="{{true}}">
+      <div style="display: flex; flex-direction: column; gap: 9px">
+        <sc-for list="{{choices}}" as="c" hint-placeholder-count="3">
+          <button class="choice pop" onClick="{{c.pick}}" style="position: relative; display: flex; align-items: stretch; min-height: 48px; padding: 0; border: 2px solid #17140F; background: #FBF7EC; color: #17140F; font: 600 15px/1.25 Barlow, sans-serif; text-align: left">
+            <span aria-hidden="true" style="position: absolute; left: 38px; top: -9px; width: 14px; height: 14px; border-radius: 50%; background: #E4D8BF"></span>
+            <span aria-hidden="true" style="position: absolute; left: 38px; bottom: -9px; width: 14px; height: 14px; border-radius: 50%; background: #E4D8BF"></span>
+            <span aria-hidden="true" style="width: 46px; flex: none; box-sizing: border-box; border-right: 2px dashed #17140F; display: flex; align-items: center; justify-content: center"><span style="width: 26px; height: 26px; border-radius: 50%; background: #17140F; color: #F1E9D8; display: flex; align-items: center; justify-content: center; font: 700 15px/1 var(--c)">{{c.letter}}</span></span>
+            <span style="flex: 1; display: flex; align-items: center; padding: 8px 12px">{{c.label}}</span>
+          </button>
+        </sc-for>
+      </div>
+      <div style="display: flex; align-items: flex-end; gap: 8px; margin-top: 2px">
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+          <label for="own-words" style="font: 700 11px/1 var(--c); letter-spacing: 0.16em; text-transform: uppercase">Or write it in, in your own words</label>
+          <input id="own-words" type="text" placeholder="Type here…" style="height: 44px; box-sizing: border-box; padding: 0 2px; border: 0; border-bottom: 2px solid #17140F; border-radius: 0; background: transparent; color: #17140F; font: 500 16px Barlow, sans-serif">
+        </div>
+        <button aria-label="Send" style="width: 44px; height: 44px; border: 0; background: #17140F; display: flex; align-items: center; justify-content: center; flex: none">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFD23F" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"></path></svg>
+        </button>
+      </div>
+    </sc-if>
+    <sc-if value="{{done}}" hint-placeholder-val="{{false}}">
+      <a href="Reading.dc.html" class="pop tk" style="position: relative; display: flex; height: 72px; box-sizing: border-box; background: #FFD23F; border: 2px solid #17140F; color: #17140F; text-decoration: none; transform: rotate(-1deg)">
+        <span aria-hidden="true" style="position: absolute; left: 49px; top: -11px; width: 20px; height: 20px; border-radius: 50%; background: #E4D8BF"></span>
+        <span aria-hidden="true" style="position: absolute; left: 49px; bottom: -11px; width: 20px; height: 20px; border-radius: 50%; background: #E4D8BF"></span>
+        <span style="width: 60px; flex: none; box-sizing: border-box; border-right: 2px dashed #17140F; display: flex; align-items: center; justify-content: center; font: 700 14px/1 var(--c); letter-spacing: 0.16em; writing-mode: vertical-rl; transform: rotate(180deg)">FULL TIME</span>
+        <span style="flex: 1; display: flex; align-items: center; justify-content: space-between; padding: 0 14px">
+          <span style="font: 700 24px/0.95 var(--c); letter-spacing: 0.02em; text-transform: uppercase">See your scouting report</span>
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#17140F" stroke-width="2.6" stroke-linecap="square" aria-hidden="true" style="flex: none"><path d="M4 12h15M13 5l7 7-7 7"></path></svg>
+        </span>
+      </a>
+      <p style="margin: 4px 0 0; font: 500 11px/1.3 var(--m); color: #5E584C">The real chat runs about 12 questions. This one is a taster.</p>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { answers: ["All in. Three strikers on.", "The magic feet"] };
+    this.script = [
+      { ai: "Right, warm-up. Your team is 1–0 down with five minutes left. What's your gut call?",
+        choices: ["All in. Three strikers on.", "Stay calm. The goal will come.", "Get the ball to our best player."] },
+      { ai: "Love that. Now a big one. One player is born with magic feet. Another outworks everyone in training. Who earns more of your respect?",
+        choices: ["The magic feet", "The grafter", "Honestly? Both"] },
+      { ai: "Your hero gets a massive offer from a rival club. What should they do?",
+        choices: ["Stay. Loyalty is everything.", "Go. Chase the trophies.", "Depends on the money, let's be real"] },
+      { ai: "Last one for now. Pick the goal you'd replay forever.",
+        choices: ["A 30-pass team move", "A solo run past four defenders", "A 94th-minute winner from a corner"] }
+    ];
+    this.outro = "Got you. Big nights, a star who decides them, and zero patience for sitting back. I know exactly who you are.";
+  }
+  renderVals() {
+    const answers = this.state.answers;
+    const step = answers.length;
+    const total = this.script.length;
+    const done = step >= total;
+    const turns = this.script.slice(0, Math.min(step + 1, total)).map((q, i) => ({
+      ai: q.ai, user: answers[i] || '', hasUser: i < step
+    }));
+    if (done) turns.push({ ai: this.outro, user: '', hasUser: false });
+    const current = done ? null : this.script[step];
+    const choices = current ? current.choices.map((label, i) => ({
+      label, letter: 'ABC'[i], pick: () => this.setState({ answers: [...answers, label] })
+    })) : [];
+    return {
+      turns, choices, done, asking: !done,
+      pct: Math.round((step / total) * 100) + '%',
+      clock: Math.round((step / total) * 90) + "'",
+      progressLabel: done ? 'Full time' : (step + ' answered'),
+      restart: () => this.setState({ answers: [] })
+    };
+  }
+}
+</script>
+</body>
+</html>

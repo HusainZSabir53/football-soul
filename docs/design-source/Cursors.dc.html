@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Football Soul · Cursors</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Barlow:wght@400;500&amp;family=Big+Shoulders+Display:wght@800;900&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F1E9D8}
+.c-default{cursor:url(/_blob/600a0ffe98a0c01aa66330e369c064f8) 3 2, auto}
+.c-kick{cursor:url(/_blob/007504fdc8a41ccf05e4812442c77914) 19 16, pointer}
+.c-pencil{cursor:url(/_blob/68ed9be12cfeb9fdd3b70ac7ee82dfab) 3 29, text}
+.c-card{cursor:url(/_blob/685e6da3ec6060f0cb3cff5ca4e07837) 3 2, not-allowed}
+.c-whistle{cursor:url(/_blob/b138c61067d0e4f1875e75b084aa734a) 3 2, progress}
+.c-default:hover,.c-kick:hover,.c-pencil:hover,.c-card:hover,.c-whistle:hover{outline:2px dashed #17140F;outline-offset:-8px}
+</style>
+</helmet>
+<div class="c-default" style="width: 1120px; height: 860px; box-sizing: border-box; padding: 48px; background: #F1E9D8; color: #17140F; font-family: Barlow, sans-serif; display: flex; flex-direction: column; gap: 28px">
+
+  <header style="display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; border-bottom: 3px double #17140F; padding-bottom: 18px">
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 0.16em">FOOTBALL SOUL · DESIGN NOTES</span>
+      <h1 style="margin: 0; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 96px; line-height: 0.9">CURSORS</h1>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px; max-width: 420px; padding-bottom: 6px">
+      <p style="margin: 0; font-size: 17px; line-height: 1.45">Desktop and laptop only. Phones have no cursor, so nothing changes there. Every cursor keeps the browser's own as a fallback.</p>
+      <span style="font-family: 'DM Mono', monospace; font-size: 13px">32 × 32 px SVG · hover a card to try it</span>
+    </div>
+  </header>
+
+  <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px">
+    <sc-for list="{{cursors}}" as="c" hint-placeholder-count="5">
+      <div style="background: #FFFFFF; border: 2px solid #17140F; box-shadow: 5px 5px 0 #17140F; display: flex; flex-direction: column">
+        <div class="{{c.cls}}" style="height: 180px; display: flex; align-items: center; justify-content: center; gap: 18px; background-color: #E4D8BF; background-image: radial-gradient(#17140F22 1.2px, transparent 1.4px); background-size: 6px 6px; border-bottom: 2px solid #17140F">
+          <img src="{{c.src}}" alt="{{c.alt}}" style="width: 112px; height: 112px">
+          <img src="{{c.src}}" alt="" style="width: 32px; height: 32px; align-self: flex-end; margin-bottom: 18px">
+        </div>
+        <div style="padding: 14px 14px 16px; display: flex; flex-direction: column; gap: 6px">
+          <span style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 28px; line-height: 1">{{c.name}}</span>
+          <span style="font-size: 15px; line-height: 1.4">{{c.when}}</span>
+          <span style="font-family: 'DM Mono', monospace; font-size: 12px; line-height: 1.5; color: #4A443A">{{c.spec}}</span>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+
+  <pre style="margin: 0; background: #17140F; color: #F1E9D8; padding: 16px 20px; font-family: 'DM Mono', monospace; font-size: 13px; line-height: 1.65; white-space: pre; overflow-x: auto">body                { cursor: url(arrow-ball.svg) 3 2, auto; }
+a, button           { cursor: url(kick.svg) 19 16, pointer; }
+input, textarea     { cursor: url(pencil.svg) 3 29, text; }
+button:disabled     { cursor: url(red-card.svg) 3 2, not-allowed; }
+.gaffer-thinking    { cursor: url(whistle.svg) 3 2, progress; }</pre>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1120,"height":860}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      cursors: [
+        { cls: 'c-default', name: 'THE BALL', src: '/_blob/600a0ffe98a0c01aa66330e369c064f8', alt: 'Ink arrow with a small football', when: 'Everywhere by default. A normal arrow, so pointing stays precise.', spec: 'arrow-ball.svg · hotspot 3,2 · fallback auto' },
+        { cls: 'c-kick', name: 'THE KICK', src: '/_blob/007504fdc8a41ccf05e4812442c77914', alt: 'Football flying over a yellow swipe', when: 'Over anything you can tap: tickets, choices, links.', spec: 'kick.svg · hotspot 19,16 · fallback pointer' },
+        { cls: 'c-pencil', name: 'THE PENCIL', src: '/_blob/68ed9be12cfeb9fdd3b70ac7ee82dfab', alt: 'Yellow pencil', when: 'In the write-in box, when answering in your own words.', spec: 'pencil.svg · hotspot 3,29 · fallback text' },
+        { cls: 'c-whistle', name: 'THE WHISTLE', src: '/_blob/b138c61067d0e4f1875e75b084aa734a', alt: 'Ink arrow with a referee whistle', when: 'While Gaffer is thinking of the next question.', spec: 'whistle.svg · hotspot 3,2 · fallback progress' },
+        { cls: 'c-card', name: 'RED CARD', src: '/_blob/685e6da3ec6060f0cb3cff5ca4e07837', alt: 'Ink arrow with a red card', when: 'Over buttons you can\u2019t use yet, like Send while a reply is loading.', spec: 'red-card.svg · hotspot 3,2 · fallback not-allowed' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

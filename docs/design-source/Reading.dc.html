@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Football Soul · Reading your soul</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Barlow:wght@400;500&amp;family=Big+Shoulders+Display:wght@800;900&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{cursor:url(/_blob/600a0ffe98a0c01aa66330e369c064f8) 3 2, auto}
+a,button{cursor:url(/_blob/007504fdc8a41ccf05e4812442c77914) 19 16, pointer}
+input,textarea{cursor:url(/_blob/68ed9be12cfeb9fdd3b70ac7ee82dfab) 3 29, text}
+button:disabled{cursor:url(/_blob/685e6da3ec6060f0cb3cff5ca4e07837) 3 2, not-allowed}
+
+body{margin:0;background:#1F5D3A}
+@keyframes slide{from{left:50%}}
+@keyframes grow{from{width:0}}
+@keyframes thud{from{transform:rotate(-8deg) scale(1.7);opacity:0}}
+.mk{animation:slide 900ms cubic-bezier(.2,.8,.2,1)}
+.fill{animation:grow 900ms cubic-bezier(.2,.8,.2,1)}
+.assessed{animation:thud 450ms 900ms cubic-bezier(.2,.8,.2,1) backwards}
+.tk{transition:transform 160ms}
+.tk:hover{transform:rotate(0deg) translateY(-2px)!important}
+.tk:focus-visible{outline:3px solid #FFD23F;outline-offset:3px}
+@media (prefers-reduced-motion: reduce){.mk,.fill,.assessed{animation:none}.tk{transition:none}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background-color: #1F5D3A; background-image: repeating-linear-gradient(180deg, transparent 0, transparent 60px, #00000022 60px, #00000022 120px); color: #17140F; font-family: Barlow, system-ui, sans-serif; --d: 'Big Shoulders Display', Impact, sans-serif; --c: 'Barlow Condensed', 'Arial Narrow', sans-serif; --m: 'DM Mono', monospace">
+
+  <div aria-hidden="true" style="position: absolute; left: 124px; top: 8px; width: 142px; height: 46px; box-sizing: border-box; background: #17140F; border-radius: 6px; z-index: 2; display: flex; align-items: center; justify-content: center"><div style="width: 84px; height: 10px; background: #F1E9D8; border-radius: 5px; opacity: 0.35"></div></div>
+
+  <div style="position: absolute; left: 14px; right: 14px; top: 28px; bottom: 14px; box-sizing: border-box; background: #F1E9D8; border: 2px solid #17140F; padding: 34px 18px 16px; display: flex; flex-direction: column; box-shadow: 4px 4px 0 #0000004D">
+
+    <div style="display: flex; justify-content: space-between; font: 500 10px/1 var(--m); letter-spacing: 0.06em; text-transform: uppercase"><span>Half-time report · Form 001/A</span><span>No. 001</span></div>
+
+    <div style="position: relative; margin-top: 8px">
+      <h1 style="margin: 0; font: 900 66px/0.86 var(--d); letter-spacing: -0.005em; text-transform: uppercase">Scouting<br>Report</h1>
+      <div class="assessed" aria-hidden="true" style="position: absolute; right: 0; top: 62px; border: 4px double #D7262E; color: #D7262E; padding: 4px 10px 2px; font: 900 28px/1 var(--d); letter-spacing: 0.08em; transform: rotate(9deg)">ASSESSED</div>
+    </div>
+
+    <div style="margin-top: 10px; display: flex; align-items: baseline; gap: 10px; border-top: 1px solid #17140F; border-bottom: 3px double #17140F; padding: 6px 0 5px">
+      <span style="font: 700 11px/1 var(--c); letter-spacing: 0.18em; text-transform: uppercase">Subject</span>
+      <span style="font: 700 20px/1 var(--c); letter-spacing: 0.03em; text-transform: uppercase">New fan, No. 001</span>
+    </div>
+
+    <div style="margin-top: 16px; display: flex; flex-direction: column; gap: 11px">
+      <sc-for list="{{traits}}" as="t" hint-placeholder-count="8">
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <div style="display: flex; justify-content: space-between; font-family: var(--c); font-size: 14px; line-height: 1; letter-spacing: 0.1em; text-transform: uppercase">
+            <span style="padding: 2px 4px 1px; background: {{t.leftBg}}; font-weight: {{t.leftWeight}}; color: {{t.leftColor}}">{{t.left}}</span>
+            <span style="padding: 2px 4px 1px; background: {{t.rightBg}}; font-weight: {{t.rightWeight}}; color: {{t.rightColor}}">{{t.right}}</span>
+          </div>
+          <div style="position: relative; height: 16px">
+            <div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 3px; height: 10px; background-image: repeating-linear-gradient(90deg, #17140F 0, #17140F 1px, transparent 1px, transparent 10%); border-right: 1px solid #17140F"></div>
+            <div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 7px; height: 2px; background: #5E584C"></div>
+            <div aria-hidden="true" style="position: absolute; left: 50%; top: 0; width: 2px; height: 16px; margin-left: -1px; background: #17140F"></div>
+            <div class="fill" aria-hidden="true" style="position: absolute; top: 6px; height: 4px; background: #17140F; left: {{t.barLeft}}; width: {{t.barWidth}}"></div>
+            <svg class="mk" aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" style="position: absolute; top: -1px; margin-left: -9px; left: {{t.pos}}"><path d="M3 3l12 12M15 3L3 15" stroke="#F1E9D8" stroke-width="7" stroke-linecap="square"></path><path d="M3 3l12 12M15 3L3 15" stroke="#17140F" stroke-width="3.5" stroke-linecap="square"></path></svg>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="margin-top: 22px; position: relative; background: #FFD23F; padding: 10px 12px; transform: rotate(-1deg); font: 500 14px/1.35 Barlow, sans-serif">
+      <span aria-hidden="true" style="position: absolute; top: -9px; left: 24px; width: 54px; height: 16px; background: #FFF3C4CC; transform: rotate(-4deg)"></span>
+      Closest 5 of 100 players, 40 legends, 60 teams shortlisted. <strong style="font-weight: 500; text-decoration: underline; text-decoration-thickness: 2px">Gaffer picked yours.</strong>
+    </div>
+
+    <a href="Result.dc.html" class="tk" style="position: relative; display: flex; height: 72px; margin-top: auto; box-sizing: border-box; background: #D7262E; border: 2px solid #17140F; color: #F1E9D8; text-decoration: none; transform: rotate(-1deg)">
+      <span aria-hidden="true" style="position: absolute; left: 49px; top: -11px; width: 20px; height: 20px; border-radius: 50%; background: #F1E9D8"></span>
+      <span aria-hidden="true" style="position: absolute; left: 49px; bottom: -11px; width: 20px; height: 20px; border-radius: 50%; background: #F1E9D8"></span>
+      <span style="width: 60px; flex: none; box-sizing: border-box; background: #17140F; color: #FFD23F; border-right: 2px dashed #F1E9D8; display: flex; align-items: center; justify-content: center; font: 700 12px/1 var(--c); letter-spacing: 0.08em; white-space: nowrap; writing-mode: vertical-rl; transform: rotate(180deg)">ADMIT ONE</span>
+      <span style="flex: 1; display: flex; align-items: center; justify-content: space-between; padding: 0 14px">
+        <span style="font: 700 28px/0.95 var(--c); letter-spacing: 0.03em; text-transform: uppercase">Reveal your soul</span>
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#F1E9D8" stroke-width="2.6" stroke-linecap="square" aria-hidden="true" style="flex: none"><path d="M4 12h15M13 5l7 7-7 7"></path></svg>
+      </span>
+    </a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const raw = [
+      ['Talent', 'Grind', -3], ['Flair', 'Discipline', -3], ['Attack', 'Defence', -4], ['Loyalty', 'Ambition', 3],
+      ['Star power', 'Team system', -4], ['Risk', 'Control', -3], ['Heart', 'Cool head', -2], ['Underdog', 'Winner', 4]
+    ];
+    const traits = raw.map(([left, right, v]) => {
+      const p = (v + 5) * 10;
+      const leftWins = v < 0;
+      return {
+        left, right, pos: p + '%',
+        barLeft: Math.min(p, 50) + '%', barWidth: Math.abs(p - 50) + '%',
+        leftWeight: leftWins ? 700 : 600, rightWeight: leftWins ? 600 : 700,
+        leftColor: leftWins ? '#17140F' : '#5E584C', rightColor: leftWins ? '#5E584C' : '#17140F',
+        leftBg: leftWins ? '#FFD23F' : 'transparent', rightBg: leftWins ? 'transparent' : '#FFD23F'
+      };
+    });
+    return { traits };
+  }
+}
+</script>
+</body>
+</html>

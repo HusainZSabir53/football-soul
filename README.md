@@ -12,6 +12,14 @@ Live at **[football-soul.vercel.app](https://football-soul.vercel.app)**
   <img src="docs/screenshots/card.webp" width="270" alt="The result card: The Loyal Guardian, with Harry Kane, Bayern Munich, Alfredo Di Stéfano and set-piece power" />
 </p>
 
+## The 15-second ad
+
+<p align="center">
+  <a href="docs/ad/football-soul-ad.mp4"><img src="docs/ad/football-soul-ad-preview.gif" width="270" alt="The Football Soul ad: New to football? No team yet? Chat with Gaffer, 8 questions in 2 minutes, GOAL!, then your football soul, player, legend, team and style" /></a>
+  <br />
+  <sub><a href="docs/ad/football-soul-ad.mp4">Watch it with sound (MP4)</a> · made in code with HyperFrames from real screens of the app</sub>
+</p>
+
 ## What it does
 
 Gaffer is an AI football mate. He asks 8 to 12 questions that mix football scenarios with life values: talent or grind, loyalty or ambition, heart or head. Tap an answer or write your own.

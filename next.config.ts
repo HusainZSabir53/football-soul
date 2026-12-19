@@ -5,6 +5,7 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   outputFileTracingIncludes: {
     "/r/*/opengraph-image": ["./assets/fonts/**/*"],
+    "/r/*/card": ["./assets/fonts/**/*"],
   },
   partialPrefetching: true,
   turbopack: {

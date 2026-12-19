@@ -41,14 +41,37 @@ describe('ResultView', () => {
     expect(screen.getByText('Sample FC classic match')).toBeInTheDocument()
   })
 
-  it('links to the start page for a new run', () => {
-    render(<ResultView result={result} profiles={profiles} token="tok" />)
+  it('shows the owner their own page: share, save, and take it again', () => {
+    render(<ResultView result={result} profiles={profiles} token="tok" mine />)
+    expect(screen.getByText('Your football soul')).toBeInTheDocument()
+    expect(screen.getByText('Your sticker album')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'YOUR ALBUM' })).toBeInTheDocument()
+    expect(screen.getByText('Your team')).toBeInTheDocument()
+    expect(screen.getByText('Your style')).toBeInTheDocument()
+    expect(screen.getByText('GAFFER, YOUR FOOTBALL-MAD MATE')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /Share my soul card/i })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /Save card/i })).toHaveAttribute('href', '/r/tok/card')
     expect(screen.getByRole('link', { name: /Take it again/i })).toHaveAttribute('href', '/')
+    expect(screen.queryByRole('link', { name: /Find your football soul/i })).toBeNull()
   })
 
-  it('links the 9:16 card image for this token', () => {
+  it('talks about "them" to a visitor and sends them to the quiz instead of sharing', () => {
     render(<ResultView result={result} profiles={profiles} token="tok" />)
-    expect(screen.getByRole('link', { name: /Save card/i })).toHaveAttribute('href', '/r/tok/opengraph-image')
+    expect(screen.getByText('Their football soul')).toBeInTheDocument()
+    expect(screen.getByText('Their sticker album')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'THEIR ALBUM' })).toBeInTheDocument()
+    expect(screen.getByText('Their team')).toBeInTheDocument()
+    expect(screen.getByText('Their style')).toBeInTheDocument()
+    expect(screen.getByText('GAFFER, THEIR FOOTBALL-MAD MATE')).toBeInTheDocument()
+    expect(screen.queryByText(/^Your\b|\bmy\b/i)).toBeNull()
+    const ctas = screen.getAllByRole('link', { name: /Find your football soul/i })
+    expect(ctas).toHaveLength(2)
+    for (const a of ctas) expect(a).toHaveAttribute('href', '/')
+    // The first one sits right under the sticker, before the why.
+    expect(ctas[0].compareDocumentPosition(screen.getByText(result.why)) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(screen.queryByRole('button', { name: /Share/i })).toBeNull()
+    expect(screen.queryByRole('link', { name: /Save card/i })).toBeNull()
+    expect(screen.queryByRole('link', { name: /Take it again/i })).toBeNull()
   })
 
   it.each(['playerId', 'legendId', 'teamId', 'styleId'] as const)('shows the picks-changed message when %s is gone', (field) => {

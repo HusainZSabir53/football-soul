@@ -17,6 +17,8 @@ const REQUIRED_ENV = [
   'GROQ_PRICE_OUT_PER_M',
 ] as const
 
+const COOKIE = { httpOnly: true, sameSite: 'lax', secure: process.env.NODE_ENV === 'production', maxAge: 60 * 60 * 24 * 365, path: '/' } as const
+
 export async function POST(request: NextRequest) {
   const missing = REQUIRED_ENV.filter((k) => !process.env[k]?.trim())
   if (missing.length) {
@@ -48,18 +50,14 @@ export async function POST(request: NextRequest) {
       },
     )
     res = NextResponse.json(out.body, { status: out.status })
+    // Marks this browser as the owner of its latest result, so /r/<token> can tell owner from visitor.
+    if (out.body.kind === 'result' && typeof out.body.token === 'string')
+      res.cookies.set('fs_mine', out.body.token.split('.')[1], COOKIE)
   } catch (e) {
     console.error('chat route failed', e)
     res = NextResponse.json({ error: 'server_error' }, { status: 500 })
   }
   res.headers.set('Cache-Control', 'no-store')
-  if (!existing)
-    res.cookies.set('fs_device', device, {
-      httpOnly: true,
-      sameSite: 'lax',
-      secure: process.env.NODE_ENV === 'production',
-      maxAge: 60 * 60 * 24 * 365,
-      path: '/',
-    })
+  if (!existing) res.cookies.set('fs_device', device, COOKIE)
   return res
 }

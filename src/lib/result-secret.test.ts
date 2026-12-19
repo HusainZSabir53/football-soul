@@ -16,6 +16,7 @@ vi.mock('@/lib/chatHandler', () => ({
   }),
 }))
 vi.mock('@/lib/llm', () => ({ createGroqLlm: () => ({}) }))
+vi.mock('next/headers', () => ({ cookies: async () => ({ get: () => undefined }) }))
 vi.mock('@/lib/store', () => ({ PgStore: class {} }))
 
 afterEach(() => vi.unstubAllEnvs())

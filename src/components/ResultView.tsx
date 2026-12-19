@@ -38,13 +38,38 @@ function Expired() {
   )
 }
 
-export function ResultView({ result, profiles, token, photos = {} }: { result: SoulResult; profiles: Profile[]; token: string; photos?: Record<string, Photo> }) {
+// A visitor opened someone else's link: same page, about "them", with a way into the quiz.
+function FindYours({ ticket }: { ticket?: boolean }) {
+  const text = { font: '700 min(25px, 6vw)/0.95 var(--c)', letterSpacing: '0.03em', textTransform: 'uppercase', whiteSpace: 'nowrap' } as const
+  if (!ticket)
+    return (
+      <Link href="/" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: 60, marginTop: 26, padding: '0 16px', background: '#17140F', color: '#FFD23F', textDecoration: 'none', boxShadow: '4px 4px 0 #D7262E' }}>
+        <span style={text}>Find your football soul</span>
+        <span aria-hidden="true" style={{ font: '700 26px/1 var(--c)' }}>→</span>
+      </Link>
+    )
+  const notch = { position: 'absolute', left: 53, width: 20, height: 20, borderRadius: '50%', background: '#F1E9D8' } as const
+  return (
+    <Link href="/" style={{ position: 'relative', display: 'flex', height: 76, marginTop: 34, background: '#D7262E', border: '2px solid #17140F', color: '#F1E9D8', textDecoration: 'none', transform: 'rotate(1deg)' }}>
+      <span aria-hidden="true" style={{ ...notch, top: -11 }} />
+      <span aria-hidden="true" style={{ ...notch, bottom: -11 }} />
+      <span aria-hidden="true" style={{ width: 64, flex: 'none', boxSizing: 'border-box', background: '#17140F', color: '#FFD23F', borderRight: '2px dashed #F1E9D8', display: 'flex', alignItems: 'center', justifyContent: 'center', font: '700 12px/1 var(--c)', letterSpacing: '0.08em', whiteSpace: 'nowrap', writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}>ADMIT ONE</span>
+      <span style={{ flex: 1, minWidth: 0, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, padding: '0 14px' }}>
+        <span style={{ ...text, fontSize: 'min(24px, 5.4vw)' }}>Find your football soul</span>
+        <span aria-hidden="true" style={{ font: '700 26px/1 var(--c)' }}>→</span>
+      </span>
+    </Link>
+  )
+}
+
+export function ResultView({ result, profiles, token, photos = {}, mine = false }: { result: SoulResult; profiles: Profile[]; token: string; photos?: Record<string, Photo>; mine?: boolean }) {
   const picks = findPicks(result, profiles)
   if (!picks) return <Expired />
   const { player, legend, team, style } = picks
   const [first, ...rest] = team.follow.facts
   const no = kitNumber(result.soul)
   const credited = [player, legend].filter((p) => photos[p.id])
+  const your = mine ? 'Your' : 'Their'
 
   return (
     <main style={{ maxWidth: 480, margin: '0 auto', boxSizing: 'border-box', overflow: 'hidden', background: '#F1E9D8', padding: '0 20px 24px', display: 'flex', flexDirection: 'column' }}>
@@ -54,7 +79,7 @@ export function ResultView({ result, profiles, token, photos = {} }: { result: S
       </div>
       <div style={{ ...label(), display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginTop: 12, letterSpacing: '0.2em' }}>
         <span>Football Soul</span>
-        <span>Your sticker album</span>
+        <span>{your} sticker album</span>
       </div>
 
       <section className="peel" style={{ position: 'relative', margin: '14px 6px 0', padding: 7, background: 'conic-gradient(from 30deg,#FFD23F,#F1E9D8,#1F4FB8,#F1E9D8,#D7262E,#FFD23F,#F1E9D8,#1F5D3A,#F1E9D8,#FFD23F)', transform: 'rotate(-2deg)', boxShadow: '4px 4px 0 #17140F' }}>
@@ -65,7 +90,7 @@ export function ResultView({ result, profiles, token, photos = {} }: { result: S
           </div>
           <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', gap: 4, alignItems: 'flex-start', minHeight: 112 }}>
             <span style={{ font: '500 15px/1 var(--m)', background: '#17140F', color: '#FFD23F', padding: '4px 7px' }}>No. {no}</span>
-            <span style={label()}>Your football soul</span>
+            <span style={label()}>{your} football soul</span>
           </div>
           <h1 aria-label={result.soul} style={{ position: 'relative', margin: '14px 0 0', fontFamily: 'var(--d)', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '-0.005em' }}>
             {soulLines(result.soul, 300).map((l, i) => (
@@ -74,15 +99,16 @@ export function ResultView({ result, profiles, token, photos = {} }: { result: S
           </h1>
         </div>
       </section>
+      {!mine && <FindYours />}
 
       <section style={{ position: 'relative', marginTop: 30, padding: '54px 0 12px', borderTop: '3px double #17140F', borderBottom: '1px solid #17140F' }}>
         <span aria-hidden="true" style={{ position: 'absolute', left: -2, top: 4, height: 56, overflow: 'hidden', font: '900 130px/1.05 var(--d)', color: '#D7262E' }}>“</span>
         <p style={{ margin: 0, font: '500 17px/1.5 Barlow, sans-serif' }}>{result.why}</p>
-        <p style={{ margin: '10px 0 0', font: '500 11px/1 var(--m)', letterSpacing: '0.06em' }}>GAFFER, YOUR FOOTBALL-MAD MATE</p>
+        <p style={{ margin: '10px 0 0', font: '500 11px/1 var(--m)', letterSpacing: '0.06em' }}>GAFFER, {your.toUpperCase()} FOOTBALL-MAD MATE</p>
       </section>
 
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginTop: 30, paddingBottom: 4, borderBottom: '6px solid #17140F' }}>
-        <h2 style={{ margin: 0, font: '900 46px/0.9 var(--d)' }}>YOUR ALBUM</h2>
+        <h2 style={{ margin: 0, font: '900 46px/0.9 var(--d)' }}>{your.toUpperCase()} ALBUM</h2>
         <span style={{ font: '500 10px/1.2 var(--m)', letterSpacing: '0.06em', textAlign: 'right' }}>4 SLOTS<br />ALL FILLED</span>
       </div>
 
@@ -113,7 +139,7 @@ export function ResultView({ result, profiles, token, photos = {} }: { result: S
             <span style={{ position: 'absolute', top: -9, left: 8, background: '#F1E9D8', padding: '0 5px', font: '500 10px/1 var(--m)' }}>SLOT 03</span>
             <div style={{ height: '100%', boxSizing: 'border-box', background: '#FFD23F', border: '3px solid #fff', padding: '12px 10px', transform: 'rotate(2deg)', display: 'flex', flexDirection: 'column', gap: 6 }}>
               <svg aria-hidden="true" width="76" height="58" viewBox="0 0 76 58"><path d="M6 8h64v24H6z" fill="#D7262E" stroke="#17140F" strokeWidth="1.5" /><path d="M20 8v24M32 8v24M44 8v24M56 8v24" stroke="#F1E9D8" strokeWidth="4" /><path d="M12 32v14M24 32v14M36 32v14M48 32v14M60 32v14" stroke="#D7262E" strokeWidth="4" /></svg>
-              <span style={label()}>Your team</span>
+              <span style={label()}>{your} team</span>
               <span style={slotName(fitName(team.name, 115, 31))}>{team.name}</span>
               <span style={body}>{team.bio}</span>
             </div>
@@ -124,7 +150,7 @@ export function ResultView({ result, profiles, token, photos = {} }: { result: S
           <div style={{ boxSizing: 'border-box', background: '#1F5D3A', color: '#F1E9D8', border: '3px solid #fff', padding: '10px 10px 14px', transform: 'rotate(-1deg)' }}>
             <Image src={`/styles/${style.id}.svg`} alt={`${style.name} pitch diagram`} width={320} height={200} style={{ display: 'block', width: '100%', height: 'auto' }} />
             <div style={{ marginTop: 10, display: 'flex', flexDirection: 'column', gap: 4 }}>
-              <span style={label('#FFD23F')}>Your style</span>
+              <span style={label('#FFD23F')}>{your} style</span>
               <span style={slotName(fitName(style.name, 290, 40))}>{style.name}</span>
               <span style={{ ...body, lineHeight: 1.4 }}>{style.bio}</span>
             </div>
@@ -155,15 +181,17 @@ export function ResultView({ result, profiles, token, photos = {} }: { result: S
         </div>
       </div>
 
-      <ShareButton token={token} soul={result.soul} />
-      <a href={`/r/${token}/opengraph-image`} download="my-football-soul.png" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: 44, marginTop: 14, borderBottom: '2px dashed #17140F', color: '#17140F', textDecoration: 'none', font: '700 14px/1 var(--c)', letterSpacing: '0.14em', textTransform: 'uppercase' }}>
-        <span>Save card</span>
-        <span aria-hidden="true">↓</span>
-      </a>
-      <Link href="/" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: 52, marginTop: 14, borderBottom: '2px solid #17140F', color: '#17140F', textDecoration: 'none', font: '700 17px/1 var(--c)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
-        <span>Not you? Take it again</span>
-        <span aria-hidden="true">→</span>
-      </Link>
+      {mine ? (
+        <>
+          <ShareButton token={token} soul={result.soul} />
+          <Link href="/" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: 52, marginTop: 14, borderBottom: '2px solid #17140F', color: '#17140F', textDecoration: 'none', font: '700 17px/1 var(--c)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
+            <span>Not you? Take it again</span>
+            <span aria-hidden="true">→</span>
+          </Link>
+        </>
+      ) : (
+        <FindYours ticket />
+      )}
       {credited.length > 0 && (
         <p style={{ margin: '18px 0 0', font: '400 10px/1.5 var(--m)', color: '#5C5446' }}>
           Photos:{' '}

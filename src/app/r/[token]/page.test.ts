@@ -2,7 +2,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import sample from '@/lib/__fixtures__/profiles.sample.json'
 import { signResult } from '@/lib/resultToken'
 import { validateProfiles } from '@/lib/profiles'
-import { generateMetadata } from './page'
+import Page, { generateMetadata } from './page'
+
+const jar = vi.hoisted(() => new Map<string, string>())
+vi.mock('next/headers', () => ({ cookies: async () => ({ get: (k: string) => (jar.has(k) ? { name: k, value: jar.get(k) } : undefined) }) }))
 
 vi.mock('@/lib/profiles', async (orig) => ({ ...(await orig<typeof import('@/lib/profiles')>()), loadProfiles: () => validateProfiles(sample) }))
 
@@ -32,5 +35,27 @@ describe('generateMetadata', () => {
 
   it('leaves the site defaults for an unknown id', async () => {
     expect(await meta(signResult({ ...result, playerId: 'gone' }, 'scratch-secret'))).toEqual({})
+  })
+})
+
+describe('Page', () => {
+  beforeEach(() => vi.stubEnv('RESULT_SECRET', 'scratch-secret'))
+  afterEach(() => {
+    vi.unstubAllEnvs()
+    jar.clear()
+  })
+  const render = async (token: string) => (await Page({ params: Promise.resolve({ token }) } as never)) as { props: { mine: boolean } }
+
+  it('shows the owner view when fs_mine matches the token signature', async () => {
+    const token = signResult(result, 'scratch-secret')
+    jar.set('fs_mine', token.split('.')[1])
+    expect((await render(token)).props.mine).toBe(true)
+  })
+
+  it('shows the visitor view with no cookie or a cookie for another result', async () => {
+    const token = signResult(result, 'scratch-secret')
+    expect((await render(token)).props.mine).toBe(false)
+    jar.set('fs_mine', signResult({ ...result, soul: 'Another' }, 'scratch-secret').split('.')[1])
+    expect((await render(token)).props.mine).toBe(false)
   })
 })

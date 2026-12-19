@@ -173,7 +173,12 @@ export function ResultView({ result, profiles, token, photos = {}, mine = false 
         ))}
       </article>
 
-      <div style={{ position: 'relative', display: 'flex', marginTop: 26, background: '#FFD23F', border: '2px solid #17140F', transform: 'rotate(-1deg)' }}>
+      <a
+        href={`https://www.youtube.com/results?search_query=${encodeURIComponent(`${team.name} ${team.follow.classicMatch} highlights`)}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        style={{ position: 'relative', display: 'flex', marginTop: 26, background: '#FFD23F', border: '2px solid #17140F', transform: 'rotate(-1deg)', color: 'inherit', textDecoration: 'none' }}
+      >
         <span aria-hidden="true" style={{ position: 'absolute', left: 41, top: -11, width: 20, height: 20, borderRadius: '50%', background: '#F1E9D8' }} />
         <span aria-hidden="true" style={{ position: 'absolute', left: 41, bottom: -11, width: 20, height: 20, borderRadius: '50%', background: '#F1E9D8' }} />
         <span aria-hidden="true" style={{ width: 52, flex: 'none', boxSizing: 'border-box', background: '#17140F', borderRight: '2px dashed #F1E9D8', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -183,7 +188,7 @@ export function ResultView({ result, profiles, token, photos = {}, mine = false 
           <span style={{ ...label(), fontSize: 13, letterSpacing: '0.18em' }}>Watch this first</span>
           <span style={{ font: '500 15px/1.35 Barlow, sans-serif' }}>{team.follow.classicMatch}</span>
         </div>
-      </div>
+      </a>
 
       {mine ? (
         <>

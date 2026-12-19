@@ -93,6 +93,16 @@ describe('ResultView', () => {
     expect(screen.getByRole('link', { name: /Sample Winger/ })).toHaveAttribute('href', 'https://commons.wikimedia.org/wiki/File:A.jpg')
   })
 
+  it('links Watch this first to a YouTube search for the team and its classic match', () => {
+    render(<ResultView result={result} profiles={profiles} token="tok" />)
+    const team = profiles.find((p) => p.id === result.teamId)!
+    const link = screen.getByRole('link', { name: /Watch this first/ })
+    const url = new URL(link.getAttribute('href')!)
+    expect(url.origin + url.pathname).toBe('https://www.youtube.com/results')
+    expect(url.searchParams.get('search_query')).toBe(`${team.name} ${team.follow!.classicMatch} highlights`)
+    expect(link).toHaveAttribute('target', '_blank')
+  })
+
   it('shows no photo credits when there are no photos', () => {
     render(<ResultView result={result} profiles={profiles} token="tok" />)
     expect(screen.queryByText(/Images:/)).toBeNull()

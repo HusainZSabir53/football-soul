@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { LlmBusyError, LlmFormatError, type ChatMsg, type Llm } from './llm'
+import { LlmBusyError, LlmDailyQuotaError, LlmFormatError, type ChatMsg, type Llm } from './llm'
 import { pickResult } from './pick'
 import type { Kind, Profile } from './profiles'
 import type { Shortlist } from './shortlist'
@@ -100,6 +100,12 @@ describe('pickResult', () => {
     const { result } = await pickResult(history, READ, list, llm)
     expect(result.soul).toBe('The Wildcard')
     expect(result.why).toBe(READ)
+  })
+
+  it('falls back when every model runs out of quota during the pick', async () => {
+    const { llm } = fakeLlm([new LlmDailyQuotaError()])
+    const { result } = await pickResult(history, READ, list, llm)
+    expect(result).toMatchObject({ soul: 'The Wildcard', playerId: 'player-1', why: READ })
   })
 
   it('cuts a long fallback read to 280 characters', async () => {

@@ -2,6 +2,7 @@ import { checkRequest, recordUsage } from './limits'
 import { LlmBusyError, LlmDailyQuotaError, LlmFormatError, type ChatMsg, type Llm, type Usage } from './llm'
 import { MAX_MESSAGE_CHARS, answersOnly, nextTurn } from './interview'
 import { pickResult } from './pick'
+import { scriptedStep } from './scripted'
 import type { Profile } from './profiles'
 import { signResult } from './resultToken'
 import { SHORTLIST_SIZES, shortlist } from './shortlist'
@@ -44,6 +45,14 @@ function parseHistory(body: unknown): ChatMsg[] | null {
   return clean
 }
 
+// With no AI left, the quick-fire script keeps the chat going.
+function scripted(history: ChatMsg[], deps: ChatDeps): ChatReply {
+  const step = scriptedStep(history, deps.profiles)
+  if (step.kind === 'result') return reply(200, { kind: 'result', token: signResult(step.result, deps.secret) })
+  const { text, choices, trait } = step.turn
+  return reply(200, { kind: 'ask', text, choices, trait, scripted: true })
+}
+
 export async function handleChat(
   body: unknown,
   ids: { device: string; ip: string },
@@ -56,7 +65,7 @@ export async function handleChat(
 
   const now = deps.now ?? (() => new Date())
   const verdict = await checkRequest(deps.store, ids, now(), deps.secret)
-  if (verdict === 'budget') return reply(503, { error: 'budget' })
+  if (verdict === 'budget') return scripted(history, deps)
   if (verdict !== 'ok') return reply(429, { error: verdict })
 
   // Every paid call is counted as it happens, including ones that end in an error.
@@ -87,7 +96,7 @@ export async function handleChat(
     return reply(200, { kind: 'result', token: signResult(result, deps.secret) })
   } catch (e) {
     if (e instanceof LlmBusyError) return reply(429, { error: 'busy' })
-    if (e instanceof LlmDailyQuotaError) return reply(503, { error: 'daily_quota' })
+    if (e instanceof LlmDailyQuotaError) return scripted(history, deps)
     if (e instanceof LlmFormatError) return reply(502, { error: 'confused' })
     throw e
   }

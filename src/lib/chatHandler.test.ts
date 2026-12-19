@@ -186,11 +186,12 @@ describe('handleChat', () => {
     ])
   })
 
-  it('returns 503 budget when the cap is reached, without calling the model', async () => {
+  it('switches to the quick-fire script when the budget is spent, without calling the model', async () => {
     await store.addSpend('2026-12', 25)
     const { llm, calls } = fakeLlm()
     const res = await handleChat({ history: [] }, ids, deps(llm))
-    expect(res).toEqual({ status: 503, body: { error: 'budget' } })
+    expect(res.status).toBe(200)
+    expect(res.body).toMatchObject({ kind: 'ask', scripted: true, trait: 'talent_grind' })
     expect(calls).toHaveLength(0)
   })
 
@@ -219,12 +220,27 @@ describe('handleChat', () => {
     })
   })
 
-  it('returns 503 daily_quota when the model quota for the day is spent', async () => {
+  it('switches to the quick-fire script when every model is spent for the day', async () => {
     const { llm } = fakeLlm({ error: new LlmDailyQuotaError() })
-    expect(await handleChat({ history: [] }, ids, deps(llm))).toEqual({
-      status: 503,
-      body: { error: 'daily_quota' },
-    })
+    const res = await handleChat({ history: [msg('ai', 'Q?'), msg('user', 'yes')] }, ids, deps(llm))
+    expect(res.status).toBe(200)
+    expect(res.body).toMatchObject({ kind: 'ask', scripted: true })
+  })
+
+  it('finishes a quick-fire chat with a signed result', async () => {
+    const { llm } = fakeLlm({ error: new LlmDailyQuotaError() })
+    const history: ChatMsg[] = []
+    for (let i = 0; i < 9; i++) {
+      const res = await handleChat({ history }, { ...ids, device: `d${i}` }, deps(llm))
+      const body = res.body as { kind: string; text: string; choices: string[]; token: string }
+      if (body.kind === 'result') {
+        expect(verifyResult(body.token, SECRET)).toMatchObject({ soul: expect.stringMatching(/^The /) })
+        expect(i).toBe(8)
+        return
+      }
+      history.push({ role: 'ai', text: body.text }, { role: 'user', text: body.choices[0] })
+    }
+    throw new Error('no result after 8 answers')
   })
 
   it('returns 502 confused when the model keeps returning bad tool calls', async () => {

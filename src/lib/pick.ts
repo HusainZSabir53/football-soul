@@ -1,18 +1,18 @@
 import { MIN_RETRY_MS } from './interview'
-import { LlmBusyError, LlmFormatError, type ChatMsg, type Llm, type Usage } from './llm'
+import { LlmBusyError, LlmDailyQuotaError, LlmFormatError, type ChatMsg, type Llm, type Usage } from './llm'
 import { GIVE_RESULT_TOOL, pickSystemPrompt } from './prompts'
 import type { Shortlist } from './shortlist'
 import type { SoulResult } from './resultToken'
 
 const SOUL_MAX = 40
-const WHY_MAX = 280
+export const WHY_MAX = 280
 
 const isText = (v: unknown): v is string => typeof v === 'string' && v.trim() !== ''
 
 const SENTENCE_MIN = 80
 
 // Counts code points, not UTF-16 units, so emoji are never split.
-function cutAtWord(text: string, max: number): string {
+export function cutAtWord(text: string, max: number): string {
   const chars = Array.from(text)
   if (chars.length <= max) return text
   const probe = chars.slice(0, max + 1).join('')
@@ -72,6 +72,7 @@ export async function pickResult(
     } catch (e) {
       // Scoring is done, so a pick that runs out of time gets the fallback, not an error.
       if (e instanceof LlmBusyError && left() < MIN_RETRY_MS) break
+      if (e instanceof LlmDailyQuotaError) break
       if (!(e instanceof LlmFormatError)) throw e
     }
   }

@@ -11,7 +11,7 @@ export const MAX_MESSAGE_CHARS = 500
 export const MAX_REASKS = 3
 
 const reasks = (history: ChatMsg[]) => history.filter((m) => m.role === 'ai' && m.reask).length
-const asks = (history: ChatMsg[]) => history.filter((m) => m.role === 'ai' && !m.reask)
+export const asks = (history: ChatMsg[]) => history.filter((m) => m.role === 'ai' && !m.reask)
 export const answerCount = (history: ChatMsg[]) => history.filter((m) => m.role === 'user').length - reasks(history)
 
 // The chat without off-topic messages and the re-asks they caused, so the pick only quotes real answers.

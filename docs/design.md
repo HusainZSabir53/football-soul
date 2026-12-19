@@ -47,6 +47,8 @@ Then the free model's limits (8,000 tokens a minute) ruled out sending the whole
 
 Low temperature throughout. The full chat is sent each turn.
 
+**Quick-fire fallback.** When every model's daily quota or the monthly budget is spent, code takes over with no AI (`src/lib/scripted.ts`): a fixed tap-only question for each trait the chat hasn't covered yet, then a result scored from the taps. The soul name is built from the two strongest traits, and the reason quotes two of the person's answers. The text box and mic are hidden in this mode.
+
 ## Experience (mobile first)
 - Opens straight into the chat. Short AI messages, tap choices, and a box to type in your own words.
 - Result screen: soul name, player, legend twin, team, style, and why. A "start following" block with three things to know and a classic game to watch. A share button.

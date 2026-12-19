@@ -6,7 +6,7 @@ import { GoalBurst, MatchReport } from './MatchReport'
 import { Notice } from './Notice'
 import { MicButton } from './MicButton'
 
-type Msg = { role: 'ai' | 'user'; text: string; trait?: string; reask?: true }
+type Msg = { role: 'ai' | 'user'; text: string; trait?: string; reask?: true; scripted?: true }
 type Saved = { history: Msg[]; choices: string[] }
 
 const MAX_CHARS = 500
@@ -96,7 +96,7 @@ export function Chat({ onExit }: { onExit?: () => void }) {
       if (res.ok && data.kind === 'ask' && Array.isArray(data.choices)) {
         autoRetried.current = false
         const ai: Msg = { role: 'ai', text: data.text, trait: data.trait }
-        const asked: Msg[] = [...next, data.reask === true ? { ...ai, reask: true } : ai]
+        const asked: Msg[] = [...next, data.reask === true ? { ...ai, reask: true } : data.scripted === true ? { ...ai, scripted: true } : ai]
         setHistory(asked)
         setChoices(data.choices)
         saveChat({ history: asked, choices: data.choices })
@@ -174,6 +174,8 @@ export function Chat({ onExit }: { onExit?: () => void }) {
   }, [history, pending])
 
   // A message Gaffer had to ask again after doesn't count as an answer.
+  // Quick-fire questions come from a script that only understands the tap answers.
+  const quick = history.at(-1)?.scripted === true
   const answered = history.filter((m) => m.role === 'user').length - history.filter((m) => m.reask).length
   const mayEnd = pending && !done && answered >= REPORT_AFTER
   useEffect(() => {
@@ -338,7 +340,7 @@ export function Chat({ onExit }: { onExit?: () => void }) {
             <span style={{ flex: 1, display: 'flex', alignItems: 'center', padding: '8px 12px' }}>{label}</span>
           </button>
         ))}
-        <form onSubmit={onSubmit} style={{ display: 'flex', alignItems: 'flex-end', gap: 8, marginTop: 2 }}>
+        {!quick && <form onSubmit={onSubmit} style={{ display: 'flex', alignItems: 'flex-end', gap: 8, marginTop: 2 }}>
           <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column' }}>
             <label htmlFor="own-words" style={{ font: '700 11px/1 var(--c)', letterSpacing: '0.16em', textTransform: 'uppercase' }}>
               Or write it in, in your own words
@@ -371,7 +373,7 @@ export function Chat({ onExit }: { onExit?: () => void }) {
               <path d="M4 12h15M13 5l7 7-7 7" />
             </svg>
           </button>
-        </form>
+        </form>}
         <Notice />
       </div>
       </div>

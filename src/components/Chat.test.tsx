@@ -62,6 +62,15 @@ describe('Chat', () => {
     expect(screen.getByText('1 answered')).toBeInTheDocument()
   })
 
+  it('hides typing and the mic in the quick-fire round, so only the choices remain', async () => {
+    fetchMock.mockReturnValueOnce(json({ ...ask('Quick Q1', ['Yes', 'No']), scripted: true }))
+    render(<Chat />)
+    await screen.findByText('Quick Q1')
+    expect(screen.queryByLabelText(/own words/i)).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Send' })).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /Yes/ })).toBeInTheDocument()
+  })
+
   it('sends typed words as a user message', async () => {
     fetchMock
       .mockReturnValueOnce(json(ask('Q1', ['A', 'B'])))

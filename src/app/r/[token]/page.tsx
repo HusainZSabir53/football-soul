@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 import { ResultView } from "@/components/ResultView";
+import crests from "@/data/crests.json";
 import photos from "@/data/photos.json";
 import { resultSecret } from "@/lib/env";
 import { findPicks } from "@/lib/picks";
@@ -32,5 +33,5 @@ export default async function Page({ params }: PageProps<"/r/[token]">) {
   if (!result) notFound();
   // /api/chat sets fs_mine to the signature of this browser's latest result.
   const mine = (await cookies()).get("fs_mine")?.value === token.split(".")[1];
-  return <ResultView result={result} profiles={loadProfiles()} token={token} photos={photos} mine={mine} />;
+  return <ResultView result={result} profiles={loadProfiles()} token={token} photos={{ ...photos, ...crests }} mine={mine} />;
 }

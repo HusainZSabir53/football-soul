@@ -68,7 +68,7 @@ export function ResultView({ result, profiles, token, photos = {}, mine = false 
   const { player, legend, team, style } = picks
   const [first, ...rest] = team.follow.facts
   const no = kitNumber(result.soul)
-  const credited = [player, legend].filter((p) => photos[p.id])
+  const credited = [player, legend, team].filter((p) => photos[p.id])
   const your = mine ? 'Your' : 'Their'
 
   return (
@@ -138,7 +138,11 @@ export function ResultView({ result, profiles, token, photos = {}, mine = false 
           <div style={{ position: 'relative', border: '2px dashed #17140F', padding: 8 }}>
             <span style={{ position: 'absolute', top: -9, left: 8, background: '#F1E9D8', padding: '0 5px', font: '500 10px/1 var(--m)' }}>SLOT 03</span>
             <div style={{ height: '100%', boxSizing: 'border-box', background: '#FFD23F', border: '3px solid #fff', padding: '12px 10px', transform: 'rotate(2deg)', display: 'flex', flexDirection: 'column', gap: 6 }}>
-              <svg aria-hidden="true" width="76" height="58" viewBox="0 0 76 58"><path d="M6 8h64v24H6z" fill="#D7262E" stroke="#17140F" strokeWidth="1.5" /><path d="M20 8v24M32 8v24M44 8v24M56 8v24" stroke="#F1E9D8" strokeWidth="4" /><path d="M12 32v14M24 32v14M36 32v14M48 32v14M60 32v14" stroke="#D7262E" strokeWidth="4" /></svg>
+              {photos[team.id] ? (
+                <Image src={photos[team.id].file} alt={`${team.name} crest`} width={64} height={64} unoptimized style={{ display: 'block', objectFit: 'contain' }} />
+              ) : (
+                <svg aria-hidden="true" width="76" height="58" viewBox="0 0 76 58"><path d="M6 8h64v24H6z" fill="#D7262E" stroke="#17140F" strokeWidth="1.5" /><path d="M20 8v24M32 8v24M44 8v24M56 8v24" stroke="#F1E9D8" strokeWidth="4" /><path d="M12 32v14M24 32v14M36 32v14M48 32v14M60 32v14" stroke="#D7262E" strokeWidth="4" /></svg>
+              )}
               <span style={label()}>{your} team</span>
               <span style={slotName(fitName(team.name, 115, 31))}>{team.name}</span>
               <span style={body}>{team.bio}</span>
@@ -194,17 +198,18 @@ export function ResultView({ result, profiles, token, photos = {}, mine = false 
       )}
       {credited.length > 0 && (
         <p style={{ margin: '18px 0 0', font: '400 10px/1.5 var(--m)', color: '#5C5446' }}>
-          Photos:{' '}
+          Images:{' '}
           {credited.map((p, i) => {
             const c = photos[p.id]
             return (
               <span key={p.id}>
                 {i > 0 && '; '}
-                <a href={c.source} style={{ color: 'inherit' }}>{p.name}</a> by {c.author}, <a href={c.licenceUrl} style={{ color: 'inherit' }}>{c.licence}</a>
+                <a href={c.source} style={{ color: 'inherit' }}>{p.name}</a> by {c.author}, {c.licenceUrl ? <a href={c.licenceUrl} style={{ color: 'inherit' }}>{c.licence}</a> : c.licence}
               </span>
             )
           })}
           , via Wikimedia Commons.
+          {photos[team.id] && ' Club crests are trademarks of their clubs; Football Soul is not linked to any club.'}
         </p>
       )}
     </main>

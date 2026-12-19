@@ -95,6 +95,17 @@ describe('ResultView', () => {
 
   it('shows no photo credits when there are no photos', () => {
     render(<ResultView result={result} profiles={profiles} token="tok" />)
-    expect(screen.queryByText(/Photos:/)).toBeNull()
+    expect(screen.queryByText(/Images:/)).toBeNull()
+  })
+
+  it('shows a credited crest for the team, with the trademark note', () => {
+    const teamId = result.teamId
+    const photos = {
+      [teamId]: { file: `/crests/${teamId}.png`, author: 'Club', licence: 'Public domain', licenceUrl: '', source: 'https://commons.wikimedia.org/wiki/File:C.svg' },
+    }
+    render(<ResultView result={result} profiles={profiles} token="tok" photos={photos} />)
+    const team = profiles.find((p) => p.id === teamId)!
+    expect(screen.getByAltText(`${team.name} crest`)).toHaveAttribute('src', `/crests/${teamId}.png`)
+    expect(screen.getByText(/Club crests are trademarks of their clubs/)).toBeInTheDocument()
   })
 })

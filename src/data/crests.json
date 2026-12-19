@@ -1,0 +1,100 @@
+{
+  "juventus": {
+    "file": "/crests/juventus.webp",
+    "author": "Interbrand / Juventus FC",
+    "licence": "Public domain",
+    "licenceUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Juventus_FC_-_logo_black_(Italy,_2020).svg"
+  },
+  "ac-milan": {
+    "file": "/crests/ac-milan.webp",
+    "author": "A.C. Milan",
+    "licence": "Public domain",
+    "licenceUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Logo_of_AC_Milan.svg"
+  },
+  "inter": {
+    "file": "/crests/inter.webp",
+    "author": "FC Internazionale Milano / Bureau Borsche",
+    "licence": "Public domain",
+    "licenceUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:FC_Internazionale_Milano_2021.svg"
+  },
+  "napoli": {
+    "file": "/crests/napoli.webp",
+    "author": "SSC Napoli S.p.A.",
+    "licence": "Public domain",
+    "licenceUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:SSC_Napoli_2024_(deep_blue_navy).svg"
+  },
+  "atalanta": {
+    "file": "/crests/atalanta.webp",
+    "author": "Atalanta BC",
+    "licence": "Public domain",
+    "licenceUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Atalanta_BC.png"
+  },
+  "bayern-munich": {
+    "file": "/crests/bayern-munich.webp",
+    "author": "FC Bayern Munich",
+    "licence": "Public domain",
+    "licenceUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:FC_Bayern_M%C3%BCnchen_logo_(2024).svg"
+  },
+  "borussia-dortmund": {
+    "file": "/crests/borussia-dortmund.webp",
+    "author": "Lispir",
+    "licence": "Public domain",
+    "licenceUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Borussia_Dortmund_logo.svg"
+  },
+  "marseille": {
+    "file": "/crests/marseille.webp",
+    "author": "Olympique de Marseille",
+    "licence": "Public domain",
+    "licenceUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Olympique_de_Marseille_2026_logo.svg"
+  },
+  "boca-juniors": {
+    "file": "/crests/boca-juniors.webp",
+    "author": "Estudio Shakespear",
+    "licence": "Public domain",
+    "licenceUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Boca_Juniors_logo18.svg"
+  },
+  "river-plate": {
+    "file": "/crests/river-plate.webp",
+    "author": "Club Atlético River Plate",
+    "licence": "Public domain",
+    "licenceUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Club_Atl%C3%A9tico_River_Plate_logo.svg"
+  },
+  "galatasaray": {
+    "file": "/crests/galatasaray.webp",
+    "author": "Ayet Emin",
+    "licence": "Public domain",
+    "licenceUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Galatasaray_Sports_Club_Logo.svg"
+  },
+  "brazil": {
+    "file": "/crests/brazil.webp",
+    "author": "Confederação Brasileira de Futebol",
+    "licence": "Public domain",
+    "licenceUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Brazilian_Football_Confederation_logo.svg"
+  },
+  "england": {
+    "file": "/crests/england.webp",
+    "author": "Sangjinhwa / America06",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Arms_of_The_Football_Association_(include_star).svg"
+  },
+  "italy": {
+    "file": "/crests/italy.webp",
+    "author": "Independent Ideas for Federazione Italiana Giuoco Calcio",
+    "licence": "Public domain",
+    "licenceUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Logo_Italy_National_Football_Team_-_2023.svg"
+  }
+}

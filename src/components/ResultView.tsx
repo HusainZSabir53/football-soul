@@ -10,6 +10,14 @@ const label = (color?: string) => ({ font: '700 12px/1 var(--c)', letterSpacing:
 const slotName = (size: number) => ({ font: `900 ${size}px/0.95 var(--d)`, textTransform: 'uppercase', overflowWrap: 'anywhere' }) as const
 const body = { font: '500 14px/1.35 Barlow, sans-serif' } as const
 
+export type Photo = { file: string; author: string; licence: string; licenceUrl: string; source: string }
+
+function Face({ photo, name, width }: { photo: Photo; name: string; width: number }) {
+  return (
+    <Image src={photo.file} alt={name} width={width} height={Math.round(width * 1.25)} unoptimized style={{ display: 'block', flex: 'none', objectFit: 'cover', border: '3px solid #fff', boxShadow: '2px 2px 0 #17140F' }} />
+  )
+}
+
 function Slot({ n, children }: { n: number; children: React.ReactNode }) {
   return (
     <div style={{ position: 'relative', border: '2px dashed #17140F', padding: 9 }}>
@@ -22,7 +30,7 @@ function Slot({ n, children }: { n: number; children: React.ReactNode }) {
 function Expired() {
   return (
     <main style={{ maxWidth: 480, margin: '0 auto', minHeight: '100dvh', boxSizing: 'border-box', background: '#F1E9D8', padding: '60px 20px', display: 'flex', flexDirection: 'column', gap: 18 }}>
-      <h1 style={{ margin: 0, font: '900 46px/0.9 var(--d)', textTransform: 'uppercase' }}>This result has expired.</h1>
+      <h1 style={{ margin: 0, font: '900 46px/0.9 var(--d)', textTransform: 'uppercase' }}>This result&apos;s picks have changed.</h1>
       <Link href="/" style={{ ...label(), fontSize: 20, color: '#17140F', borderBottom: '2px solid #17140F', alignSelf: 'flex-start', paddingBottom: 4 }}>
         Find your own football soul
       </Link>
@@ -30,12 +38,13 @@ function Expired() {
   )
 }
 
-export function ResultView({ result, profiles, token }: { result: SoulResult; profiles: Profile[]; token: string }) {
+export function ResultView({ result, profiles, token, photos = {} }: { result: SoulResult; profiles: Profile[]; token: string; photos?: Record<string, Photo> }) {
   const picks = findPicks(result, profiles)
   if (!picks) return <Expired />
   const { player, legend, team, style } = picks
   const [first, ...rest] = team.follow.facts
   const no = kitNumber(result.soul)
+  const credited = [player, legend].filter((p) => photos[p.id])
 
   return (
     <main style={{ maxWidth: 480, margin: '0 auto', boxSizing: 'border-box', overflow: 'hidden', background: '#F1E9D8', padding: '0 20px 24px', display: 'flex', flexDirection: 'column' }}>
@@ -80,7 +89,7 @@ export function ResultView({ result, profiles, token }: { result: SoulResult; pr
       <div style={{ marginTop: 22, display: 'flex', flexDirection: 'column', gap: 22 }}>
         <Slot n={1}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12, boxSizing: 'border-box', background: '#FBF7EC', border: '3px solid #fff', padding: 12, transform: 'rotate(1.5deg)' }}>
-            <Shirt size={88} fill="#D7262E" text={player.name[0]} textFill="#F1E9D8" />
+            {photos[player.id] ? <Face photo={photos[player.id]} name={player.name} width={88} /> : <Shirt size={88} fill="#D7262E" text={player.name[0]} textFill="#F1E9D8" />}
             <div style={{ minWidth: 0, display: 'flex', flexDirection: 'column', gap: 3 }}>
               <span style={label()}>Follow this player</span>
               <span style={slotName(fitName(player.name, 170, 33))}>{player.name}</span>
@@ -94,7 +103,7 @@ export function ResultView({ result, profiles, token }: { result: SoulResult; pr
           <div style={{ position: 'relative', border: '2px dashed #17140F', padding: 8 }}>
             <span style={{ position: 'absolute', top: -9, left: 8, background: '#F1E9D8', padding: '0 5px', font: '500 10px/1 var(--m)' }}>SLOT 02</span>
             <div style={{ height: '100%', boxSizing: 'border-box', background: '#1F4FB8', color: '#F1E9D8', border: '3px solid #fff', padding: '12px 10px', transform: 'rotate(-2deg)', display: 'flex', flexDirection: 'column', gap: 6 }}>
-              <Shirt size={58} fill="#D7262E" text={legend.name[0]} textFill="#F1E9D8" />
+              {photos[legend.id] ? <Face photo={photos[legend.id]} name={legend.name} width={72} /> : <Shirt size={58} fill="#D7262E" text={legend.name[0]} textFill="#F1E9D8" />}
               <span style={label('#FFD23F')}>Legend twin</span>
               <span style={slotName(fitName(legend.name, 115, 31))}>{legend.name}</span>
               <span style={body}>{legend.bio}</span>
@@ -155,6 +164,21 @@ export function ResultView({ result, profiles, token }: { result: SoulResult; pr
         <span>Not you? Take it again</span>
         <span aria-hidden="true">→</span>
       </Link>
+      {credited.length > 0 && (
+        <p style={{ margin: '18px 0 0', font: '400 10px/1.5 var(--m)', color: '#5C5446' }}>
+          Photos:{' '}
+          {credited.map((p, i) => {
+            const c = photos[p.id]
+            return (
+              <span key={p.id}>
+                {i > 0 && '; '}
+                <a href={c.source} style={{ color: 'inherit' }}>{p.name}</a> by {c.author}, <a href={c.licenceUrl} style={{ color: 'inherit' }}>{c.licence}</a>
+              </span>
+            )
+          })}
+          , via Wikimedia Commons.
+        </p>
+      )}
     </main>
   )
 }

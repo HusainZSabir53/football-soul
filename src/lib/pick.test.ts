@@ -86,7 +86,7 @@ describe('pickResult', () => {
     const { result } = await pickResult(history, READ, list, llm)
     expect(calls).toHaveLength(2)
     expect(result).toEqual({
-      soul: 'Your Football Soul',
+      soul: 'The Wildcard',
       playerId: 'player-1',
       legendId: 'legend-1',
       teamId: 'team-1',
@@ -98,7 +98,7 @@ describe('pickResult', () => {
   it('falls back when the llm throws LlmFormatError twice', async () => {
     const { llm } = fakeLlm([new LlmFormatError(), new LlmFormatError()])
     const { result } = await pickResult(history, READ, list, llm)
-    expect(result.soul).toBe('Your Football Soul')
+    expect(result.soul).toBe('The Wildcard')
     expect(result.why).toBe(READ)
   })
 

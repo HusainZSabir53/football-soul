@@ -66,7 +66,7 @@ describe('Chat', () => {
     fireEvent.click(choice)
     fireEvent.click(choice)
     expect(fetchMock).toHaveBeenCalledTimes(2)
-    expect(screen.getByRole('button', { name: /Stay calm/ })).toBeDisabled()
+    expect(screen.queryByRole('button', { name: /Stay calm/ })).toBeNull()
     expect(screen.getByRole('button', { name: 'Send' })).toBeDisabled()
     resolve(new Response(JSON.stringify(ask('Q2', ['A', 'B']))))
     await screen.findByText('Q2')
@@ -251,5 +251,38 @@ describe('Chat', () => {
     fetchMock.mockReturnValueOnce(json({ error: 'confused' }, 502))
     render(<Chat />)
     expect(await screen.findByRole('button', { name: /try again/i })).toHaveStyle({ height: '44px' })
+  })
+
+  it('hides the old choices as soon as an answer is sent, and keeps a half-typed draft', async () => {
+    fetchMock
+      .mockReturnValueOnce(json(ask('Q1', ['All in', 'Stay calm'])))
+      .mockReturnValueOnce(new Promise(() => {}))
+    render(<Chat />)
+    fireEvent.change(await screen.findByPlaceholderText(/type here/i), { target: { value: 'half typed' } })
+    fireEvent.click(screen.getByRole('button', { name: /Stay calm/ }))
+    expect(screen.queryByRole('button', { name: /All in/ })).toBeNull()
+    expect(screen.getByPlaceholderText(/type here/i)).toHaveValue('half typed')
+  })
+
+  it('disables Start over once the result is on its way', async () => {
+    fetchMock
+      .mockReturnValueOnce(json(ask('Q1', ['All in', 'Stay calm'])))
+      .mockReturnValueOnce(json({ kind: 'result', token: 'abc.def' }))
+    render(<Chat />)
+    fireEvent.click(await screen.findByRole('button', { name: /All in/ }))
+    await waitFor(() => expect(push).toHaveBeenCalledWith('/r/abc.def'))
+    expect(screen.getByRole('button', { name: /start over/i })).toBeDisabled()
+  })
+
+  it('treats a question without choices as an error instead of crashing', async () => {
+    fetchMock.mockReturnValueOnce(json({ kind: 'ask', text: 'Q1' }))
+    render(<Chat />)
+    expect(await screen.findByText(/Something went wrong/)).toBeInTheDocument()
+  })
+
+  it('announces new messages to screen readers', async () => {
+    fetchMock.mockReturnValueOnce(json(ask('Q1', ['All in', 'Stay calm'])))
+    render(<Chat />)
+    expect(await screen.findByRole('log')).toHaveTextContent('Q1')
   })
 })

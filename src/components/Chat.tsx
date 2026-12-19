@@ -58,11 +58,12 @@ export function Chat({ onExit }: { onExit?: () => void }) {
       })
       const data = await res.json().catch(() => ({}))
       if (stale()) return
-      if (res.ok && data.kind === 'ask') {
+      if (res.ok && data.kind === 'ask' && Array.isArray(data.choices)) {
         autoRetried.current = false
         setHistory([...next, { role: 'ai', text: data.text, trait: data.trait }])
         setChoices(data.choices)
       } else if (res.ok && data.kind === 'result') {
+        setChoices([])
         setDone(true)
         router.push(`/r/${data.token}`)
         return
@@ -114,16 +115,17 @@ export function Chat({ onExit }: { onExit?: () => void }) {
     busy.current = false
     void turn([])
   }
-  const send = (text: string) => {
+  const send = (text: string, typed = false) => {
     const t = text.trim()
     if (!t || busy.current) return
-    setDraft('')
+    if (typed) setDraft('')
+    setChoices([])
     autoRetried.current = false
     void turn([...history, { role: 'user', text: t }])
   }
   const onSubmit = (e: FormEvent) => {
     e.preventDefault()
-    send(draft)
+    send(draft, true)
   }
 
   const answered = history.filter((m) => m.role === 'user').length
@@ -152,7 +154,8 @@ export function Chat({ onExit }: { onExit?: () => void }) {
           <button
             type="button"
             onClick={restart}
-            style={{ height: 44, padding: '0 12px', border: '1.5px solid #F1E9D8', background: 'transparent', color: '#F1E9D8', font: '700 12px/1 var(--c)', letterSpacing: '0.14em', textTransform: 'uppercase' }}
+            disabled={done}
+            style={{ opacity: done ? 0.5 : 1, height: 44, padding: '0 12px', border: '1.5px solid #F1E9D8', background: 'transparent', color: '#F1E9D8', font: '700 12px/1 var(--c)', letterSpacing: '0.14em', textTransform: 'uppercase' }}
           >
             Start over
           </button>
@@ -185,7 +188,7 @@ export function Chat({ onExit }: { onExit?: () => void }) {
       <div
         style={{ flex: 1, minHeight: 0, overflowY: 'auto', display: 'flex', flexDirection: 'column-reverse', padding: '18px 16px 12px', backgroundImage: 'repeating-linear-gradient(180deg, transparent 0, transparent 27px, #17140F18 27px, #17140F18 28px)' }}
       >
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+        <div role="log" aria-live="polite" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           {history.map((m, i) =>
             m.role === 'ai' ? (
               <div key={i} className="pop" style={{ alignSelf: 'flex-start', position: 'relative', maxWidth: '86%', boxSizing: 'border-box', background: '#FBF7EC', border: '1.5px solid #17140F', padding: '16px 14px 12px', font: '500 15px/1.45 Barlow, sans-serif', transform: 'rotate(-0.6deg)', boxShadow: '3px 3px 0 #17140F', marginTop: 8 }}>

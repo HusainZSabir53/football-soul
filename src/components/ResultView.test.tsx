@@ -51,10 +51,27 @@ describe('ResultView', () => {
     expect(screen.getByRole('link', { name: /Save card/i })).toHaveAttribute('href', '/r/tok/opengraph-image')
   })
 
-  it.each(['playerId', 'legendId', 'teamId', 'styleId'] as const)('shows the expired message when %s is gone', (field) => {
+  it.each(['playerId', 'legendId', 'teamId', 'styleId'] as const)('shows the picks-changed message when %s is gone', (field) => {
     render(<ResultView result={{ ...result, [field]: 'removed' }} profiles={profiles} token="tok" />)
-    expect(screen.getByText(/This result has expired\./)).toBeInTheDocument()
+    expect(screen.getByText(/This result's picks have changed\./)).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /Find your own football soul/ })).toHaveAttribute('href', '/')
     expect(screen.queryByText('The Joyful Rebel')).toBeNull()
+  })
+
+  it('shows a credited photo for the player and legend when there is one, and the shirt otherwise', () => {
+    const photos = {
+      'player-a': { file: '/people/player-a.webp', author: 'Jane Snapper', licence: 'CC BY-SA 4.0', licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0', source: 'https://commons.wikimedia.org/wiki/File:A.jpg' },
+    }
+    render(<ResultView result={result} profiles={profiles} token="tok" photos={photos} />)
+    expect(screen.getByAltText('Sample Winger')).toHaveAttribute('src', expect.stringContaining('player-a.webp'))
+    expect(screen.queryByAltText('Sample Legend One')).toBeNull()
+    expect(screen.getByText(/Jane Snapper/)).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'CC BY-SA 4.0' })).toHaveAttribute('href', 'https://creativecommons.org/licenses/by-sa/4.0')
+    expect(screen.getByRole('link', { name: /Sample Winger/ })).toHaveAttribute('href', 'https://commons.wikimedia.org/wiki/File:A.jpg')
+  })
+
+  it('shows no photo credits when there are no photos', () => {
+    render(<ResultView result={result} profiles={profiles} token="tok" />)
+    expect(screen.queryByText(/Photos:/)).toBeNull()
   })
 })

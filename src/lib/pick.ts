@@ -72,7 +72,7 @@ export async function pickResult(
     throw new LlmFormatError('No profiles to fall back on')
   return {
     result: {
-      soul: 'Your Football Soul',
+      soul: 'The Wildcard',
       playerId: list.player[0].id,
       legendId: list.legend[0].id,
       teamId: list.team[0].id,

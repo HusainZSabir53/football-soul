@@ -6,7 +6,7 @@ import { GoalBurst, MatchReport } from './MatchReport'
 import { Notice } from './Notice'
 import { MicButton } from './MicButton'
 
-type Msg = { role: 'ai' | 'user'; text: string; trait?: string }
+type Msg = { role: 'ai' | 'user'; text: string; trait?: string; reask?: true }
 type Saved = { history: Msg[]; choices: string[] }
 
 const MAX_CHARS = 500
@@ -95,7 +95,8 @@ export function Chat({ onExit }: { onExit?: () => void }) {
       if (stale()) return
       if (res.ok && data.kind === 'ask' && Array.isArray(data.choices)) {
         autoRetried.current = false
-        const asked: Msg[] = [...next, { role: 'ai', text: data.text, trait: data.trait }]
+        const ai: Msg = { role: 'ai', text: data.text, trait: data.trait }
+        const asked: Msg[] = [...next, data.reask === true ? { ...ai, reask: true } : ai]
         setHistory(asked)
         setChoices(data.choices)
         saveChat({ history: asked, choices: data.choices })
@@ -172,7 +173,8 @@ export function Chat({ onExit }: { onExit?: () => void }) {
     ;(firstChoiceRef.current ?? inputRef.current)?.focus()
   }, [history, pending])
 
-  const answered = history.filter((m) => m.role === 'user').length
+  // A message Gaffer had to ask again after doesn't count as an answer.
+  const answered = history.filter((m) => m.role === 'user').length - history.filter((m) => m.reask).length
   const mayEnd = pending && !done && answered >= REPORT_AFTER
   useEffect(() => {
     if (!mayEnd) return

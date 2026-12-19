@@ -7,15 +7,26 @@ export const MAX_AI_MESSAGES = 12
 export const MIN_ANSWERS = 8
 // The chat API rejects any history message longer than this, and an ask goes back in the history.
 export const MAX_MESSAGE_CHARS = 500
+// After this many re-asks every message counts as an answer, so a chat stays within the 30-message history limit.
+export const MAX_REASKS = 3
+
+const reasks = (history: ChatMsg[]) => history.filter((m) => m.role === 'ai' && m.reask).length
+const asks = (history: ChatMsg[]) => history.filter((m) => m.role === 'ai' && !m.reask)
+export const answerCount = (history: ChatMsg[]) => history.filter((m) => m.role === 'user').length - reasks(history)
+
+// The chat without off-topic messages and the re-asks they caused, so the pick only quotes real answers.
+export function answersOnly(history: ChatMsg[]): ChatMsg[] {
+  return history.filter((m, i) => !m.reask && !(m.role === 'user' && history[i + 1]?.reask))
+}
 
 export type Turn =
-  | { kind: 'ask'; text: string; choices: string[]; trait: Trait }
+  | { kind: 'ask'; text: string; choices: string[]; trait: Trait; reask?: true }
   | { kind: 'scores'; scores: TraitScores; read: string }
 
 const isText = (v: unknown): v is string => typeof v === 'string' && v.trim() !== ''
 const fits = (v: string) => v.length <= MAX_MESSAGE_CHARS
 
-function parseTurn(tool: string, args: unknown, forced: boolean): Turn | null {
+function parseTurn(tool: string, args: unknown, forced: boolean, mayReask: boolean): Turn | null {
   if (typeof args !== 'object' || args === null) return null
   const a = args as Record<string, unknown>
   if (tool === 'ask_question' && !forced) {
@@ -23,7 +34,8 @@ function parseTurn(tool: string, args: unknown, forced: boolean): Turn | null {
     if (!isText(text) || !Array.isArray(choices) || choices.length < 2 || choices.length > 4) return null
     if (!choices.every(isText) || !fits(text) || !choices.every(fits)) return null
     if (!TRAITS.includes(trait as Trait)) return null
-    return { kind: 'ask', text, choices, trait: trait as Trait }
+    const turn: Turn = { kind: 'ask', text, choices, trait: trait as Trait }
+    return a.off_topic === true && mayReask ? { ...turn, reask: true } : turn
   }
   if (tool === 'give_scores') {
     const raw = a.scores as Record<string, unknown> | undefined
@@ -40,7 +52,7 @@ function parseTurn(tool: string, args: unknown, forced: boolean): Turn | null {
 }
 
 function recap(history: ChatMsg[]): string {
-  const ai = history.filter((m) => m.role === 'ai')
+  const ai = asks(history)
   if (!ai.length) return ''
   const asked = ai.map((m, i) => `${i + 1}. [${m.trait ?? 'unknown'}] ${m.text}`)
   const counts = TRAITS.map((t) => `${t} ${ai.filter((m) => m.trait === t).length}`)
@@ -61,8 +73,8 @@ const DUPLICATE_OVERLAP = 0.6
 
 // Returns a note for the retry when the ask repeats the history, or null when it is fine.
 function repeatNote(turn: Turn, history: ChatMsg[]): string | null {
-  if (turn.kind !== 'ask') return null
-  const ai = history.filter((m) => m.role === 'ai')
+  if (turn.kind !== 'ask' || turn.reask) return null
+  const ai = asks(history)
   const times = ai.filter((m) => m.trait === turn.trait).length
   const problem = ai.some((m) => jaccard(m.text, turn.text) >= DUPLICATE_OVERLAP)
     ? 'repeated an earlier one'
@@ -83,8 +95,9 @@ export async function nextTurn(
   llm: Llm,
   deadline?: number,
 ): Promise<{ turn: Turn; usage: Usage }> {
-  const forced = history.filter((m) => m.role === 'ai').length >= MAX_AI_MESSAGES
-  const tooEarly = !forced && history.filter((m) => m.role === 'user').length < MIN_ANSWERS
+  const forced = asks(history).length >= MAX_AI_MESSAGES
+  const tooEarly = !forced && answerCount(history) < MIN_ANSWERS
+  const mayReask = history.at(-1)?.role === 'user' && reasks(history) < MAX_REASKS
   const usage: Usage = { input: 0, output: 0 }
   let note = ''
   let repeated: Turn | undefined
@@ -104,7 +117,7 @@ export async function nextTurn(
       })
       usage.input += res.usage.input
       usage.output += res.usage.output
-      const turn = parseTurn(res.tool, res.args, forced)
+      const turn = parseTurn(res.tool, res.args, forced, mayReask)
       if (turn) {
         const repeat = attempt === 0 ? repeatNote(turn, history) : null
         if (!repeat) return { turn, usage }

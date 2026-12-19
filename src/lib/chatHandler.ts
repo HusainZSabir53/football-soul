@@ -1,6 +1,6 @@
 import { checkRequest, recordUsage } from './limits'
 import { LlmBusyError, LlmDailyQuotaError, LlmFormatError, type ChatMsg, type Llm, type Usage } from './llm'
-import { MAX_MESSAGE_CHARS, nextTurn } from './interview'
+import { MAX_MESSAGE_CHARS, answersOnly, nextTurn } from './interview'
 import { pickResult } from './pick'
 import type { Profile } from './profiles'
 import { signResult } from './resultToken'
@@ -35,10 +35,11 @@ function parseHistory(body: unknown): ChatMsg[] | null {
   if (!Array.isArray(history) || history.length > MAX_MESSAGES) return null
   const clean: ChatMsg[] = []
   for (const m of history) {
-    const { role, text, trait } = (m ?? {}) as { role?: unknown; text?: unknown; trait?: unknown }
+    const { role, text, trait, reask } = (m ?? {}) as { role?: unknown; text?: unknown; trait?: unknown; reask?: unknown }
     if ((role !== 'ai' && role !== 'user') || typeof text !== 'string') return null
     if (text.trim() === '' || text.length > MAX_CHARS) return null
-    clean.push(role === 'ai' && TRAITS.includes(trait as Trait) ? { role, text, trait: trait as Trait } : { role, text })
+    const msg: ChatMsg = role === 'ai' && TRAITS.includes(trait as Trait) ? { role, text, trait: trait as Trait } : { role, text }
+    clean.push(role === 'ai' && reask === true ? { ...msg, reask: true } : msg)
   }
   return clean
 }
@@ -76,10 +77,13 @@ export async function handleChat(
   const deadline = Date.now() + REQUEST_BUDGET_MS
   try {
     const { turn } = await nextTurn(history, llm, deadline)
-    if (turn.kind === 'ask') return reply(200, { kind: 'ask', text: turn.text, choices: turn.choices, trait: turn.trait })
+    if (turn.kind === 'ask') {
+      const { kind, text, choices, trait, reask } = turn
+      return reply(200, reask ? { kind, text, choices, trait, reask } : { kind, text, choices, trait })
+    }
 
     const list = shortlist(turn.scores, deps.profiles)
-    const { result } = await pickResult(history, turn.read, list, llm, deadline)
+    const { result } = await pickResult(answersOnly(history), turn.read, list, llm, deadline)
     return reply(200, { kind: 'result', token: signResult(result, deps.secret) })
   } catch (e) {
     if (e instanceof LlmBusyError) return reply(429, { error: 'busy' })

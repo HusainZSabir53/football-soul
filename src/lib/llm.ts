@@ -1,7 +1,8 @@
 import Groq from 'groq-sdk'
 import type { Trait } from './traits'
 
-export type ChatMsg = { role: 'ai' | 'user'; text: string; choices?: string[]; trait?: Trait }
+// reask marks an ai message that asks the same question again because the fan's message before it did not answer.
+export type ChatMsg = { role: 'ai' | 'user'; text: string; choices?: string[]; trait?: Trait; reask?: true }
 export type Usage = { input: number; output: number }
 export type ToolDef = { name: string; description: string; parameters: Record<string, unknown> }
 

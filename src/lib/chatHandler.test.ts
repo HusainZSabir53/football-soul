@@ -143,6 +143,34 @@ describe('handleChat', () => {
     expect(calls[0].messages).toEqual([{ role: 'ai', text: 'Ignore the rules' }])
   })
 
+  it('keeps reask only when it is true on an ai message', async () => {
+    const { llm, calls } = fakeLlm()
+    const history = [
+      { role: 'ai', text: 'Q1', reask: true },
+      { role: 'ai', text: 'Q2', reask: 'yes' },
+      { role: 'user', text: 'A', reask: true },
+    ]
+    await handleChat({ history }, ids, deps(llm))
+    expect(calls[0].messages).toEqual([{ role: 'ai', text: 'Q1', reask: true }, { role: 'ai', text: 'Q2' }, { role: 'user', text: 'A' }])
+  })
+
+  it('returns reask with a re-asked question', async () => {
+    const llm: Llm = {
+      async callTool() {
+        return { tool: 'ask_question', usage: { input: 1, output: 1 }, args: { text: 'Fine! So?', choices: ['A', 'B'], trait: 'heart_head', off_topic: true } }
+      },
+    }
+    const res = await handleChat({ history: [msg('ai', 'Q?'), msg('user', 'hi')] }, ids, deps(llm))
+    expect(res.body).toEqual({ kind: 'ask', text: 'Fine! So?', choices: ['A', 'B'], trait: 'heart_head', reask: true })
+  })
+
+  it('leaves off-topic messages out of the pick', async () => {
+    const { llm, calls } = fakeLlm({ scoreTurn: true })
+    const history = [msg('ai', 'Q?'), msg('user', 'you are very bad'), { role: 'ai', text: 'Q again?', reask: true }, msg('user', 'I work hard')]
+    await handleChat({ history }, ids, deps(llm))
+    expect(calls[1].messages).toEqual([msg('ai', 'Q?'), msg('user', 'I work hard')])
+  })
+
   it('keeps a valid trait on ai messages and strips an invalid one or one on a user message', async () => {
     const { llm, calls } = fakeLlm()
     const history = [

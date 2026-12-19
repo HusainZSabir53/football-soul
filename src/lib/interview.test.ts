@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { LlmBusyError, LlmFormatError, type ChatMsg, type Llm } from './llm'
-import { MAX_AI_MESSAGES, MIN_ANSWERS, nextTurn } from './interview'
+import { MAX_AI_MESSAGES, MAX_REASKS, MIN_ANSWERS, answersOnly, nextTurn } from './interview'
 import { TRAITS } from './traits'
 
 type Reply = { tool: string; args: unknown; usage?: { input: number; output: number } }
@@ -121,6 +121,63 @@ describe('nextTurn', () => {
     expect(calls).toHaveLength(2)
     if (turn.kind !== 'scores') throw new Error('expected scores')
     expect(turn.scores.heart_head).toBe(2)
+  })
+
+  describe('off-topic messages', () => {
+    const offTopic = (text = 'Ha, I am fine! So, the penalty?'): Reply => ({
+      tool: 'ask_question',
+      args: { text, choices: ['A', 'B'], trait: 'heart_head', off_topic: true },
+    })
+    const withReasks = (answers: number, reaskCount: number): ChatMsg[] => [
+      ...history(answers),
+      ...Array.from({ length: reaskCount }, () => [
+        { role: 'ai' as const, text: 'Again?', reask: true as const },
+        { role: 'user' as const, text: 'hi' },
+      ]).flat(),
+    ]
+
+    it('marks a re-ask, and skips the repeat check for it', async () => {
+      const h: ChatMsg[] = [{ role: 'ai', text: 'Pick one?', trait: 'heart_head' }, { role: 'user', text: 'hi how are you' }]
+      const { llm, calls } = fakeLlm([offTopic('Pick one?')])
+      const { turn } = await nextTurn(h, llm)
+      expect(turn).toMatchObject({ kind: 'ask', text: 'Pick one?', reask: true })
+      expect(calls).toHaveLength(1)
+    })
+
+    it('does not count off-topic messages as answers', async () => {
+      const { llm, calls } = fakeLlm([ask(['A', 'B'])])
+      await nextTurn(withReasks(MIN_ANSWERS - 1, 1), llm)
+      expect(calls[0].force).toBe('ask_question')
+    })
+
+    it('does not count re-asks toward the 12-question limit', async () => {
+      const { llm, calls } = fakeLlm([ask(['A', 'B'])])
+      await nextTurn(withReasks(MAX_AI_MESSAGES - 1, 1), llm)
+      expect(calls[0].force).toBeUndefined()
+    })
+
+    it('stops re-asking after the cap, so the history stays within 30 messages', async () => {
+      const { llm } = fakeLlm([offTopic()])
+      const { turn } = await nextTurn(withReasks(2, MAX_REASKS), llm)
+      expect(turn).not.toHaveProperty('reask')
+      expect((MAX_AI_MESSAGES + MAX_REASKS) * 2).toBeLessThanOrEqual(30)
+    })
+
+    it('leaves re-asks out of the recap', async () => {
+      const { llm, calls } = fakeLlm([ask(['A', 'B'])])
+      await nextTurn(withReasks(1, 1), llm)
+      expect(calls[0].system).toContain('1. [unknown] Q0\nQuestions per trait')
+    })
+
+    it('answersOnly drops each off-topic message with the re-ask after it', () => {
+      const h: ChatMsg[] = [
+        { role: 'ai', text: 'Q1' },
+        { role: 'user', text: 'you are very bad' },
+        { role: 'ai', text: 'Q1 again', reask: true },
+        { role: 'user', text: 'Stay calm' },
+      ]
+      expect(answersOnly(h)).toEqual([{ role: 'ai', text: 'Q1' }, { role: 'user', text: 'Stay calm' }])
+    })
   })
 
   it('forces give_scores once the history has 12 ai messages', async () => {

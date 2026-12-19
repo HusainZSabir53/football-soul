@@ -45,6 +45,23 @@ describe('Chat', () => {
     })
   })
 
+  it('keeps a re-ask in the history and does not count the off-topic message as an answer', async () => {
+    fetchMock
+      .mockReturnValueOnce(json(ask('Q1', ['All in', 'Stay calm'])))
+      .mockReturnValueOnce(json({ ...ask('Ha, fine! So, Q1?', ['All in', 'Stay calm']), reask: true }))
+      .mockReturnValueOnce(json(ask('Q2', ['A', 'B'])))
+    render(<Chat />)
+    await screen.findByText('Q1')
+    fireEvent.change(screen.getByLabelText(/own words/i), { target: { value: 'hi how are you' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Send' }))
+    await screen.findByText('Ha, fine! So, Q1?')
+    expect(screen.getByText('0 answered')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: /All in/ }))
+    await screen.findByText('Q2')
+    expect(sentBody(2).history[2]).toEqual({ role: 'ai', text: 'Ha, fine! So, Q1?', trait: 'heart_head', reask: true })
+    expect(screen.getByText('1 answered')).toBeInTheDocument()
+  })
+
   it('sends typed words as a user message', async () => {
     fetchMock
       .mockReturnValueOnce(json(ask('Q1', ['A', 'B'])))

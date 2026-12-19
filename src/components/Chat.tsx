@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation'
 import { useEffect, useEffectEvent, useRef, useState, type FormEvent } from 'react'
 import { GoalBurst, MatchReport } from './MatchReport'
 import { Notice } from './Notice'
+import { MicButton } from './MicButton'
 
 type Msg = { role: 'ai' | 'user'; text: string; trait?: string }
 type Saved = { history: Msg[]; choices: string[] }
@@ -357,6 +358,7 @@ export function Chat({ onExit }: { onExit?: () => void }) {
               </span>
             )}
           </div>
+          <MicButton value={draft} onChange={setDraft} disabled={pending || errorKey !== null} />
           <button
             type="submit"
             aria-label="Send"

@@ -4,6 +4,8 @@ import { Chat } from './Chat'
 
 const replace = vi.fn()
 vi.mock('next/navigation', () => ({ useRouter: () => ({ replace }) }))
+const track = vi.fn()
+vi.mock('@vercel/analytics', () => ({ track: (...a: unknown[]) => track(...a) }))
 
 const ask = (text: string, choices: string[], trait = 'heart_head') => ({ kind: 'ask', text, choices, trait })
 const json = (body: unknown, status = 200) => Promise.resolve(new Response(JSON.stringify(body), { status }))
@@ -13,6 +15,7 @@ const sentBody = (call: number) => JSON.parse(fetchMock.mock.calls[call][1].body
 
 beforeEach(() => {
   replace.mockReset()
+  track.mockReset()
   sessionStorage.clear()
   fetchMock = vi.fn()
   vi.stubGlobal('fetch', fetchMock)
@@ -165,6 +168,16 @@ describe('Chat', () => {
     render(<Chat />)
     fireEvent.click(await screen.findByRole('button', { name: /All in/ }))
     await waitFor(() => expect(replace).toHaveBeenCalledWith('/r/abc.def'), { timeout: 2500 })
+    expect(track).toHaveBeenCalledWith('Chat completed', { mode: 'ai' })
+  })
+
+  it('tracks a quick-fire chat as its own mode', async () => {
+    fetchMock
+      .mockReturnValueOnce(json({ ...ask('Quick Q1', ['Yes', 'No']), scripted: true }))
+      .mockReturnValueOnce(json({ kind: 'result', token: 'abc.def' }))
+    render(<Chat />)
+    fireEvent.click(await screen.findByRole('button', { name: /Yes/ }))
+    await waitFor(() => expect(track).toHaveBeenCalledWith('Chat completed', { mode: 'quick-fire' }))
   })
 
   it('shows the no-sign-up notice', async () => {

@@ -1,5 +1,6 @@
 'use client'
 
+import { track } from '@vercel/analytics'
 import { useRouter } from 'next/navigation'
 import { useEffect, useEffectEvent, useRef, useState, type FormEvent } from 'react'
 import { GoalBurst, MatchReport } from './MatchReport'
@@ -101,6 +102,7 @@ export function Chat({ onExit }: { onExit?: () => void }) {
         setChoices(data.choices)
         saveChat({ history: asked, choices: data.choices })
       } else if (res.ok && data.kind === 'result') {
+        track('Chat completed', { mode: next.some((m) => m.scripted) ? 'quick-fire' : 'ai' })
         setChoices([])
         setDone(true)
         clearChat()

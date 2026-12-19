@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { Barlow, Barlow_Condensed, Big_Shoulders, DM_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -18,7 +19,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${display.variable} ${condensed.variable} ${mono.variable}`}>
-      <body className={barlow.className}>{children}</body>
+      <body className={barlow.className}>
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }

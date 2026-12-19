@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ResultView } from "@/components/ResultView";
+import photos from "@/data/photos.json";
 import { resultSecret } from "@/lib/env";
 import { findPicks } from "@/lib/picks";
 import { loadProfiles } from "@/lib/profiles";
@@ -28,5 +29,5 @@ export default async function Page({ params }: PageProps<"/r/[token]">) {
   const { token } = await params;
   const result = verified(token);
   if (!result) notFound();
-  return <ResultView result={result} profiles={loadProfiles()} token={token} />;
+  return <ResultView result={result} profiles={loadProfiles()} token={token} photos={photos} />;
 }

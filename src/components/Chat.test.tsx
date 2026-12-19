@@ -148,11 +148,28 @@ describe('Chat', () => {
     ).toBeInTheDocument()
   })
 
-  it('disables Start over while a request is pending', async () => {
-    fetchMock.mockReturnValueOnce(new Promise(() => {}))
+  it('starts over while Gaffer is thinking, and drops the reply that was in flight', async () => {
+    let resolveOld!: (r: Response) => void
+    fetchMock
+      .mockReturnValueOnce(json(ask('Q1', ['All in', 'Stay calm'])))
+      .mockReturnValueOnce(new Promise<Response>((r) => (resolveOld = r)))
+      .mockReturnValueOnce(json(ask('Fresh Q1', ['Yes', 'No'])))
     render(<Chat />)
-    expect(screen.getByRole('button', { name: /start over/i })).toBeDisabled()
-    expect(fetchMock).toHaveBeenCalledTimes(1)
+    fireEvent.change(await screen.findByPlaceholderText(/type here/i), { target: { value: 'half typed' } })
+    fireEvent.click(screen.getByRole('button', { name: /All in/ }))
+    fireEvent.change(screen.getByPlaceholderText(/type here/i), { target: { value: 'half typed' } })
+
+    const startOver = screen.getByRole('button', { name: /start over/i })
+    expect(startOver).toBeEnabled()
+    fireEvent.click(startOver)
+    expect(await screen.findByText('Fresh Q1')).toBeInTheDocument()
+    expect(sentBody(2)).toEqual({ history: [] })
+    expect(screen.getByPlaceholderText(/type here/i)).toHaveValue('')
+
+    await act(async () => resolveOld(new Response(JSON.stringify(ask('Old Q2', ['A', 'B'])))))
+    expect(screen.queryByText('Old Q2')).not.toBeInTheDocument()
+    expect(screen.getByText('Fresh Q1')).toBeInTheDocument()
+    expect(screen.queryByText('All in')).not.toBeInTheDocument()
   })
 
   it('does not navigate when the result arrives after Back unmounted the chat', async () => {

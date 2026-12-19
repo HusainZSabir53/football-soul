@@ -40,10 +40,13 @@ export function Chat({ onExit }: { onExit?: () => void }) {
   const alertRef = useRef<HTMLDivElement>(null)
   const started = useRef(false)
   const mounted = useRef(false)
+  const generation = useRef(0)
 
   async function turn(next: Msg[]) {
     if (busy.current) return
     busy.current = true
+    const gen = ++generation.current
+    const stale = () => !mounted.current || gen !== generation.current
     setPending(true)
     setErrorKey(null)
     setHistory(next)
@@ -54,7 +57,7 @@ export function Chat({ onExit }: { onExit?: () => void }) {
         body: JSON.stringify({ history: next }),
       })
       const data = await res.json().catch(() => ({}))
-      if (!mounted.current) return
+      if (stale()) return
       if (res.ok && data.kind === 'ask') {
         autoRetried.current = false
         setHistory([...next, { role: 'ai', text: data.text, trait: data.trait }])
@@ -77,7 +80,7 @@ export function Chat({ onExit }: { onExit?: () => void }) {
         }
       }
     } catch {
-      if (!mounted.current) return
+      if (stale()) return
       setChoices([])
       setErrorKey('generic')
     }
@@ -106,6 +109,9 @@ export function Chat({ onExit }: { onExit?: () => void }) {
     setRetrying(false)
     autoRetried.current = false
     setChoices([])
+    setDraft('')
+    setDone(false)
+    busy.current = false
     void turn([])
   }
   const send = (text: string) => {
@@ -146,8 +152,7 @@ export function Chat({ onExit }: { onExit?: () => void }) {
           <button
             type="button"
             onClick={restart}
-            disabled={pending}
-            style={{ opacity: pending ? 0.5 : 1, height: 44, padding: '0 12px', border: '1.5px solid #F1E9D8', background: 'transparent', color: '#F1E9D8', font: '700 12px/1 var(--c)', letterSpacing: '0.14em', textTransform: 'uppercase' }}
+            style={{ height: 44, padding: '0 12px', border: '1.5px solid #F1E9D8', background: 'transparent', color: '#F1E9D8', font: '700 12px/1 var(--c)', letterSpacing: '0.14em', textTransform: 'uppercase' }}
           >
             Start over
           </button>

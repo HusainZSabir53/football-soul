@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useLayoutEffect, useState } from 'react'
 import { Chat } from './Chat'
 import { Notice } from './Notice'
 import { Shirt } from './Shirt'
@@ -13,6 +13,8 @@ const ART_H = 486
 
 export function Home() {
   const [started, setStarted] = useState(false)
+  // Next keeps this page alive (hidden) after the chat moves to the result; coming back starts fresh.
+  useLayoutEffect(() => () => setStarted(false), [])
   if (started) return <Chat onExit={() => setStarted(false)} />
 
   return (

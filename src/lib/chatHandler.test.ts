@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { handleChat, type ChatDeps } from './chatHandler'
 import { LlmBusyError, LlmDailyQuotaError, LlmFormatError, type ChatMsg, type Llm } from './llm'
 import type { Kind, Profile } from './profiles'
@@ -166,7 +166,7 @@ describe('handleChat', () => {
     expect(calls).toHaveLength(0)
   })
 
-  it('returns 429 device_limit on the 43rd request and ip_limit past 200', async () => {
+  it('returns 429 device_limit on the 43rd request and ip_limit past 600', async () => {
     const { llm, calls } = fakeLlm()
     for (let i = 0; i < 42; i++) await handleChat({ history: [] }, ids, deps(llm))
     expect(await handleChat({ history: [] }, ids, deps(llm))).toEqual({
@@ -176,7 +176,7 @@ describe('handleChat', () => {
     expect(calls).toHaveLength(42)
     const ipStore = new MemoryStore()
     const d = { ...deps(llm), store: ipStore }
-    for (let i = 0; i < 200; i++) await handleChat({ history: [] }, { device: `d${i}`, ip: '8.8.8.8' }, d)
+    for (let i = 0; i < 600; i++) await handleChat({ history: [] }, { device: `d${i}`, ip: '8.8.8.8' }, d)
     expect(await handleChat({ history: [] }, { device: 'new', ip: '8.8.8.8' }, d)).toEqual({
       status: 429,
       body: { error: 'ip_limit' },
@@ -260,5 +260,44 @@ describe('handleChat', () => {
   it('lets unexpected errors through for the route to turn into a 500', async () => {
     const { llm } = fakeLlm({ error: new Error('boom') })
     await expect(handleChat({ history: [] }, ids, deps(llm))).rejects.toThrow('boom')
+  })
+
+  describe('request deadline', () => {
+    beforeEach(() => { vi.useFakeTimers(); vi.setSystemTime(1_000_000) })
+    afterEach(() => vi.useRealTimers())
+
+    it('gives every call the same deadline, 52s after the request started', async () => {
+      const { llm, calls } = fakeLlm({ scoreTurn: true })
+      await handleChat({ history: [] }, ids, deps(llm))
+      expect(calls.map((c) => c.deadline)).toEqual([1_052_000, 1_052_000])
+    })
+
+    it('returns busy when scoring is too slow to retry', async () => {
+      const calls: number[] = []
+      const llm: Llm = {
+        async callTool() {
+          calls.push(Date.now())
+          vi.setSystemTime(Date.now() + 45_000)
+          return { tool: 'ask_question', usage: { input: 1, output: 1 }, args: { text: 'x', choices: ['A'], trait: 'heart_head' } }
+        },
+      }
+      expect(await handleChat({ history: [] }, ids, deps(llm))).toEqual({ status: 429, body: { error: 'busy' } })
+      expect(calls).toHaveLength(1)
+    })
+
+    it('returns the fallback result when scoring is done but the pick runs out of time', async () => {
+      const inner = fakeLlm({ scoreTurn: true }).llm
+      const llm: Llm = {
+        async callTool(req) {
+          if (req.tools[0].name === 'give_result') throw new LlmBusyError()
+          const r = await inner.callTool(req)
+          vi.setSystemTime(Date.now() + 45_000)
+          return r
+        },
+      }
+      const res = await handleChat({ history: [] }, ids, deps(llm))
+      expect(res.status).toBe(200)
+      expect(verifyResult(res.body.token as string, SECRET)?.soul).toBe('The Wildcard')
+    })
   })
 })

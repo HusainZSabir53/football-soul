@@ -1,4 +1,5 @@
-import { LlmFormatError, type ChatMsg, type Llm, type Usage } from './llm'
+import { MIN_RETRY_MS } from './interview'
+import { LlmBusyError, LlmFormatError, type ChatMsg, type Llm, type Usage } from './llm'
 import { GIVE_RESULT_TOOL, pickSystemPrompt } from './prompts'
 import type { Shortlist } from './shortlist'
 import type { SoulResult } from './resultToken'
@@ -50,21 +51,27 @@ export async function pickResult(
   read: string,
   list: Shortlist,
   llm: Llm,
+  deadline?: number,
 ): Promise<{ result: SoulResult; usage: Usage }> {
   const usage: Usage = { input: 0, output: 0 }
+  const left = () => (deadline === undefined ? Infinity : deadline - Date.now())
   for (let attempt = 0; attempt < 2; attempt++) {
+    if (attempt > 0 && left() < MIN_RETRY_MS) break
     try {
       const res = await llm.callTool({
         system: pickSystemPrompt(read, list),
         messages: history,
         tools: [GIVE_RESULT_TOOL],
         force: 'give_result',
+        deadline,
       })
       usage.input += res.usage.input
       usage.output += res.usage.output
       const result = parseResult(res.args, list)
       if (result) return { result, usage }
     } catch (e) {
+      // Scoring is done, so a pick that runs out of time gets the fallback, not an error.
+      if (e instanceof LlmBusyError && left() < MIN_RETRY_MS) break
       if (!(e instanceof LlmFormatError)) throw e
     }
   }

@@ -10,6 +10,7 @@ import { TRAITS, type Trait } from './traits'
 
 const MAX_MESSAGES = 30
 const MAX_CHARS = MAX_MESSAGE_CHARS
+const REQUEST_BUDGET_MS = 52_000 // the route's maxDuration is 60s
 
 export interface ChatDeps {
   llm: Llm
@@ -72,12 +73,13 @@ export async function handleChat(
     },
   }
 
+  const deadline = Date.now() + REQUEST_BUDGET_MS
   try {
-    const { turn } = await nextTurn(history, llm)
+    const { turn } = await nextTurn(history, llm, deadline)
     if (turn.kind === 'ask') return reply(200, { kind: 'ask', text: turn.text, choices: turn.choices, trait: turn.trait })
 
     const list = shortlist(turn.scores, deps.profiles)
-    const { result } = await pickResult(history, turn.read, list, llm)
+    const { result } = await pickResult(history, turn.read, list, llm, deadline)
     return reply(200, { kind: 'result', token: signResult(result, deps.secret) })
   } catch (e) {
     if (e instanceof LlmBusyError) return reply(429, { error: 'busy' })

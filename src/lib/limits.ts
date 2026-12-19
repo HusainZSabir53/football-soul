@@ -3,7 +3,7 @@ import type { Usage } from './llm'
 import type { CounterStore } from './store'
 
 export const DEVICE_PER_DAY = 42
-export const IP_PER_DAY = 200
+export const IP_PER_DAY = 600
 export const MONTHLY_CAP_USD = 25
 
 const hash = (kind: string, value: string, secret: string) =>

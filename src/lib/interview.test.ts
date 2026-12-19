@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest'
-import { LlmFormatError, type ChatMsg, type Llm } from './llm'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { LlmBusyError, LlmFormatError, type ChatMsg, type Llm } from './llm'
 import { MAX_AI_MESSAGES, MIN_ANSWERS, nextTurn } from './interview'
 import { TRAITS } from './traits'
 
@@ -249,6 +249,48 @@ describe('nextTurn', () => {
       expect(calls).toHaveLength(2)
       expect(turn).toMatchObject({ kind: 'ask', text: Q6 })
       expect(usage).toEqual({ input: 210, output: 50 })
+    })
+  })
+
+  describe('with a request deadline', () => {
+    // A fake llm whose every call takes `ms` on a fake clock.
+    const slowLlm = (ms: number, replies: Reply[]) => {
+      const { llm, calls } = fakeLlm(replies)
+      return {
+        calls,
+        llm: { callTool: async (req: Parameters<Llm['callTool']>[0]) => { const r = await llm.callTool(req); vi.setSystemTime(Date.now() + ms); return r } } as Llm,
+      }
+    }
+    beforeEach(() => { vi.useFakeTimers(); vi.setSystemTime(0) })
+    afterEach(() => vi.useRealTimers())
+
+    it('passes the deadline to every call', async () => {
+      const { llm, calls } = fakeLlm([ask(['One']), ask(['One', 'Two'])])
+      await nextTurn([], llm, 52_000)
+      expect(calls.map((c) => c.deadline)).toEqual([52_000, 52_000])
+    })
+
+    it('skips the retry after a slow first call and ends busy', async () => {
+      const { llm, calls } = slowLlm(45_000, [ask(['One']), ask(['One', 'Two'])])
+      await expect(nextTurn([], llm, 52_000)).rejects.toBeInstanceOf(LlmBusyError)
+      expect(calls).toHaveLength(1)
+    })
+
+    it('returns the repeated question rather than retrying when time is short', async () => {
+      const dup = { tool: 'ask_question', args: { text: 'Win ugly or lose pretty?', choices: ['A', 'B'], trait: 'underdog_winner' } }
+      const { llm, calls } = slowLlm(45_000, [dup, ask(['One', 'Two'])])
+      const h: ChatMsg[] = [{ role: 'ai', text: 'Win ugly or lose pretty?', trait: 'underdog_winner' }, { role: 'user', text: 'ugly' }]
+      const { turn } = await nextTurn(h, llm, 52_000)
+      expect(turn).toMatchObject({ kind: 'ask', text: 'Win ugly or lose pretty?' })
+      expect(calls).toHaveLength(1)
+    })
+
+    it('still retries when there is time, and never runs past the deadline', async () => {
+      const { llm, calls } = slowLlm(10_000, [ask(['One']), ask(['One', 'Two'])])
+      const { turn } = await nextTurn([], llm, 52_000)
+      expect(turn.kind).toBe('ask')
+      expect(calls).toHaveLength(2)
+      expect(Date.now()).toBeLessThanOrEqual(52_000)
     })
   })
 })

@@ -1,4 +1,4 @@
-import { LlmFormatError, type ChatMsg, type Llm, type Usage } from './llm'
+import { LlmBusyError, LlmFormatError, type ChatMsg, type Llm, type Usage } from './llm'
 import { ASK_QUESTION_TOOL, GIVE_SCORES_TOOL, INTERVIEWER_PROMPT } from './prompts'
 import { TRAITS, type Trait, type TraitScores } from './traits'
 
@@ -75,21 +75,32 @@ function repeatNote(turn: Turn, history: ChatMsg[]): string | null {
   return `\n\nYour last question ${problem}. Ask about one of: ${TRAITS.filter((t) => count(t) === fewest).join(', ')}.`
 }
 
+// A second attempt needs this much of the request deadline left.
+export const MIN_RETRY_MS = 12_000
+
 export async function nextTurn(
   history: ChatMsg[],
   llm: Llm,
+  deadline?: number,
 ): Promise<{ turn: Turn; usage: Usage }> {
   const forced = history.filter((m) => m.role === 'ai').length >= MAX_AI_MESSAGES
   const tooEarly = !forced && history.filter((m) => m.role === 'user').length < MIN_ANSWERS
   const usage: Usage = { input: 0, output: 0 }
   let note = ''
+  let repeated: Turn | undefined
   for (let attempt = 0; attempt < 2; attempt++) {
+    if (attempt > 0 && deadline !== undefined && deadline - Date.now() < MIN_RETRY_MS) {
+      // Out of time: a repeated question is better than an error.
+      if (repeated) return { turn: repeated, usage }
+      throw new LlmBusyError()
+    }
     try {
       const res = await llm.callTool({
         system: INTERVIEWER_PROMPT + recap(history) + note,
         messages: history,
         tools: [ASK_QUESTION_TOOL, GIVE_SCORES_TOOL],
         force: forced ? 'give_scores' : tooEarly ? 'ask_question' : undefined,
+        deadline,
       })
       usage.input += res.usage.input
       usage.output += res.usage.output
@@ -98,6 +109,7 @@ export async function nextTurn(
         const repeat = attempt === 0 ? repeatNote(turn, history) : null
         if (!repeat) return { turn, usage }
         note = repeat
+        repeated = turn
       }
     } catch (e) {
       if (!(e instanceof LlmFormatError)) throw e

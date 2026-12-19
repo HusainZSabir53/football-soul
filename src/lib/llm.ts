@@ -11,6 +11,7 @@ export interface Llm {
     messages: ChatMsg[]
     tools: ToolDef[]
     force?: string
+    deadline?: number // epoch ms the whole request must finish by; the call stops before it
   }): Promise<{ tool: string; args: unknown; usage: Usage }>
 }
 
@@ -43,7 +44,7 @@ export class LlmFormatError extends Error {
 
 const MODELS = ['openai/gpt-oss-120b', 'openai/gpt-oss-20b', 'qwen/qwen3.8-27b']
 const TIMEOUT_MS = 25_000
-const DEADLINE_MS = 50_000 // the chat route's maxDuration is 60s
+const DEADLINE_MS = 50_000 // a call's own cap; the request-wide deadline can shorten it
 const MIN_ATTEMPT_MS = 5_000
 const DAY_S = 86_400
 const MAX_WAIT_S = 10
@@ -68,8 +69,8 @@ const OPENING = 'The chat has just opened. Say hello and ask your first question
 export function createGroqLlm(apiKey: string): Llm {
   const groq = new Groq({ apiKey, maxRetries: 0, timeout: TIMEOUT_MS })
   return {
-    async callTool({ system, messages, tools, force }) {
-      const deadline = Date.now() + DEADLINE_MS
+    async callTool({ system, messages, tools, force, deadline: requestDeadline = Infinity }) {
+      const deadline = Math.min(Date.now() + DEADLINE_MS, requestDeadline)
       const create = (model: string) =>
         groq.chat.completions.create(
           {

@@ -235,4 +235,31 @@ describe('createGroqLlm', () => {
       vi.useRealTimers()
     }
   })
+
+  it('caps each call at the time left on the request deadline', async () => {
+    vi.useFakeTimers()
+    try {
+      create.mockImplementation(
+        (_body, opts: { timeout: number }) =>
+          new Promise((_, reject) =>
+            setTimeout(() => reject(new Errors.APIConnectionTimeoutError('Request timed out.')), opts.timeout),
+          ),
+      )
+      const start = Date.now()
+      const p = createGroqLlm('key').callTool({ ...req, deadline: start + 30_000 })
+      const assertion = expect(p).rejects.toBeInstanceOf(LlmBusyError)
+      await vi.advanceTimersByTimeAsync(60_000)
+      await assertion
+      // 25s, then only 5s left: one more try, and nothing past the deadline.
+      expect(create.mock.calls.map((c) => c[1].timeout)).toEqual([25_000, 5_000])
+      expect(Date.now() - start).toBeLessThanOrEqual(60_000)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('makes no request when the request deadline is nearly gone', async () => {
+    await expect(createGroqLlm('key').callTool({ ...req, deadline: Date.now() + 3_000 })).rejects.toBeInstanceOf(LlmBusyError)
+    expect(create).not.toHaveBeenCalled()
+  })
 })

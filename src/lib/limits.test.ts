@@ -37,11 +37,11 @@ describe('checkRequest', () => {
     expect(await checkRequest(store, ids, new Date('2026-12-19T00:00:00Z'), SECRET)).toBe('ok')
   })
 
-  it('blocks the 201st request from one IP across different devices', async () => {
+  it('blocks the 601st request from one IP across different devices', async () => {
     const store = new MemoryStore()
-    for (let i = 1; i <= 200; i++)
+    for (let i = 1; i <= 600; i++)
       expect(await checkRequest(store, { device: `d${i}`, ip: '9.9.9.9' }, day1, SECRET)).toBe('ok')
-    expect(await checkRequest(store, { device: 'd201', ip: '9.9.9.9' }, day1, SECRET)).toBe('ip_limit')
+    expect(await checkRequest(store, { device: 'd601', ip: '9.9.9.9' }, day1, SECRET)).toBe('ip_limit')
   })
 
   it('keeps other IPs and devices unaffected', async () => {
@@ -133,7 +133,7 @@ describe('ipBucket', () => {
 
   it('counts two addresses in one /64 against the same ip limit', async () => {
     const store = new MemoryStore()
-    for (let i = 0; i < 200; i++)
+    for (let i = 0; i < 600; i++)
       await checkRequest(store, { device: `d${i}`, ip: `2001:db8:1:2::${i.toString(16)}` }, day1, SECRET)
     expect(await checkRequest(store, { device: 'x', ip: '2001:db8:1:2:ffff::9' }, day1, SECRET)).toBe('ip_limit')
   })

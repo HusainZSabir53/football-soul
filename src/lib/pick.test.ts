@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { LlmBusyError, LlmFormatError, type ChatMsg, type Llm } from './llm'
 import { pickResult } from './pick'
 import type { Kind, Profile } from './profiles'
@@ -157,5 +157,44 @@ describe('pickResult', () => {
     const { llm } = fakeLlm([{ args: { ...good, why } }])
     const { result } = await pickResult(history, READ, list, llm)
     expect(result.why).toBe(why)
+  })
+
+  describe('with a request deadline', () => {
+    beforeEach(() => { vi.useFakeTimers(); vi.setSystemTime(0) })
+    afterEach(() => vi.useRealTimers())
+    const slow = (ms: number, inner: Llm): Llm => ({
+      callTool: async (req) => { try { return await inner.callTool(req) } finally { vi.setSystemTime(Date.now() + ms) } },
+    })
+
+    it('passes the deadline to the call', async () => {
+      const { llm, calls } = fakeLlm([{ args: good }])
+      await pickResult(history, READ, list, llm, 52_000)
+      expect(calls[0].deadline).toBe(52_000)
+    })
+
+    it('skips the format retry when time is short and uses the fallback', async () => {
+      const { llm, calls } = fakeLlm([{ args: { ...good, playerId: 'nope' } }, { args: good }])
+      const { result } = await pickResult(history, READ, list, slow(45_000, llm), 52_000)
+      expect(calls).toHaveLength(1)
+      expect(result.soul).toBe('The Wildcard')
+    })
+
+    it('retries the format error when there is time', async () => {
+      const { llm, calls } = fakeLlm([{ args: { ...good, playerId: 'nope' } }, { args: good }])
+      const { result } = await pickResult(history, READ, list, slow(10_000, llm), 52_000)
+      expect(calls).toHaveLength(2)
+      expect(result.soul).toBe('The Relentless')
+    })
+
+    it('uses the fallback when the call runs out of time busy', async () => {
+      const { llm } = fakeLlm([new LlmBusyError()])
+      const { result } = await pickResult(history, READ, list, slow(48_000, llm), 52_000)
+      expect(result.soul).toBe('The Wildcard')
+    })
+
+    it('still passes busy through when there is time left', async () => {
+      const { llm } = fakeLlm([new LlmBusyError()])
+      await expect(pickResult(history, READ, list, llm, 52_000)).rejects.toBeInstanceOf(LlmBusyError)
+    })
   })
 })

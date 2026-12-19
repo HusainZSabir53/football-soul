@@ -1,13 +1,40 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useEffectEvent, useRef, useState, type FormEvent } from 'react'
+import { GoalBurst, MatchReport } from './MatchReport'
 import { Notice } from './Notice'
 
 type Msg = { role: 'ai' | 'user'; text: string; trait?: string }
+type Saved = { history: Msg[]; choices: string[] }
 
 const MAX_CHARS = 500
+const COUNTER_FROM = 400
 const TOTAL_QUESTIONS = 12
+// Gaffer may end the chat from this many answers on, so a slow reply is likely the final report.
+const REPORT_AFTER = 8
+const REPORT_DELAY_MS = 2500
+const GOAL_MS = 1200
+
+const SAVE_KEY = 'football-soul:chat'
+
+export function loadChat(): Saved | null {
+  try {
+    const s = JSON.parse(sessionStorage.getItem(SAVE_KEY) ?? 'null')
+    if (Array.isArray(s?.history) && Array.isArray(s.choices) && s.history.at(-1)?.role === 'ai') return s
+  } catch {}
+  return null
+}
+function saveChat(s: Saved) {
+  try {
+    sessionStorage.setItem(SAVE_KEY, JSON.stringify(s))
+  } catch {}
+}
+function clearChat() {
+  try {
+    sessionStorage.removeItem(SAVE_KEY)
+  } catch {}
+}
 
 const NOTICES: Record<string, string> = {
   busy: 'The pitch is busy, try again in a minute',
@@ -27,18 +54,25 @@ const ticketNotch = { position: 'absolute', left: 38, width: 14, height: 14, bor
 
 export function Chat({ onExit }: { onExit?: () => void }) {
   const router = useRouter()
-  const [history, setHistory] = useState<Msg[]>([])
-  const [choices, setChoices] = useState<string[]>([])
+  const [restored] = useState(loadChat)
+  const [history, setHistory] = useState<Msg[]>(restored?.history ?? [])
+  const [choices, setChoices] = useState<string[]>(restored?.choices ?? [])
   const [pending, setPending] = useState(false)
   const [errorKey, setErrorKey] = useState<string | null>(null)
   const [done, setDone] = useState(false)
   const [draft, setDraft] = useState('')
   const [retrying, setRetrying] = useState(false)
+  const [slow, setSlow] = useState(false)
+  const [goal, setGoal] = useState(false)
   const busy = useRef(false)
   const autoRetried = useRef(false)
   const retryTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
+  const goalTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
   const alertRef = useRef<HTMLDivElement>(null)
-  const started = useRef(false)
+  const lastAiRef = useRef<HTMLDivElement>(null)
+  const firstChoiceRef = useRef<HTMLButtonElement>(null)
+  const inputRef = useRef<HTMLInputElement>(null)
+  const started = useRef(restored !== null)
   const mounted = useRef(false)
   const generation = useRef(0)
 
@@ -60,12 +94,18 @@ export function Chat({ onExit }: { onExit?: () => void }) {
       if (stale()) return
       if (res.ok && data.kind === 'ask' && Array.isArray(data.choices)) {
         autoRetried.current = false
-        setHistory([...next, { role: 'ai', text: data.text, trait: data.trait }])
+        const asked: Msg[] = [...next, { role: 'ai', text: data.text, trait: data.trait }]
+        setHistory(asked)
         setChoices(data.choices)
+        saveChat({ history: asked, choices: data.choices })
       } else if (res.ok && data.kind === 'result') {
         setChoices([])
         setDone(true)
-        router.push(`/r/${data.token}`)
+        clearChat()
+        setGoal(true)
+        goalTimer.current = setTimeout(() => {
+          if (mounted.current) router.replace(`/r/${data.token}`)
+        }, GOAL_MS)
         return
       } else {
         setChoices([])
@@ -100,13 +140,56 @@ export function Chat({ onExit }: { onExit?: () => void }) {
     }
   })
 
-  useEffect(() => () => clearTimeout(retryTimer.current), [])
+  useEffect(
+    () => () => {
+      clearTimeout(retryTimer.current)
+      clearTimeout(goalTimer.current)
+    },
+    [],
+  )
   useEffect(() => {
     if (errorKey) alertRef.current?.scrollIntoView?.({ block: 'end' })
   }, [errorKey])
 
+  const onBrowserBack = useEffectEvent(() => {
+    clearChat()
+    onExit?.()
+  })
+  // An extra history entry lets the browser's back gesture return to the cover instead of leaving the site.
+  useEffect(() => {
+    if (window.history.state?.chat !== 1) window.history.pushState({ chat: 1 }, '')
+    const onPop = () => onBrowserBack()
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
+  }, [])
+
+  useEffect(() => {
+    if (pending || history.at(-1)?.role !== 'ai') return
+    lastAiRef.current?.scrollIntoView?.({ block: 'start' })
+    // Someone typing their answers keeps the keyboard open.
+    if (document.activeElement === inputRef.current) return
+    ;(firstChoiceRef.current ?? inputRef.current)?.focus()
+  }, [history, pending])
+
+  const answered = history.filter((m) => m.role === 'user').length
+  const mayEnd = pending && !done && answered >= REPORT_AFTER
+  useEffect(() => {
+    if (!mayEnd) return
+    const t = setTimeout(() => setSlow(true), REPORT_DELAY_MS)
+    return () => {
+      clearTimeout(t)
+      setSlow(false)
+    }
+  }, [mayEnd])
+
+  const leave = () => {
+    clearChat()
+    if (window.history.state?.chat === 1) window.history.back()
+    onExit?.()
+  }
   const restart = () => {
     clearTimeout(retryTimer.current)
+    clearChat()
     setRetrying(false)
     autoRetried.current = false
     setChoices([])
@@ -117,7 +200,7 @@ export function Chat({ onExit }: { onExit?: () => void }) {
   }
   const send = (text: string, typed = false) => {
     const t = text.trim()
-    if (!t || busy.current) return
+    if (!t || busy.current || errorKey !== null) return
     if (typed) setDraft('')
     setChoices([])
     autoRetried.current = false
@@ -128,10 +211,10 @@ export function Chat({ onExit }: { onExit?: () => void }) {
     send(draft, true)
   }
 
-  const answered = history.filter((m) => m.role === 'user').length
   const step = Math.min(answered, TOTAL_QUESTIONS)
   const pct = done ? 100 : Math.round((step / TOTAL_QUESTIONS) * 100)
   const clock = Math.round((pct / 100) * 90)
+  const lastAi = history.at(-1)?.role === 'ai' ? history.length - 1 : -1
 
   return (
     <div
@@ -142,7 +225,7 @@ export function Chat({ onExit }: { onExit?: () => void }) {
         <div style={{ display: 'flex', alignItems: 'center', gap: 4, height: 48 }}>
           <button
             type="button"
-            onClick={onExit}
+            onClick={leave}
             aria-label="Back to start"
             style={{ width: 44, height: 44, display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 'none', border: 0, background: 'transparent' }}
           >
@@ -160,7 +243,10 @@ export function Chat({ onExit }: { onExit?: () => void }) {
             Start over
           </button>
         </div>
-        <div style={{ display: 'flex', alignItems: 'stretch', gap: 12, paddingLeft: 12 }}>
+        <div aria-hidden="true" className="chat-mini">
+          <div style={{ height: '100%', background: '#FFD23F', width: `${pct}%`, transition: 'width 300ms' }} />
+        </div>
+        <div className="chat-meta" style={{ alignItems: 'stretch', gap: 12, paddingLeft: 12 }}>
           <div style={{ flex: 'none', width: 76, boxSizing: 'border-box', background: '#FFD23F', color: '#17140F', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '6px 0 5px', gap: 3 }}>
             <span style={{ font: '500 30px/1 var(--m)' }}>{clock}&apos;</span>
             <span style={{ display: 'flex', alignItems: 'center', gap: 4, font: '500 9px/1 var(--m)', letterSpacing: '0.1em' }}>
@@ -191,7 +277,7 @@ export function Chat({ onExit }: { onExit?: () => void }) {
         <div role="log" aria-live="polite" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           {history.map((m, i) =>
             m.role === 'ai' ? (
-              <div key={i} className="pop" style={{ alignSelf: 'flex-start', position: 'relative', maxWidth: '86%', boxSizing: 'border-box', background: '#FBF7EC', border: '1.5px solid #17140F', padding: '16px 14px 12px', font: '500 15px/1.45 Barlow, sans-serif', transform: 'rotate(-0.6deg)', boxShadow: '3px 3px 0 #17140F', marginTop: 8 }}>
+              <div key={i} ref={i === lastAi ? lastAiRef : undefined} className="pop" style={{ alignSelf: 'flex-start', scrollMarginTop: 14, position: 'relative', maxWidth: '86%', boxSizing: 'border-box', background: '#FBF7EC', border: '1.5px solid #17140F', padding: '16px 14px 12px', font: '500 15px/1.45 Barlow, sans-serif', transform: 'rotate(-0.6deg)', boxShadow: '3px 3px 0 #17140F', marginTop: 8 }}>
                 <span style={{ position: 'absolute', top: -11, left: 10, background: '#FBF7EC', border: '2px solid #D7262E', color: '#D7262E', padding: '3px 6px 2px', font: '700 11px/1 var(--c)', letterSpacing: '0.18em', transform: 'rotate(-3deg)' }}>GAFFER</span>
                 <span aria-hidden="true" style={{ position: 'absolute', top: -9, right: 18, width: 44, height: 16, background: '#FFF3C4CC', transform: 'rotate(5deg)' }} />
                 {m.text}
@@ -202,7 +288,8 @@ export function Chat({ onExit }: { onExit?: () => void }) {
               </div>
             ),
           )}
-          {pending && !done && (
+          {pending && !done && slow && mayEnd && <MatchReport />}
+          {pending && !done && !(slow && mayEnd) && (
             <div role="status" className="pop" style={{ alignSelf: 'flex-start', display: 'flex', alignItems: 'center', gap: 8, background: '#FBF7EC', border: '1.5px solid #17140F', padding: '10px 12px', font: '500 12px/1 var(--m)', color: '#17140F', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
               <span className="live" aria-hidden="true" style={{ width: 8, height: 8, borderRadius: '50%', background: '#D7262E' }} />
               Gaffer is thinking…
@@ -226,10 +313,12 @@ export function Chat({ onExit }: { onExit?: () => void }) {
         </div>
       </div>
 
-      <div style={{ flex: 'none', background: '#E4D8BF', borderTop: '3px double #17140F', padding: '12px 16px 12px', display: 'flex', flexDirection: 'column', gap: 9 }}>
+      <div style={{ flex: 'none', maxHeight: '45dvh', overflowY: 'auto', background: '#E4D8BF', borderTop: '3px double #17140F' }}>
+      <div style={{ padding: '12px 16px 12px', display: 'flex', flexDirection: 'column', gap: 9 }}>
         {choices.map((label, i) => (
           <button
             key={`${i}:${label}`}
+            ref={i === 0 ? firstChoiceRef : undefined}
             type="button"
             className="choice pop"
             disabled={pending}
@@ -252,15 +341,21 @@ export function Chat({ onExit }: { onExit?: () => void }) {
               Or write it in, in your own words
             </label>
             <input
+              ref={inputRef}
               id="own-words"
               type="text"
               placeholder="Type here…"
               maxLength={MAX_CHARS}
               value={draft}
-              disabled={pending || errorKey !== null}
+              readOnly={pending || errorKey !== null}
               onChange={(e) => setDraft(e.target.value)}
               style={{ height: 44, boxSizing: 'border-box', padding: '0 2px', border: 0, borderBottom: '2px solid #17140F', borderRadius: 0, background: 'transparent', color: '#17140F', font: '500 16px Barlow, sans-serif' }}
             />
+            {draft.length > COUNTER_FROM && (
+              <span style={{ alignSelf: 'flex-end', marginTop: 4, font: '500 10px/1 var(--m)', color: draft.length >= MAX_CHARS ? '#D7262E' : '#5E584C' }}>
+                {draft.length}/{MAX_CHARS}
+              </span>
+            )}
           </div>
           <button
             type="submit"
@@ -275,6 +370,8 @@ export function Chat({ onExit }: { onExit?: () => void }) {
         </form>
         <Notice />
       </div>
+      </div>
+      {goal && <GoalBurst />}
     </div>
   )
 }

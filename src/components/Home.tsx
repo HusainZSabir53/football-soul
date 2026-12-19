@@ -1,7 +1,7 @@
 'use client'
 
 import { useLayoutEffect, useState } from 'react'
-import { Chat } from './Chat'
+import { Chat, loadChat } from './Chat'
 import { Notice } from './Notice'
 import { Shirt } from './Shirt'
 
@@ -14,7 +14,12 @@ const ART_H = 486
 export function Home() {
   const [started, setStarted] = useState(false)
   // Next keeps this page alive (hidden) after the chat moves to the result; coming back starts fresh.
-  useLayoutEffect(() => () => setStarted(false), [])
+  // A saved chat (after a reload) opens straight into the chat; a result clears it, so coming back shows the cover.
+  useLayoutEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- sessionStorage can only be read after hydration
+    if (loadChat()) setStarted(true)
+    return () => setStarted(false)
+  }, [])
   if (started) return <Chat onExit={() => setStarted(false)} />
 
   return (

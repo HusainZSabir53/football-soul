@@ -3,10 +3,18 @@ import { Activity } from 'react'
 import { beforeEach, expect, it, vi } from 'vitest'
 import { Home } from './Home'
 
-vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }) }))
+vi.mock('next/navigation', () => ({ useRouter: () => ({ replace: vi.fn() }) }))
 
 beforeEach(() => {
+  sessionStorage.clear()
   vi.stubGlobal('fetch', vi.fn(() => new Promise(() => {})))
+})
+
+it('opens straight into a saved chat after a reload', () => {
+  sessionStorage.setItem('football-soul:chat', JSON.stringify({ history: [{ role: 'ai', text: 'Saved Q' }], choices: ['Yes', 'No'] }))
+  render(<Home />)
+  expect(screen.getByText('Saved Q')).toBeInTheDocument()
+  expect(fetch).not.toHaveBeenCalled()
 })
 
 // Next hides a page in <Activity> when you leave it and shows the same state when you come back.

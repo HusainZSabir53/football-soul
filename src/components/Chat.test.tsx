@@ -2,8 +2,8 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { Chat } from './Chat'
 
-const push = vi.fn()
-vi.mock('next/navigation', () => ({ useRouter: () => ({ push }) }))
+const replace = vi.fn()
+vi.mock('next/navigation', () => ({ useRouter: () => ({ replace }) }))
 
 const ask = (text: string, choices: string[], trait = 'heart_head') => ({ kind: 'ask', text, choices, trait })
 const json = (body: unknown, status = 200) => Promise.resolve(new Response(JSON.stringify(body), { status }))
@@ -12,7 +12,8 @@ let fetchMock: ReturnType<typeof vi.fn>
 const sentBody = (call: number) => JSON.parse(fetchMock.mock.calls[call][1].body)
 
 beforeEach(() => {
-  push.mockReset()
+  replace.mockReset()
+  sessionStorage.clear()
   fetchMock = vi.fn()
   vi.stubGlobal('fetch', fetchMock)
 })
@@ -137,7 +138,7 @@ describe('Chat', () => {
       .mockReturnValueOnce(json({ kind: 'result', token: 'abc.def' }))
     render(<Chat />)
     fireEvent.click(await screen.findByRole('button', { name: /All in/ }))
-    await waitFor(() => expect(push).toHaveBeenCalledWith('/r/abc.def'))
+    await waitFor(() => expect(replace).toHaveBeenCalledWith('/r/abc.def'), { timeout: 2500 })
   })
 
   it('shows the no-sign-up notice', async () => {
@@ -181,7 +182,7 @@ describe('Chat', () => {
     fireEvent.click(await screen.findByRole('button', { name: /All in/ }))
     unmount()
     await act(async () => resolve(new Response(JSON.stringify({ kind: 'result', token: 'abc.def' }))))
-    expect(push).not.toHaveBeenCalled()
+    expect(replace).not.toHaveBeenCalled()
   })
 
   it('shows its own message without Try again for not_ready', async () => {
@@ -270,7 +271,7 @@ describe('Chat', () => {
       .mockReturnValueOnce(json({ kind: 'result', token: 'abc.def' }))
     render(<Chat />)
     fireEvent.click(await screen.findByRole('button', { name: /All in/ }))
-    await waitFor(() => expect(push).toHaveBeenCalledWith('/r/abc.def'))
+    await waitFor(() => expect(replace).toHaveBeenCalledWith('/r/abc.def'), { timeout: 2500 })
     expect(screen.getByRole('button', { name: /start over/i })).toBeDisabled()
   })
 
@@ -284,5 +285,186 @@ describe('Chat', () => {
     fetchMock.mockReturnValueOnce(json(ask('Q1', ['All in', 'Stay calm'])))
     render(<Chat />)
     expect(await screen.findByRole('log')).toHaveTextContent('Q1')
+  })
+
+  describe('saved chat', () => {
+    const KEY = 'football-soul:chat'
+    const saved = () => JSON.parse(sessionStorage.getItem(KEY) ?? 'null')
+    const seed = (answers: number, choices = ['Keep going', 'Stop']) => {
+      const history = []
+      for (let i = 0; i < answers; i++) history.push({ role: 'ai', text: `Q${i + 1}` }, { role: 'user', text: `A${i + 1}` })
+      history.push({ role: 'ai', text: 'Last Q', trait: 'heart_head' })
+      sessionStorage.setItem(KEY, JSON.stringify({ history, choices }))
+    }
+
+    it('saves the history and choices after each reply', async () => {
+      fetchMock.mockReturnValueOnce(json(ask('Q1', ['All in', 'Stay calm'])))
+      render(<Chat />)
+      await screen.findByText('Q1')
+      expect(saved()).toEqual({ history: [{ role: 'ai', text: 'Q1', trait: 'heart_head' }], choices: ['All in', 'Stay calm'] })
+    })
+
+    it('restores a saved chat without calling the API', async () => {
+      seed(2)
+      render(<Chat />)
+      expect(screen.getByText('Last Q')).toBeInTheDocument()
+      expect(screen.getByText('A2')).toBeInTheDocument()
+      expect(screen.getByRole('button', { name: /Keep going/ })).toBeInTheDocument()
+      expect(fetchMock).not.toHaveBeenCalled()
+    })
+
+    it('clears the saved chat on Start over', async () => {
+      seed(2)
+      fetchMock.mockReturnValueOnce(new Promise(() => {}))
+      render(<Chat />)
+      fireEvent.click(screen.getByRole('button', { name: /start over/i }))
+      expect(saved()).toBeNull()
+      expect(sentBody(0)).toEqual({ history: [] })
+    })
+
+    it('clears the saved chat on the Back arrow', async () => {
+      seed(2)
+      const onExit = vi.fn()
+      render(<Chat onExit={onExit} />)
+      fireEvent.click(screen.getByRole('button', { name: 'Back to start' }))
+      expect(onExit).toHaveBeenCalled()
+      expect(saved()).toBeNull()
+    })
+
+    it('clears the saved chat when the result arrives', async () => {
+      seed(8)
+      fetchMock.mockReturnValueOnce(json({ kind: 'result', token: 'abc.def' }))
+      render(<Chat />)
+      fireEvent.click(screen.getByRole('button', { name: /Keep going/ }))
+      expect(await screen.findByText('Goal!')).toBeInTheDocument()
+      expect(saved()).toBeNull()
+    })
+
+    it('adds a history entry, and the browser back returns to the cover', async () => {
+      seed(2)
+      window.history.replaceState(null, '')
+      const onExit = vi.fn()
+      render(<Chat onExit={onExit} />)
+      expect(window.history.state).toEqual({ chat: 1 })
+      window.dispatchEvent(new PopStateEvent('popstate', { state: null }))
+      expect(onExit).toHaveBeenCalled()
+      expect(saved()).toBeNull()
+    })
+
+    describe('slow final reply', () => {
+      beforeEach(() => vi.useFakeTimers({ shouldAdvanceTime: true }))
+      afterEach(() => vi.useRealTimers())
+
+      it('shows the match report after 2.5s once 8 answers are in, with a rotating ticker', async () => {
+        seed(7)
+        let resolve!: (r: Response) => void
+        fetchMock.mockReturnValueOnce(new Promise<Response>((r) => (resolve = r)))
+        render(<Chat />)
+        fireEvent.click(screen.getByRole('button', { name: /Keep going/ }))
+        expect(screen.getByRole('status')).toHaveTextContent('Gaffer is thinking…')
+        await act(async () => {
+          await vi.advanceTimersByTimeAsync(2500)
+        })
+        expect(screen.getByRole('status')).toHaveTextContent(/Full-time match report/i)
+        expect(screen.getByRole('status')).toHaveTextContent('Checking the replays…')
+        await act(async () => {
+          await vi.advanceTimersByTimeAsync(2500)
+        })
+        expect(screen.getByRole('status')).toHaveTextContent('Weighing up your answers…')
+
+        await act(async () => resolve(new Response(JSON.stringify(ask('Q9', ['A', 'B'])))))
+        expect(screen.getByText('Q9')).toBeInTheDocument()
+        expect(screen.queryByText(/Full-time match report/i)).toBeNull()
+      })
+
+      it('keeps the small thinking bubble before 8 answers', async () => {
+        seed(6)
+        fetchMock.mockReturnValueOnce(new Promise(() => {}))
+        render(<Chat />)
+        fireEvent.click(screen.getByRole('button', { name: /Keep going/ }))
+        await act(async () => {
+          await vi.advanceTimersByTimeAsync(5000)
+        })
+        expect(screen.getByRole('status')).toHaveTextContent('Gaffer is thinking…')
+      })
+
+      it('shows GOAL! for 1.2s before going to the result', async () => {
+        seed(8)
+        fetchMock.mockReturnValueOnce(json({ kind: 'result', token: 'abc.def' }))
+        render(<Chat />)
+        fireEvent.click(screen.getByRole('button', { name: /Keep going/ }))
+        expect((await screen.findByText('Goal!')).closest('[role="status"]')).not.toBeNull()
+        expect(replace).not.toHaveBeenCalled()
+        await act(async () => {
+          await vi.advanceTimersByTimeAsync(1200)
+        })
+        expect(replace).toHaveBeenCalledWith('/r/abc.def')
+      })
+    })
+  })
+
+  describe('focus', () => {
+    it('moves focus to the first choice after a new question', async () => {
+      fetchMock.mockReturnValueOnce(json(ask('Q1', ['All in', 'Stay calm'])))
+      render(<Chat />)
+      await screen.findByText('Q1')
+      expect(screen.getByRole('button', { name: /All in/ })).toHaveFocus()
+    })
+
+    it('focuses the text input when a question has no choices', async () => {
+      fetchMock.mockReturnValueOnce(json(ask('Q1', [])))
+      render(<Chat />)
+      await screen.findByText('Q1')
+      expect(screen.getByLabelText(/own words/i)).toHaveFocus()
+    })
+
+    it('keeps focus in the text input for someone typing their answers', async () => {
+      fetchMock
+        .mockReturnValueOnce(json(ask('Q1', ['A', 'B'])))
+        .mockReturnValueOnce(json(ask('Q2', ['C', 'D'])))
+      render(<Chat />)
+      await screen.findByText('Q1')
+      const input = screen.getByLabelText(/own words/i)
+      input.focus()
+      fireEvent.change(input, { target: { value: 'typed' } })
+      fireEvent.submit(input)
+      await screen.findByText('Q2')
+      expect(input).toHaveFocus()
+    })
+
+    it('scrolls the newest Gaffer bubble into view', async () => {
+      const scroll = vi.fn()
+      Element.prototype.scrollIntoView = scroll
+      fetchMock.mockReturnValueOnce(json(ask('Q1', ['A', 'B'])))
+      render(<Chat />)
+      await screen.findByText('Q1')
+      expect(scroll.mock.contexts).toContain(screen.getByText('Q1'))
+      delete (Element.prototype as Partial<Element>).scrollIntoView
+    })
+
+    it('makes the input read-only, not disabled, while waiting, and blocks a send', async () => {
+      fetchMock
+        .mockReturnValueOnce(json(ask('Q1', ['All in', 'Stay calm'])))
+        .mockReturnValueOnce(new Promise(() => {}))
+      render(<Chat />)
+      const input = screen.getByLabelText(/own words/i)
+      fireEvent.click(await screen.findByRole('button', { name: /All in/ }))
+      expect(input).toBeEnabled()
+      expect(input).toHaveAttribute('readonly')
+      fireEvent.change(input, { target: { value: 'again' } })
+      fireEvent.submit(input)
+      expect(fetchMock).toHaveBeenCalledTimes(2)
+    })
+  })
+
+  it('shows a character counter past 400 characters', async () => {
+    fetchMock.mockReturnValueOnce(json(ask('Q1', ['A', 'B'])))
+    render(<Chat />)
+    await screen.findByText('Q1')
+    const input = screen.getByLabelText(/own words/i)
+    fireEvent.change(input, { target: { value: 'x'.repeat(400) } })
+    expect(screen.queryByText('400/500')).toBeNull()
+    fireEvent.change(input, { target: { value: 'x'.repeat(480) } })
+    expect(screen.getByText('480/500')).toBeInTheDocument()
   })
 })

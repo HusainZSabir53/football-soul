@@ -52,8 +52,102 @@ input:focus-visible {
 .tk:hover { transform: rotate(0deg) translateY(-3px) !important; }
 .choice { transition: transform 120ms; }
 .choice:hover:not(:disabled) { background: #ffd23f !important; transform: translateX(3px); }
+.chat-meta { display: flex; }
+.chat-mini { display: none; height: 4px; margin-left: 12px; background: #f1e9d833; }
+@media (max-height: 640px) {
+  .chat-meta { display: none; }
+  .chat-mini { display: block; }
+}
+
+/* Match report: a ball rolls into the net, over and over. */
+.mr-pitch {
+  position: relative;
+  height: 56px;
+  overflow: hidden;
+  background: repeating-linear-gradient(90deg, #1f5d3a 0 28px, #24693f 28px 56px);
+  border: 1.5px solid #17140f;
+}
+.mr-pitch::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8px;
+  height: 1.5px;
+  background: #f1e9d899;
+}
+.mr-net {
+  position: absolute;
+  right: 10px;
+  top: 8px;
+  bottom: 8px;
+  width: 30px;
+  border: 3px solid #f1e9d8;
+  border-right: 0;
+  background:
+    repeating-linear-gradient(45deg, transparent 0 4px, #f1e9d866 4px 5px),
+    repeating-linear-gradient(-45deg, transparent 0 4px, #f1e9d866 4px 5px);
+}
+.mr-ball {
+  position: absolute;
+  left: 0;
+  bottom: 9px;
+  width: 18px;
+  height: 18px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 2px solid #17140f;
+  background: radial-gradient(circle, #17140f 0 3px, transparent 3.5px), #fbf7ec;
+  animation: roll 2.5s cubic-bezier(0.3, 0.6, 0.4, 1) infinite;
+}
+.mr-net { animation: ripple 2.5s infinite; }
+@keyframes roll {
+  0% { left: -20px; transform: rotate(0deg); }
+  70%, 100% { left: calc(100% - 34px); transform: rotate(720deg); }
+}
+@keyframes ripple {
+  0%, 62% { transform: none; }
+  70% { transform: scaleX(1.25); transform-origin: right; }
+  80%, 100% { transform: none; }
+}
+
+.goal-burst {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: #d7262e;
+  color: #f1e9d8;
+}
+.goal-burst::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(#00000040 1.4px, transparent 1.6px);
+  background-size: 7px 7px;
+  mask-image: radial-gradient(circle, transparent 20%, #000 75%);
+}
+.goal-word {
+  position: relative;
+  font: 900 min(34vw, 180px)/0.85 var(--d);
+  text-transform: uppercase;
+  color: #ffd23f;
+  text-shadow: 5px 5px 0 #17140f;
+  transform: rotate(-4deg);
+  animation: goal 700ms cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+@keyframes goal {
+  from { transform: rotate(-14deg) scale(0.2); opacity: 0; }
+  60% { transform: rotate(-2deg) scale(1.12); opacity: 1; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .fanL, .fanR, .stamp, .rise, .pop, .live, .peel { animation: none; }
+  .fanL, .fanR, .stamp, .rise, .pop, .live, .peel, .mr-ball, .mr-net, .goal-word { animation: none; }
+  .mr-ball { left: auto; right: 22px; }
   .tk, .choice { transition: none; }
 }
 
